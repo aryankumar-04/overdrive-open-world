@@ -1,0 +1,247 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: b21e2d903ed141b41b96b859be51f144, type: 3}
+  m_Name: RS6AvantGT_Spec
+  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.Car.CarSpecSO
+  MassKg: 2075
+  CenterOfMassOffset: {x: 0, y: 0.36, z: 0.14}
+  WheelRadius: 0.367
+  WheelMass: 24
+  IdleRpm: 800
+  MaxRpm: 6800
+  LaunchRpm: 3200
+  TorqueCurve:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 800
+      value: 360
+      inSlope: 0.4
+      outSlope: 0.4
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 1500
+      value: 640
+      inSlope: 0.36
+      outSlope: 0.36
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 2000
+      value: 800
+      inSlope: 0.24333334
+      outSlope: 0.24333334
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 2300
+      value: 850
+      inSlope: 0.083333336
+      outSlope: 0.083333336
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 3500
+      value: 850
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 4500
+      value: 850
+      inSlope: -0.035714287
+      outSlope: -0.035714287
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 5200
+      value: 800
+      inSlope: -0.07446429
+      outSlope: -0.07446429
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 6000
+      value: 738
+      inSlope: -0.106750004
+      outSlope: -0.106750004
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 6500
+      value: 670
+      inSlope: -0.20133334
+      outSlope: -0.20133334
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 6800
+      value: 590
+      inSlope: -0.45
+      outSlope: -0.45
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 7100
+      value: 400
+      inSlope: -0.6333333
+      outSlope: -0.6333333
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  DrivetrainEfficiency: 0.855
+  EngineBrakingTorqueNm: 240
+  RpmRiseRate: 12
+  RpmFallRate: 8
+  ForwardGearRatios:
+  - 4.714
+  - 3.143
+  - 2.106
+  - 1.667
+  - 1.285
+  - 1
+  - 0.839
+  - 0.667
+  ReverseGearRatio: 3.317
+  FinalDriveRatio: 3.204
+  ShiftDurationSeconds: 0.155
+  ShiftCooldownSeconds: 0.35
+  UpshiftRpmHighThrottle: 6450
+  UpshiftRpmLowThrottle: 3000
+  DownshiftRpmNormal: 2000
+  DownshiftRpmKickdown: 4100
+  ReverseEngageMaxSpeedKmh: 2
+  TopSpeedKmh: 305
+  ReverseSpeedLimitKmh: 40
+  GovernorSoftBandKmh: 4
+  FrontTorqueShare: 0.4
+  RearTorqueShare: 0.6
+  MaxBrakeTorquePerAxle: 6200
+  FrontBrakeBias: 0.62
+  HandbrakeTorqueRear: 4800
+  ParkHoldBrakeTorque: 5500
+  ParkHoldSpeedKmh: 0.8
+  MaxSteerAngleLowSpeed: 33
+  MinSteerAngleHighSpeed: 6.5
+  HighSpeedSteerRefKmh: 260
+  SteerAngleVsSpeedNorm:
+    serializedVersion: 2
+    m_Curve:
+    - serializedVersion: 3
+      time: 0
+      value: 1
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    - serializedVersion: 3
+      time: 1
+      value: 0.197
+      inSlope: 0
+      outSlope: 0
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0
+      outWeight: 0
+    m_PreInfinity: 2
+    m_PostInfinity: 2
+    m_RotationOrder: 4
+  SteerRateLowSpeed: 5.5
+  SteerRateHighSpeed: 3.2
+  SteerReturnRate: 7.5
+  SuspensionDistance: 0.22
+  SuspensionTargetPosition: 0.5
+  FrontSpring: 46000
+  FrontDamper: 5800
+  RearSpring: 48000
+  RearDamper: 6100
+  FrontAntiRoll: 26000
+  RearAntiRoll: 22000
+  FrontForwardFriction:
+    ExtremumSlip: 0.22
+    ExtremumValue: 1.18
+    AsymptoteSlip: 0.7
+    AsymptoteValue: 0.9
+    Stiffness: 1.38
+  RearForwardFriction:
+    ExtremumSlip: 0.24
+    ExtremumValue: 1.22
+    AsymptoteSlip: 0.75
+    AsymptoteValue: 0.92
+    Stiffness: 1.42
+  FrontSidewaysFriction:
+    ExtremumSlip: 0.22
+    ExtremumValue: 1.16
+    AsymptoteSlip: 0.6
+    AsymptoteValue: 0.88
+    Stiffness: 1.35
+  RearSidewaysFriction:
+    ExtremumSlip: 0.24
+    ExtremumValue: 1.2
+    AsymptoteSlip: 0.65
+    AsymptoteValue: 0.86
+    Stiffness: 1.38
+  AirDensity: 1.225
+  DragCoefficient: 0.35
+  FrontalAreaSqM: 2.45
+  DownforceCoefficient: 0.28
+  FrontDownforceShare: 0.42
+  EnableAbs: 1
+  AbsSlipThreshold: 0.2
+  AbsMinSpeedKmh: 12
+  AbsReleaseFactor: 0.25
+  EnableTcs: 1
+  TcsSlipThreshold: 0.24
+  TcsCutStrength: 0.65
+  EnableEsp: 1
+  EspYawErrorThreshold: 0.32
+  EspBrakeStrength: 2800
+  EspMinSpeedKmh: 25
+  SubstepSpeedThreshold: 5
+  SubstepsBelowThreshold: 15
+  SubstepsAboveThreshold: 20
+  FlipAngleThresholdDeg: 68
+  FlipRecoverDelaySeconds: 3
+  Target0To100Seconds: 3.3
+  Target0To200Seconds: 11.5
+  TargetTopSpeedKmh: 305
+  TargetBrake100To0Meters: 33
+  TargetReverseLimitKmh: 40
+  TargetTolerancePercent: 5
