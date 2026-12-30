@@ -1,16 +1,19 @@
 using UnityEngine;
 using UnityEngine.UI;
 using Overdrive.Car;
+using Overdrive.Lights;
 
 namespace Overdrive.UI
 {
     /// <summary>
     /// Minimal dark circular speedometer (0-320 km/h):
-    /// smooth red speed needle, digital km/h readout, D1-D8/N/R gear badge, and ABS/ESP/TCS indicators (lit only when active).
+    /// smooth red speed needle, digital km/h readout, D1-D8/N/R gear badge,
+    /// ABS/ESP/TCS indicators (lit only when active), and small Low/High Beam headlight icon.
     /// </summary>
     public class SpeedometerUI : MonoBehaviour
     {
         [SerializeField] private CarController car;
+        [SerializeField] private CarLightsController carLights;
         [SerializeField] private RectTransform needleTransform;
         [SerializeField] private Text digitalSpeedText;
         [SerializeField] private Text gearText;
@@ -22,6 +25,11 @@ namespace Overdrive.UI
         [SerializeField] private Text espText;
         [SerializeField] private Image tcsBg;
         [SerializeField] private Text tcsText;
+
+        [Header("Headlight Indicator (Near Speedometer)")]
+        [SerializeField] private Image headlightIcon;
+        [SerializeField] private Sprite lowBeamSprite;
+        [SerializeField] private Sprite highBeamSprite;
 
         [Header("Dial Scale")]
         [SerializeField] private float maxDialSpeedKmh = 320f;
@@ -35,13 +43,17 @@ namespace Overdrive.UI
         private static readonly Color InactiveBg = new Color(0.10f, 0.12f, 0.15f, 0.55f);
         private static readonly Color ActiveText = new Color(0.08f, 0.08f, 0.10f, 1f);
         private static readonly Color InactiveText = new Color(0.35f, 0.39f, 0.45f, 0.65f);
+        private static readonly Color LowBeamTint = new Color(0.17f, 0.90f, 0.41f, 0.96f);
+        private static readonly Color HighBeamTint = new Color(0.25f, 0.66f, 1.00f, 1.00f);
 
         private void Start()
         {
             if (car == null) car = FindAnyObjectByType<CarController>();
+            if (carLights == null && car != null) carLights = car.GetComponent<CarLightsController>();
             UpdateIndicator(absBg, absText, false);
             UpdateIndicator(espBg, espText, false);
             UpdateIndicator(tcsBg, tcsText, false);
+            UpdateHeadlightIcon();
         }
 
         private void Update()
@@ -69,6 +81,24 @@ namespace Overdrive.UI
             UpdateIndicator(absBg, absText, s.IsAbsActive);
             UpdateIndicator(espBg, espText, s.IsEspActive);
             UpdateIndicator(tcsBg, tcsText, s.IsTcsActive);
+            UpdateHeadlightIcon();
+        }
+
+        private void UpdateHeadlightIcon()
+        {
+            if (headlightIcon == null) return;
+            if (carLights == null || carLights.ActiveMode == HeadlightMode.Off)
+            {
+                if (headlightIcon.enabled) headlightIcon.enabled = false;
+                return;
+            }
+
+            headlightIcon.enabled = true;
+            bool isHigh = carLights.ActiveMode == HeadlightMode.HighBeam;
+            Sprite targetSprite = isHigh ? highBeamSprite : lowBeamSprite;
+            if (targetSprite != null && headlightIcon.sprite != targetSprite)
+                headlightIcon.sprite = targetSprite;
+            headlightIcon.color = isHigh ? HighBeamTint : LowBeamTint;
         }
 
         private static void UpdateIndicator(Image bg, Text label, bool active)
@@ -93,6 +123,14 @@ namespace Overdrive.UI
             absBg = absB; absText = absT;
             espBg = espB; espText = espT;
             tcsBg = tcsB; tcsText = tcsT;
+        }
+
+        public void BindHeadlightIndicator(CarLightsController lights, Image icon, Sprite lowSpr, Sprite highSpr)
+        {
+            carLights = lights;
+            headlightIcon = icon;
+            lowBeamSprite = lowSpr;
+            highBeamSprite = highSpr;
         }
     }
 }

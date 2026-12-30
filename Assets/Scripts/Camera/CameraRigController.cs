@@ -63,7 +63,6 @@ namespace Overdrive.CameraSystem
         private float _freePitchVel;
         private float _freeIdleTimer;
         private bool _freeIsRecentering;
-        private bool _cursorLockedByFreeView;
         private int _skipLookFrames;
 
         private RenderTexture _rearViewRT;
@@ -141,20 +140,6 @@ namespace Overdrive.CameraSystem
                 inputReader.OnCameraToggle -= ToggleCameraMode;
             if (car != null)
                 car.OnCarReset -= SnapChaseCameraToCar;
-            UnlockCursor();
-        }
-
-        private void OnApplicationFocus(bool hasFocus)
-        {
-            if (!hasFocus)
-                UnlockCursor();
-            else if (CurrentMode == CameraViewMode.Free && Time.timeScale > 0f)
-                LockCursor();
-        }
-
-        private void OnApplicationQuit()
-        {
-            UnlockCursor();
         }
 
         private void OnDestroy()
@@ -215,17 +200,10 @@ namespace Overdrive.CameraSystem
                     CaptureCurrentPoseForFreeView();
                 else
                     ResetFreeAnglesBehindCar();
-
-                if (Time.timeScale > 0f)
-                    LockCursor();
-                else
-                    UnlockCursor();
             }
-            else
+            else if (mode == CameraViewMode.Chase)
             {
-                UnlockCursor();
-                if (mode == CameraViewMode.Chase)
-                    SnapChaseCameraToCar();
+                SnapChaseCameraToCar();
             }
         }
 
@@ -275,42 +253,6 @@ namespace Overdrive.CameraSystem
             _freeIdleTimer = 0f;
             _freeIsRecentering = false;
             _skipLookFrames = 2;
-        }
-
-        private void LockCursor()
-        {
-            if (Cursor.lockState != CursorLockMode.Locked || Cursor.visible)
-            {
-                Cursor.lockState = CursorLockMode.Locked;
-                Cursor.visible = false;
-                _skipLookFrames = 2;
-            }
-            _cursorLockedByFreeView = true;
-        }
-
-        private void UnlockCursor()
-        {
-            if (_cursorLockedByFreeView || CurrentMode == CameraViewMode.Free)
-            {
-                Cursor.lockState = CursorLockMode.None;
-                Cursor.visible = true;
-            }
-            _cursorLockedByFreeView = false;
-        }
-
-        private void Update()
-        {
-            // Keep cursor state immediately synchronized with Free View and pause state (Esc / M).
-            bool shouldLock = CurrentMode == CameraViewMode.Free && Time.timeScale > 0f && Application.isFocused;
-            if (shouldLock)
-            {
-                if (Cursor.lockState != CursorLockMode.Locked || Cursor.visible)
-                    LockCursor();
-            }
-            else if (_cursorLockedByFreeView)
-            {
-                UnlockCursor();
-            }
         }
 
         public void SetConfig(CameraConfigSO newConfig)
