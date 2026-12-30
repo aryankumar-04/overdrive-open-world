@@ -29,7 +29,6 @@ namespace Overdrive.EditorTools
         private const string BeamMatPath = "Assets/Materials/Graphics/HeadlightBeamCone.mat";
         private const string DayNightCfgPath = "Assets/ScriptableObjects/Graphics/DefaultDayNightConfig.asset";
         private const string OpenWorldPath = "Assets/Scenes/OpenWorld.unity";
-        private const string TestTrackPath = "Assets/Scenes/TestTrack.unity";
 
         [MenuItem("Overdrive/Apply Round 3 Fixes (Cursor, Brake Lights, Time of Day)")]
         public static void ApplyAll()
@@ -52,9 +51,7 @@ namespace Overdrive.EditorTools
                 // 5. Fix RS6AvantGT.prefab rear lenses, ReverseSpot wall flood, and CarLightsController tuning
                 UpdateCarPrefab();
 
-                // 6. Wire CursorLockController & update Time of Day button + 07:00 preview in both scenes
-                if (File.Exists(TestTrackPath))
-                    UpdateScene(TestTrackPath);
+                // 6. Wire CursorLockController & update Time of Day button + 07:00 preview in OpenWorld
                 if (File.Exists(OpenWorldPath))
                     UpdateScene(OpenWorldPath);
 
@@ -222,7 +219,7 @@ namespace Overdrive.EditorTools
             var scene = EditorSceneManager.OpenScene(scenePath, OpenSceneMode.Single);
 
             // 1. Add/wire single centralized CursorLockController
-            var pauseMenu = UnityEngine.Object.FindAnyObjectByType<PauseMenuUI>();
+            var pauseMenu = UnityEngine.Object.FindAnyObjectByType<GtaPauseMenuUI>();
             var fullMap = UnityEngine.Object.FindAnyObjectByType<FullMapUI>();
             var cursorCtrl = UnityEngine.Object.FindAnyObjectByType<CursorLockController>();
             if (cursorCtrl == null)

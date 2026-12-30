@@ -5,8 +5,9 @@ using Overdrive.Settings;
 namespace Overdrive.UI
 {
     /// <summary>
-    /// Lightweight on-screen FPS and frame-time counter for Windows build benchmarking.
+    /// Lightweight on-screen FPS and frame-time counter for benchmarking.
     /// Press F3 to toggle on/off (persisted via PlayerPrefs).
+    /// Automatically hidden while any menu (Main Menu, Pause Menu, Map) or Loading Screen is open.
     /// </summary>
     public class FpsCounterUI : MonoBehaviour
     {
@@ -14,6 +15,8 @@ namespace Overdrive.UI
 
         [SerializeField] private bool showCounter = true;
         [SerializeField] private SettingsManager settings;
+        [SerializeField] private GtaPauseMenuUI pauseMenu;
+        [SerializeField] private GameFlowManager gameFlow;
 
         private float _accumTime;
         private int _frames;
@@ -27,6 +30,8 @@ namespace Overdrive.UI
         private void Awake()
         {
             if (settings == null) settings = FindAnyObjectByType<SettingsManager>();
+            if (pauseMenu == null) pauseMenu = FindAnyObjectByType<GtaPauseMenuUI>();
+            if (gameFlow == null) gameFlow = FindAnyObjectByType<GameFlowManager>();
             showCounter = PlayerPrefs.GetInt(KeyShowFps, 1) == 1;
         }
 
@@ -59,6 +64,10 @@ namespace Overdrive.UI
         private void OnGUI()
         {
             if (!showCounter) return;
+            // Hide cleanly whenever Pause Menu, Map, Main Menu, or Loading Screen is open!
+            if (pauseMenu != null && pauseMenu.IsOpen) return;
+            if (gameFlow != null && gameFlow.IsMenuOrLoadingOpen) return;
+
             if (_bgStyle == null)
             {
                 var tex = new Texture2D(1, 1);
@@ -84,6 +93,12 @@ namespace Overdrive.UI
             Rect rect = new Rect(Screen.width - 308f, 12f, 296f, 28f);
             GUI.Box(rect, GUIContent.none, _bgStyle);
             GUI.Label(new Rect(rect.x + 8f, rect.y, rect.width - 16f, rect.height), label, _textStyle);
+        }
+
+        public void BindFlow(GtaPauseMenuUI pm, GameFlowManager flow)
+        {
+            pauseMenu = pm;
+            gameFlow = flow;
         }
     }
 }
