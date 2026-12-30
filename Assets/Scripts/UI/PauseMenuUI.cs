@@ -99,8 +99,6 @@ namespace Overdrive.UI
 
             Time.timeScale = paused ? 0f : 1f;
             AudioListener.pause = paused;
-            Cursor.visible = true;
-            Cursor.lockState = CursorLockMode.None;
         }
 
         public void OnResumeClicked() => SetPaused(false);
@@ -118,7 +116,7 @@ namespace Overdrive.UI
 
         public void OnDayNightClicked()
         {
-            if (settings != null) settings.ToggleDayNight();
+            if (settings != null) settings.CycleTimeOfDayMode();
             RefreshLabels();
         }
 
@@ -198,7 +196,15 @@ namespace Overdrive.UI
         private void RefreshLabels()
         {
             if (settings == null) return;
-            if (dayNightLabel != null) dayNightLabel.text = settings.IsNight ? "Time: NIGHT" : "Time: DAY";
+            if (dayNightLabel != null)
+            {
+                dayNightLabel.text = settings.TimeMode switch
+                {
+                    Overdrive.Lights.TimeOfDayMode.AlwaysDay => "Time of Day: Always Day",
+                    Overdrive.Lights.TimeOfDayMode.AlwaysNight => "Time of Day: Always Night",
+                    _ => "Time of Day: Auto Cycle"
+                };
+            }
             if (dryWetLabel != null) dryWetLabel.text = settings.IsWet ? "Road: WET" : "Road: DRY";
             if (graphicsStatusLabel != null) graphicsStatusLabel.text = $"Current Preset: {settings.Preset}";
         }

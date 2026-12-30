@@ -1,7 +1,6 @@
 using System;
 using UnityEngine;
 using Overdrive.Lights;
-using Overdrive.UI;
 
 namespace Overdrive.Settings
 {
@@ -13,7 +12,7 @@ namespace Overdrive.Settings
     }
 
     /// <summary>
-    /// Stores and persists game settings (Graphics, Volume, Day/Night, Dry/Wet) via PlayerPrefs.
+    /// Stores and persists game settings (Graphics, Volume, Time of Day mode, Dry/Wet) via PlayerPrefs.
     /// </summary>
     public class SettingsManager : MonoBehaviour
     {
@@ -22,7 +21,7 @@ namespace Overdrive.Settings
         private const string KeyEngineVol = "od_vol_engine";
         private const string KeyEffectsVol = "od_vol_effects";
         private const string KeyAmbientVol = "od_vol_ambient";
-        private const string KeyNight = "od_night";
+        private const string KeyTimeMode = "od_time_mode";
         private const string KeyWet = "od_wet";
 
         [SerializeField] private EnvironmentDayNight dayNight;
@@ -33,7 +32,8 @@ namespace Overdrive.Settings
         public float EngineVolume { get; private set; } = 0.85f;
         public float EffectsVolume { get; private set; } = 0.80f;
         public float AmbientVolume { get; private set; } = 0.65f;
-        public bool IsNight { get; private set; }
+        public TimeOfDayMode TimeMode { get; private set; } = TimeOfDayMode.AutoCycle;
+        public bool IsNight => dayNight != null ? dayNight.IsNight : (TimeMode == TimeOfDayMode.AlwaysNight);
         public bool IsWet { get; private set; }
 
         public event Action OnSettingsChanged;
@@ -47,7 +47,7 @@ namespace Overdrive.Settings
 
         private void Start()
         {
-            ApplyAll();
+            ApplyAll(immediateTime: true);
         }
 
         public void Load()
@@ -57,7 +57,7 @@ namespace Overdrive.Settings
             EngineVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(KeyEngineVol, 0.85f));
             EffectsVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(KeyEffectsVol, 0.80f));
             AmbientVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(KeyAmbientVol, 0.65f));
-            IsNight = PlayerPrefs.GetInt(KeyNight, 0) == 1;
+            TimeMode = (TimeOfDayMode)Mathf.Clamp(PlayerPrefs.GetInt(KeyTimeMode, (int)TimeOfDayMode.AutoCycle), 0, 2);
             IsWet = PlayerPrefs.GetInt(KeyWet, 0) == 1;
         }
 
@@ -68,7 +68,7 @@ namespace Overdrive.Settings
             PlayerPrefs.SetFloat(KeyEngineVol, EngineVolume);
             PlayerPrefs.SetFloat(KeyEffectsVol, EffectsVolume);
             PlayerPrefs.SetFloat(KeyAmbientVol, AmbientVolume);
-            PlayerPrefs.SetInt(KeyNight, IsNight ? 1 : 0);
+            PlayerPrefs.SetInt(KeyTimeMode, (int)TimeMode);
             PlayerPrefs.SetInt(KeyWet, IsWet ? 1 : 0);
             PlayerPrefs.Save();
         }
@@ -92,13 +92,26 @@ namespace Overdrive.Settings
             OnSettingsChanged?.Invoke();
         }
 
-        public void ToggleDayNight()
+        public void CycleTimeOfDayMode()
         {
-            IsNight = !IsNight;
-            if (dayNight != null) dayNight.SetNight(IsNight);
+            TimeOfDayMode next = TimeMode switch
+            {
+                TimeOfDayMode.AutoCycle => TimeOfDayMode.AlwaysDay,
+                TimeOfDayMode.AlwaysDay => TimeOfDayMode.AlwaysNight,
+                _ => TimeOfDayMode.AutoCycle
+            };
+            SetTimeOfDayMode(next);
+        }
+
+        public void SetTimeOfDayMode(TimeOfDayMode mode)
+        {
+            TimeMode = mode;
+            if (dayNight != null) dayNight.SetTimeOfDayMode(mode, immediate: false);
             Save();
             OnSettingsChanged?.Invoke();
         }
+
+        public void ToggleDayNight() => CycleTimeOfDayMode();
 
         public void ToggleDryWet()
         {
@@ -108,21 +121,19 @@ namespace Overdrive.Settings
             OnSettingsChanged?.Invoke();
         }
 
-        public void ApplyAll()
+        public void ApplyAll(bool immediateTime = false)
         {
             ApplyGraphics();
             AudioListener.volume = MasterVolume;
-            if (dayNight != null) dayNight.SetNight(IsNight);
+            if (dayNight != null) dayNight.SetTimeOfDayMode(TimeMode, immediate: immediateTime);
             if (wetRoad != null) wetRoad.SetWet(IsWet);
             OnSettingsChanged?.Invoke();
         }
 
         private void ApplyGraphics()
         {
-            // Uses available QualitySettings index safely (Phase 5 installs dedicated Low/Med/High URP assets).
-            int maxIdx = Mathf.Max(0, QualitySettings.names.Length - 1);
-            int targetIdx = Preset == GraphicsPreset.Low ? 0 : maxIdx;
-            QualitySettings.SetQualityLevel(Mathf.Clamp(targetIdx, 0, maxIdx), true);
+            // Dedicated Low/Medium/High URP pipeline assets are applied exclusively by
+            // GraphicsPresetController (listening to OnSettingsChanged).
         }
 
         public void BindReferences(EnvironmentDayNight dn, WetRoadController wr)
