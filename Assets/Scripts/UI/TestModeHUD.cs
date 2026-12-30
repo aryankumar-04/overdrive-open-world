@@ -40,6 +40,14 @@ namespace Overdrive.UI
         private GUIStyle _boxStyle;
         private GUIStyle _headerStyle;
         private GUIStyle _bodyStyle;
+        private bool _isVisible = true;
+
+        public bool IsVisible => _isVisible;
+
+        public void SetVisible(bool visible)
+        {
+            _isVisible = visible;
+        }
 
         private void Start()
         {
@@ -179,7 +187,7 @@ namespace Overdrive.UI
 
         private string FormatPassFail(float measured, float target, float tolPct, bool higherIsBetter = false)
         {
-            if (measured <= 0f) return "--";
+            if (measured <= 1.0f) return "--";
             float diffPct = ((measured - target) / target) * 100f;
             bool pass = Mathf.Abs(diffPct) <= tolPct || (higherIsBetter && measured >= target * (1f - tolPct / 100f) && measured <= target * (1f + tolPct / 100f));
             string tag = pass ? "<color=#4CFF7A>PASS</color>" : "<color=#FF5B5B>FAIL</color>";
@@ -210,7 +218,7 @@ namespace Overdrive.UI
 
         private void OnGUI()
         {
-            if (car == null || car.Spec == null) return;
+            if (!_isVisible || Time.timeScale <= 0f || car == null || car.Spec == null) return;
             EnsureStyles();
 
             var spec = car.Spec;
@@ -218,7 +226,7 @@ namespace Overdrive.UI
             string title = car.BrandConfig != null ? car.BrandConfig.FullDisplayTitle : "Overdrive Test Car";
 
             // Top-left telemetry & pass/fail panel
-            GUILayout.BeginArea(new Rect(16, 16, 400, 310), _boxStyle);
+            GUILayout.BeginArea(new Rect(16, 16, 400, 340), _boxStyle);
             GUILayout.Label($"<b>{title}</b>  <color=#99AABB>(Test Mode)</color>", _headerStyle);
             GUILayout.Space(4);
 

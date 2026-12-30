@@ -16,15 +16,19 @@ Read this file at the start of every session.
   - Fixed launch `D1 → D2 → D1` double-shift bug and stale Reset gear label. Verified live Unity PhysX: **0–100 = `3.30 s`**, **0–200 = `11.94 s`**, **Top Speed = `305 km/h`**.
   - Note: Gear ratios (`4.714 / 3.143 / 2.106 / 1.667 / 1.285 / 1.000 / 0.839 / 0.667`), reverse (`3.317`), and final drive (`3.204`) came from Audi MediaCenter search snippets; marked as estimates pending direct PDF URL confirmation.
 
+- **Phase 2: Final controls, cameras & lights** (approved & committed `485b05c`)
+  - Blender 5.3 split working copies (`SteeringWheel.glb`, `InteriorNoWheel.glb`, `Lights_Front.glb`, `Lights_Rear.glb`) under `Assets/Models/WorkingCopies/CarSplit/`.
+  - `CarLightsController.cs`, `EnvironmentDayNight.cs` (Option A instant Day/Night), `WetRoadController.cs`, `CameraRigController.cs` (anti-clip Chase, speed FOV, hysteresis reverse view, Interior wheel rotation + low-res `256×128` RearViewScreen only when reversing).
+
 ## In Progress / Awaiting User Testing
-- **Phase 2: Final controls, cameras & lights** *(built & compiled with 0 errors — awaiting user playtest & approval to commit)*
-  - Used **Blender 5.3** on a read-only copy of `car.glb` to export split working copies under `Assets/Models/WorkingCopies/CarSplit/`: `SteeringWheel.glb` (exact column pivot + `21.66°` tilt), `InteriorNoWheel.glb`, `Lights_Front.glb`, `Lights_Rear.glb`. Original `car.glb` / `map.glb` untouched.
-  - Added modular scripts: `CarLightsController.cs`, `EnvironmentDayNight.cs` (Option A instant Day/Night, ~0 MB VRAM), `WetRoadController.cs`, `CameraRigController.cs` (Chase w/ SphereCast anti-clipping, dynamic speed FOV, hysteresis reverse view, Interior driver eye view, smooth steering wheel rotation, low-res `256×128` RearViewScreen rendered ONLY when reversing in Interior view), `Phase2DebugBar.cs`, and `OverdrivePhase2Builder.cs`.
-  - Updated `RS6AvantGT.prefab` & `TestTrack.unity` (tucked emissive lens strips, URP low/high beams, brake glow, reverse spot, interior camera mount, mirror-mounted rear-view screen, Day/Night & Dry/Wet toggles, `M`/`Esc` key hooks ready for Phase 3).
-  - Visually verified 4 views (Chase day, Front 3/4 day, Night lights, Interior steering wheel turned 90°).
+- **Phase 3: Speedometer, minimap, full map & Pause Menu** *(built & compiled with 0 errors — awaiting user playtest & approval to commit)*
+  - Generated original procedural textures in `Assets/Textures/UI/` (`SpeedoDial.png` 0–320 km/h, `SpeedoNeedle.png`, `CircleMask.png`, `CircleRing.png`, `PlayerArrow.png`) and `Assets/Textures/Minimap/TestTrack_PlaceholderMap.png` (exact 1:1 world-mapped pre-rendered placeholder, zero extra camera).
+  - Added modular scripts: `SettingsManager.cs` (`PlayerPrefs` save/load for Graphics, Volume, Day/Night, Dry/Wet, Test Mode), `SpeedometerUI.cs`, `MinimapUI.cs`, `FullMapUI.cs`, `PauseMenuUI.cs`, and `OverdrivePhase3Builder.cs`.
+  - Replaced temporary `Phase2DebugBar` with full `OverdriveUI` Canvas (`CanvasScaler` tuned for `16:9`, `16:10`, `21:9`, `4:3`).
+  - Bottom-right dark circular speedometer (`0–320 km/h`, red speed needle, digital km/h, `D1–D8`/`N`/`R`, `ABS`/`ESP`/`TCS` lit only when active); bottom-left rotating circular minimap; `M` full map (pauses game); `Esc` Pause Menu (all 10 entries + working sub-panels).
+  - Verified visually across `16:9`, `16:10`, `21:9`, `4:3`, Full Map, and Pause Menu; hid `TestModeHUD` while paused (`Time.timeScale == 0`) so it never overlaps menus or full map.
 
 ## Pending
-- **Phase 3:** Circular speedometer (0–320 km/h speed needle, digital km/h, D1–D8/N/R, ABS/ESP/TCS), circular rotating minimap (placeholder), `M` full map, Pause Menu, aspect ratio scaling (16:9, 16:10, 21:9, 4:3).
 - **Phase 4:** Map integration (chunks, colliders, surfaces, water/ocean plane, respawn paths, pre-rendered minimap texture).
 - **Phase 5:** Freesound audio (3 options per key sound for user choice), pooled skid marks & smoke, graphics presets (Low/Med/High), **lower-detail car variant/LOD for Low settings** (e.g., hide hidden 28.8k-tri engine bay + simplified exterior mesh copy for Target B / Intel UHD 620), settings persistence, FPS counter, Credits screen, profiling & Windows build benchmark.
 
