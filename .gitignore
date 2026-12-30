@@ -75,6 +75,10 @@ secrets.json
 /Assets/Materials/Map.meta
 /Assets/Textures/Minimap/OpenWorld_Map.png
 /Assets/Textures/Minimap/OpenWorld_Map.png.meta
+/Assets/Textures/Minimap/OpenWorld_Map_HD.png
+/Assets/Textures/Minimap/OpenWorld_Map_HD.png.meta
+/Assets/Textures/Minimap/OpenWorldTiles/
+/Assets/Textures/Minimap/OpenWorldTiles.meta
 /Assets/ScriptableObjects/Map/
 /Assets/ScriptableObjects/Map.meta
 /Assets/Scenes/OpenWorld.unity

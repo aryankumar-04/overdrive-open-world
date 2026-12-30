@@ -55,6 +55,28 @@ namespace Overdrive.Input
         public event Action OnPauseToggle;
         public event Action OnEngineToggle;
 
+        /// <summary>
+        /// When true (e.g., Full Map is open), driving controls and hotkeys like C/R/L/I are suppressed
+        /// while Map (M) and Pause (Esc) continue working normally.
+        /// </summary>
+        public bool GameplayInputBlocked { get; private set; }
+
+        public void SetGameplayBlocked(bool blocked)
+        {
+            GameplayInputBlocked = blocked;
+            if (blocked)
+            {
+                RawThrottle = 0f;
+                RawBrake = 0f;
+                RawSteer = 0f;
+                Handbrake = false;
+                HighBeamHeld = false;
+                HornHeld = false;
+                LookDelta = Vector2.zero;
+                IsUsingGamepadLook = false;
+            }
+        }
+
         private bool _ownsRuntimeActions;
 
         private void Awake()
@@ -198,15 +220,31 @@ namespace Overdrive.Input
             Set(_lookAction);
         }
 
-        private void HandleReset(InputAction.CallbackContext ctx) => OnResetPressed?.Invoke();
-        private void HandleHeadlights(InputAction.CallbackContext ctx) => OnHeadlightsToggle?.Invoke();
-        private void HandleCamera(InputAction.CallbackContext ctx) => OnCameraToggle?.Invoke();
+        private void HandleReset(InputAction.CallbackContext ctx) { if (!GameplayInputBlocked && Time.timeScale > 0f) OnResetPressed?.Invoke(); }
+        private void HandleHeadlights(InputAction.CallbackContext ctx) { if (!GameplayInputBlocked && Time.timeScale > 0f) OnHeadlightsToggle?.Invoke(); }
+        private void HandleCamera(InputAction.CallbackContext ctx) { if (!GameplayInputBlocked && Time.timeScale > 0f) OnCameraToggle?.Invoke(); }
         private void HandleMap(InputAction.CallbackContext ctx) => OnMapToggle?.Invoke();
         private void HandlePause(InputAction.CallbackContext ctx) => OnPauseToggle?.Invoke();
-        private void HandleEngineToggle(InputAction.CallbackContext ctx) => OnEngineToggle?.Invoke();
+        private void HandleEngineToggle(InputAction.CallbackContext ctx) { if (!GameplayInputBlocked && Time.timeScale > 0f) OnEngineToggle?.Invoke(); }
 
         private void Update()
         {
+            if (GameplayInputBlocked)
+            {
+                RawThrottle = 0f;
+                RawBrake = 0f;
+                RawSteer = 0f;
+                IsUsingGamepadSteering = false;
+                Handbrake = false;
+                HighBeamHeld = false;
+                HornHeld = false;
+                LookDelta = Vector2.zero;
+                IsUsingGamepadLook = false;
+                Throttle = 0f;
+                Brake = 0f;
+                return;
+            }
+
             RawThrottle = _throttleAction != null ? Mathf.Clamp01(_throttleAction.ReadValue<float>()) : 0f;
             RawBrake = _brakeAction != null ? Mathf.Clamp01(_brakeAction.ReadValue<float>()) : 0f;
             RawSteer = _steerAction != null ? Mathf.Clamp(_steerAction.ReadValue<float>(), -1f, 1f) : 0f;
