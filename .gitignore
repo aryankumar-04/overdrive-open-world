@@ -64,9 +64,21 @@ crashlytics-build.properties
 *.local
 secrets.json
 
-# Keep map.glb out of Git (CC-BY-NC-ND-4.0 licence — pending Phase 4 decision)
+# Keep map.glb and ND-derived open-world assets out of Git (local-only, never distributed)
 /Assets/Models/map.glb
 /Assets/Models/map.glb.meta
+/Assets/Models/WorkingCopies/MapSplit/
+/Assets/Models/WorkingCopies/MapSplit.meta
+/Assets/Prefabs/MapChunks/
+/Assets/Prefabs/MapChunks.meta
+/Assets/Materials/Map/
+/Assets/Materials/Map.meta
+/Assets/Textures/Minimap/OpenWorld_Map.png
+/Assets/Textures/Minimap/OpenWorld_Map.png.meta
+/Assets/ScriptableObjects/Map/
+/Assets/ScriptableObjects/Map.meta
+/Assets/Scenes/OpenWorld.unity
+/Assets/Scenes/OpenWorld.unity.meta
 
 # Leave Plastic SCM metadata out of Git (do not delete .plastic/)
 .plastic/

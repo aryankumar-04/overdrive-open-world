@@ -82,6 +82,16 @@ namespace Overdrive.CameraSystem
             _currentFov = baseFov;
             SetupRearViewRT();
             SetRearViewActive(false);
+
+            // Snap chase camera cleanly behind car on Awake so frame 1 never starts underground or far away!
+            if (car != null)
+            {
+                Vector3 flatFwd = Vector3.ProjectOnPlane(car.transform.forward, Vector3.up);
+                if (flatFwd.sqrMagnitude < 0.001f) flatFwd = Vector3.forward;
+                Quaternion flatRot = Quaternion.LookRotation(flatFwd.normalized, Vector3.up);
+                transform.position = car.transform.position + flatRot * chaseOffset;
+                transform.LookAt(car.transform.position + flatRot * chaseLookOffset, Vector3.up);
+            }
         }
 
         private void OnEnable()

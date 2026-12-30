@@ -20,13 +20,19 @@ Read this file at the start of every session.
   - Blender 5.3 split working copies (`SteeringWheel.glb`, `InteriorNoWheel.glb`, `Lights_Front.glb`, `Lights_Rear.glb`) under `Assets/Models/WorkingCopies/CarSplit/`.
   - `CarLightsController.cs`, `EnvironmentDayNight.cs` (Option A instant Day/Night), `WetRoadController.cs`, `CameraRigController.cs` (anti-clip Chase, speed FOV, hysteresis reverse view, Interior wheel rotation + low-res `256×128` RearViewScreen only when reversing).
 
+- **Phase 3: Speedometer, minimap, full map & Pause Menu** (approved & committed `9a748f2`)
+  - Original procedural UI dial/needle/mask/ring/arrow textures + placeholder TestTrack map.
+  - `SettingsManager.cs` (`PlayerPrefs`), `SpeedometerUI.cs`, `MinimapUI.cs`, `FullMapUI.cs`, `PauseMenuUI.cs`, `OverdrivePhase3Builder.cs`.
+  - Visually verified `16:9`, `16:10`, `21:9`, `4:3`, Full Map, and Pause Menu.
+
 ## In Progress / Awaiting User Testing
-- **Phase 3: Speedometer, minimap, full map & Pause Menu** *(built & compiled with 0 errors — awaiting user playtest & approval to commit)*
-  - Generated original procedural textures in `Assets/Textures/UI/` (`SpeedoDial.png` 0–320 km/h, `SpeedoNeedle.png`, `CircleMask.png`, `CircleRing.png`, `PlayerArrow.png`) and `Assets/Textures/Minimap/TestTrack_PlaceholderMap.png` (exact 1:1 world-mapped pre-rendered placeholder, zero extra camera).
-  - Added modular scripts: `SettingsManager.cs` (`PlayerPrefs` save/load for Graphics, Volume, Day/Night, Dry/Wet, Test Mode), `SpeedometerUI.cs`, `MinimapUI.cs`, `FullMapUI.cs`, `PauseMenuUI.cs`, and `OverdrivePhase3Builder.cs`.
-  - Replaced temporary `Phase2DebugBar` with full `OverdriveUI` Canvas (`CanvasScaler` tuned for `16:9`, `16:10`, `21:9`, `4:3`).
-  - Bottom-right dark circular speedometer (`0–320 km/h`, red speed needle, digital km/h, `D1–D8`/`N`/`R`, `ABS`/`ESP`/`TCS` lit only when active); bottom-left rotating circular minimap; `M` full map (pauses game); `Esc` Pause Menu (all 10 entries + working sub-panels).
-  - Verified visually across `16:9`, `16:10`, `21:9`, `4:3`, Full Map, and Pause Menu; hid `TestModeHUD` while paused (`Time.timeScale == 0`) so it never overlaps menus or full map.
+- **Phase 4: Open World map integration** *(built locally & verified with 0 errors — awaiting user playtest & approval to commit scripts)*
+  - **All derived `map.glb` assets stay local-only (gitignored):** `Assets/Models/WorkingCopies/MapSplit/`, `Assets/Prefabs/MapChunks/`, `Assets/Materials/Map/`, `OpenWorld_Map.png`, `OpenWorld_RespawnPaths.asset`, and `OpenWorld.unity` are excluded from Git (and `OpenWorld.unity` is not yet added to Build Settings) pending final licence decision.
+  - Used **Blender 5.3** (read-only on `map.glb`) to scale `×100` (`5,495 × 2,750 × 91 m`) and split/combine **26,779 nodes / 12,103 unique meshes** into **25 clean `400 m × 400 m` chunk GLBs** (~200 combined meshes total!), plus **854 road respawn points**.
+  - Added modular scripts: `RespawnPathDataSO.cs`, `ChunkStreamer.cs` (load `680 m`, unload `880 m`, hysteresis, amortized 1 chunk/frame), `WaterRespawnTrigger.cs` (water + off-map Y/bounds respawn on nearest road facing along it), and `OverdrivePhase4Builder.cs`.
+  - Baked razor-sharp **`OpenWorld_Map.png`** (`1024×1024` orthographic render of real 3D city chunks — zero extra runtime camera!), converted `Vegetation` to **Alpha-Clipped Cutout** with shadow-casting OFF, added `MeshCollider` + `SurfaceTag` (`Road`, `Dirt`, `Grass`), added `OceanWaterPlane` at `Y = -0.85 m` with trigger respawn.
+  - Updated `CameraRigController.cs` to snap behind the car on `Awake()` so frame 1 never starts underground.
+  - Verified live Play Mode city screenshot (`(0, 0.35, 52)` boulevard spawn) matching minimap, roundabout, stadium, park, and buildings cleanly with **0 errors**.
 
 ## Pending
 - **Phase 4:** Map integration (chunks, colliders, surfaces, water/ocean plane, respawn paths, pre-rendered minimap texture).
