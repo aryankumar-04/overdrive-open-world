@@ -81,15 +81,45 @@ namespace Overdrive.Car
         public float ParkHoldBrakeTorque = 5500f;
         public float ParkHoldSpeedKmh = 0.8f;
 
-        [Header("Steering (Speed-Sensitive)")]
+        [Header("Steering (Arcade Speed-Sensitive)")]
+        [Tooltip("Maximum front wheel steering angle (degrees) at 0 km/h.")]
         public float MaxSteerAngleLowSpeed = 33f;
-        public float MinSteerAngleHighSpeed = 6.5f;
-        [Tooltip("Speed at which steering reaches minimum angle (km/h)")]
-        public float HighSpeedSteerRefKmh = 260f;
-        public AnimationCurve SteerAngleVsSpeedNorm = AnimationCurve.EaseInOut(0f, 1f, 1f, 0.197f);
-        public float SteerRateLowSpeed = 5.5f;
-        public float SteerRateHighSpeed = 3.2f;
-        public float SteerReturnRate = 7.5f;
+        [Tooltip("Minimum front wheel steering angle (degrees) at HighSpeedSteerRefKmh.")]
+        public float MinSteerAngleHighSpeed = 5.5f;
+        [Tooltip("Speed reference (km/h) for the normalized steering angle curve.")]
+        public float HighSpeedSteerRefKmh = 305f;
+        [Tooltip("Normalized front wheel angle vs speed (X = speed / HighSpeedSteerRefKmh, Y = angle / MaxSteerAngleLowSpeed). Default: 0->33, 50->27, 100->18, 150->12, 200->8.5, 305->5.5 deg.")]
+        public AnimationCurve SteerAngleVsSpeedNorm = DefaultSteerAngleCurve();
+        [Tooltip("Keyboard A/D steering rate (1/s) from centre to full at low speed (4.0 = 0.25 s).")]
+        public float SteerRateLowSpeed = 4.0f;
+        [Tooltip("Keyboard A/D steering rate (1/s) from centre to full at/above SteerRateHighSpeedRefKmh (2.5 = 0.40 s).")]
+        public float SteerRateHighSpeed = 2.5f;
+        [Tooltip("Speed (km/h) where keyboard turn-in reaches SteerRateHighSpeed.")]
+        public float SteerRateHighSpeedRefKmh = 100f;
+        [Tooltip("Keyboard steering return-to-centre rate (1/s) on release or reversing direction (5.56 = 0.18 s).")]
+        public float SteerReturnRate = 5.56f;
+        [Tooltip("Analogue gamepad stick deadzone before steering responds.")]
+        [Range(0f, 0.3f)] public float GamepadSteerDeadzone = 0.08f;
+        [Tooltip("Light smoothing time (seconds) for analogue gamepad steering input.")]
+        public float GamepadSteerSmoothTime = 0.03f;
+
+        [Header("Arcade Turning Assist")]
+        [Tooltip("Enable mild arcade yaw & grip assist while steering so turns bite cleanly without washing out or spinning.")]
+        public bool EnableArcadeTurnAssist = true;
+        [Tooltip("Minimum speed (km/h) before arcade turn assist activates.")]
+        public float ArcadeAssistMinSpeedKmh = 12f;
+        [Tooltip("Mild yaw-rate assist strength pulling turn rate smoothly toward target (0 = off).")]
+        public float ArcadeYawAssistStrength = 2.2f;
+        [Tooltip("Mild velocity-redirect grip assist while steering to prevent front-tyre plow (0 = off).")]
+        public float ArcadeGripAssistStrength = 1.6f;
+        [Tooltip("Max assisted yaw rate (rad/s) at low speed (~1.75 rad/s = 100 deg/s).")]
+        public float ArcadeMaxYawRateLowSpeed = 1.75f;
+        [Tooltip("Max assisted yaw rate (rad/s) at high speed (~0.65 rad/s = 37 deg/s).")]
+        public float ArcadeMaxYawRateHighSpeed = 0.65f;
+        [Tooltip("Speed (km/h) where assisted max yaw rate reaches ArcadeMaxYawRateHighSpeed.")]
+        public float ArcadeYawSpeedRefKmh = 220f;
+        [Tooltip("Interior steering wheel degrees per degree of front road wheel angle.")]
+        public float SteeringRatio = 15.8f;
 
         [Header("Suspension & Anti-Roll Bars")]
         public float SuspensionDistance = 0.22f;
@@ -177,6 +207,20 @@ namespace Overdrive.Car
             for (int i = 0; i < curve.length; i++)
                 curve.SmoothTangents(i, 0f);
             return curve;
+        }
+
+        public static AnimationCurve DefaultSteerAngleCurve()
+        {
+            // Normalized to MaxSteerAngleLowSpeed = 33 deg, HighSpeedSteerRefKmh = 305 km/h:
+            // 0: 33 deg, 50: 27 deg, 100: 18 deg, 150: 12 deg, 200: 8.5 deg, 305: 5.5 deg
+            return new AnimationCurve(
+                new Keyframe(0f, 1.0000f, 0f, -0.50f),
+                new Keyframe(50f / 305f, 27f / 33f, -1.39f, -1.39f),
+                new Keyframe(100f / 305f, 18f / 33f, -1.39f, -1.39f),
+                new Keyframe(150f / 305f, 12f / 33f, -0.88f, -0.88f),
+                new Keyframe(200f / 305f, 8.5f / 33f, -0.45f, -0.45f),
+                new Keyframe(1f, 5.5f / 33f, 0f, 0f)
+            );
         }
     }
 }

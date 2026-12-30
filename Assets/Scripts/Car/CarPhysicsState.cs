@@ -9,6 +9,14 @@ namespace Overdrive.Car
         Reverse = -1
     }
 
+    public enum EngineState
+    {
+        Off = 0,
+        Starting = 1,
+        Running = 2,
+        Stopping = 3
+    }
+
     /// <summary>
     /// Live telemetry snapshot exposed by CarController for UI, Camera, Lights, Audio, and Test Mode.
     /// </summary>
@@ -21,6 +29,7 @@ namespace Overdrive.Car
         public float Rpm;
         public float NormalizedRpm;
         public DriveMode Mode;
+        public EngineState EngineState;
         /// <summary>1..8 in Drive, 0 in Neutral, -1 in Reverse.</summary>
         public int GearIndex;
         public string GearLabel;

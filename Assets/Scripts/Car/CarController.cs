@@ -38,6 +38,32 @@ namespace Overdrive.Car
         public CarBrandConfigSO BrandConfig => brandConfig;
         public CarPhysicsState State => _state;
         public Rigidbody Rb => _rb;
+        public WheelCollider[] Wheels => _wheels;
+        public float ScrapeIntensity => _scrapeIntensity;
+
+        public struct WheelTelemetry
+        {
+            public bool Grounded;
+            public Vector3 HitPoint;
+            public Vector3 HitNormal;
+            public float ForwardSlip;
+            public float SidewaysSlip;
+            public float WheelRpm;
+            public SurfaceType Surface;
+        }
+
+        public event System.Action<float, Vector3> OnImpact;
+        public event System.Action<float, Vector3, Vector3> OnCollisionImpact;
+        public event System.Action<int, int> OnGearChanged;
+        public event System.Action<EngineState, EngineState> OnEngineStateChanged;
+        public event System.Action OnWaterSplash;
+        public event System.Action OnCarReset;
+
+        public EngineState EngineState => _engineState;
+        public bool IsEngineRunning => _engineState == EngineState.Running;
+        public float EngineStateElapsed => _engineStateTimer;
+        public float EngineStartDuration => _engineStartDuration;
+        public float EngineStopDuration => _engineStopDuration;
 
         private Rigidbody _rb;
         private readonly CarDrivetrain _drivetrain = new CarDrivetrain();
@@ -55,7 +81,29 @@ namespace Overdrive.Car
         private Vector3 _initialSpawnPos;
         private Quaternion _initialSpawnRot;
         private bool _forceWetSurface;
-        private SurfaceType[] _wheelSurfaces = new SurfaceType[4];
+        private readonly SurfaceType[] _wheelSurfaces = new SurfaceType[4];
+        private readonly WheelTelemetry[] _wheelTelemetry = new WheelTelemetry[4];
+        private readonly WheelHit[] _hitsBuffer = new WheelHit[4];
+        private readonly bool[] _groundedBuffer = new bool[4];
+        private int _lastGearIndex = 1;
+        private float _scrapeIntensity;
+        private float _scrapeTimer;
+        private EngineState _engineState = EngineState.Off;
+        private float _engineStateTimer;
+        private float _engineStartDuration = 1.58f;
+        private float _engineStopDuration = 1.16f;
+        private float _suppressGearEventsTimer = 0.6f;
+
+        public WheelTelemetry GetWheelTelemetry(int index)
+        {
+            if (index < 0 || index >= 4) return default;
+            return _wheelTelemetry[index];
+        }
+
+        public void NotifyWaterSplash()
+        {
+            OnWaterSplash?.Invoke();
+        }
 
         public bool ForceWetSurface
         {
@@ -82,13 +130,59 @@ namespace Overdrive.Car
         private void OnEnable()
         {
             if (inputReader != null)
+            {
                 inputReader.OnResetPressed += HandleQuickReset;
+                inputReader.OnEngineToggle += RequestEngineToggle;
+            }
         }
 
         private void OnDisable()
         {
             if (inputReader != null)
+            {
                 inputReader.OnResetPressed -= HandleQuickReset;
+                inputReader.OnEngineToggle -= RequestEngineToggle;
+            }
+        }
+
+        private void Start()
+        {
+            // Engine starts automatically when the game begins (Off -> Starting -> Running).
+            _suppressGearEventsTimer = 0.6f;
+            if (_engineState == EngineState.Off)
+            {
+                SetEngineState(EngineState.Starting);
+            }
+        }
+
+        public void ConfigureEngineDurations(float startDurationSeconds, float stopDurationSeconds)
+        {
+            _engineStartDuration = Mathf.Max(0.15f, startDurationSeconds);
+            _engineStopDuration = Mathf.Max(0.15f, stopDurationSeconds);
+        }
+
+        public void RequestEngineToggle()
+        {
+            if (Time.timeScale <= 0f) return;
+            if (_engineState == EngineState.Off)
+            {
+                SetEngineState(EngineState.Starting);
+            }
+            else if (_engineState == EngineState.Running)
+            {
+                SetEngineState(EngineState.Stopping);
+            }
+            // Ignore input while Starting or Stopping so clips never overlap or corrupt state.
+        }
+
+        private void SetEngineState(EngineState next)
+        {
+            if (_engineState == next) return;
+            EngineState prev = _engineState;
+            _engineState = next;
+            _engineStateTimer = 0f;
+            _state.EngineState = next;
+            OnEngineStateChanged?.Invoke(prev, next);
         }
 
         private void HandleQuickReset()
@@ -159,18 +253,56 @@ namespace Overdrive.Car
             float forwardKmh = forwardSpeedMs * 3.6f;
             float speedKmh = _rb.linearVelocity.magnitude * 3.6f;
 
-            // 1. Speed-sensitive steering with smooth keyboard response
-            float steerSpeedNorm = Mathf.Clamp01(speedKmh / Mathf.Max(1f, spec.HighSpeedSteerRefKmh));
-            float steerRate = Mathf.Lerp(spec.SteerRateLowSpeed, spec.SteerRateHighSpeed, steerSpeedNorm);
-            if (Mathf.Abs(rawSteer) < 0.01f) steerRate = spec.SteerReturnRate;
-            _currentSteerInput = Mathf.MoveTowards(_currentSteerInput, rawSteer, steerRate * dt);
+            // 1. Arcade speed-sensitive front-wheel steering (no 0.8 g cap, no rear-wheel steering)
+            bool usingGamepad = inputReader != null && inputReader.IsUsingGamepadSteering;
+            if (usingGamepad)
+            {
+                float dz = Mathf.Clamp(spec.GamepadSteerDeadzone, 0f, 0.35f);
+                float absRaw = Mathf.Abs(rawSteer);
+                float shapedRaw = absRaw <= dz ? 0f : Mathf.Sign(rawSteer) * ((absRaw - dz) / Mathf.Max(0.01f, 1f - dz));
+                float smoothAlpha = 1f - Mathf.Exp(-dt / Mathf.Max(0.005f, spec.GamepadSteerSmoothTime));
+                _currentSteerInput = Mathf.Lerp(_currentSteerInput, shapedRaw, smoothAlpha);
+            }
+            else
+            {
+                float steerRateNorm = Mathf.Clamp01(speedKmh / Mathf.Max(1f, spec.SteerRateHighSpeedRefKmh));
+                float turnInRate = Mathf.Lerp(spec.SteerRateLowSpeed, spec.SteerRateHighSpeed, steerRateNorm);
+                float returnRate = spec.SteerReturnRate;
 
-            float maxAngle = spec.MaxSteerAngleLowSpeed * spec.SteerAngleVsSpeedNorm.Evaluate(steerSpeedNorm);
+                if (Mathf.Abs(rawSteer) < 0.01f)
+                {
+                    _currentSteerInput = Mathf.MoveTowards(_currentSteerInput, 0f, returnRate * dt);
+                }
+                else if (rawSteer * _currentSteerInput < -0.0001f)
+                {
+                    // Quick, smooth A <-> D direction reversal passing cleanly through centre
+                    float distToCenter = Mathf.Abs(_currentSteerInput);
+                    float maxReturnStep = returnRate * dt;
+                    if (maxReturnStep >= distToCenter)
+                    {
+                        float remainDt = dt - (distToCenter / Mathf.Max(0.01f, returnRate));
+                        _currentSteerInput = Mathf.MoveTowards(0f, rawSteer, turnInRate * remainDt);
+                    }
+                    else
+                    {
+                        _currentSteerInput = Mathf.MoveTowards(_currentSteerInput, 0f, maxReturnStep);
+                    }
+                }
+                else
+                {
+                    _currentSteerInput = Mathf.MoveTowards(_currentSteerInput, rawSteer, turnInRate * dt);
+                }
+            }
+
+            float steerAngleNorm = Mathf.Clamp01(speedKmh / Mathf.Max(1f, spec.HighSpeedSteerRefKmh));
+            float maxAngle = spec.MaxSteerAngleLowSpeed * spec.SteerAngleVsSpeedNorm.Evaluate(steerAngleNorm);
             maxAngle = Mathf.Max(maxAngle, spec.MinSteerAngleHighSpeed);
             _currentSteerAngle = _currentSteerInput * maxAngle;
 
             if (wheelFL != null) wheelFL.steerAngle = _currentSteerAngle;
             if (wheelFR != null) wheelFR.steerAngle = _currentSteerAngle;
+            if (wheelRL != null) wheelRL.steerAngle = 0f;
+            if (wheelRR != null) wheelRR.steerAngle = 0f;
 
             // 2. Sample ground hits, surface types, slips & average wheel RPM
             float avgWheelRpm = 0f;
@@ -179,8 +311,8 @@ namespace Overdrive.Car
             float maxSideSlip = 0f;
             float avgRollRes = 0f;
             float avgDragFactor = 0f;
-            var hits = new WheelHit[4];
-            var grounded = new bool[4];
+            var hits = _hitsBuffer;
+            var grounded = _groundedBuffer;
 
             for (int i = 0; i < 4; i++)
             {
@@ -207,10 +339,26 @@ namespace Overdrive.Car
                     }
                     if (_forceWetSurface && surf == SurfaceType.Road)
                         surf = SurfaceType.WetRoad;
+
+                    _wheelTelemetry[i] = new WheelTelemetry
+                    {
+                        Grounded = true,
+                        HitPoint = hits[i].point,
+                        HitNormal = hits[i].normal,
+                        ForwardSlip = hits[i].forwardSlip,
+                        SidewaysSlip = hits[i].sidewaysSlip,
+                        WheelRpm = wc.rpm,
+                        Surface = surf
+                    };
                 }
-                else if (_forceWetSurface)
+                else
                 {
-                    surf = SurfaceType.WetRoad;
+                    if (_forceWetSurface) surf = SurfaceType.WetRoad;
+                    _wheelTelemetry[i] = new WheelTelemetry
+                    {
+                        Grounded = false,
+                        Surface = surf
+                    };
                 }
 
                 _wheelSurfaces[i] = surf;
@@ -229,7 +377,27 @@ namespace Overdrive.Car
             avgRollRes *= 0.25f;
             avgDragFactor *= 0.25f;
 
-            // 3. Drivetrain (8-speed auto, torque curve, reverse interlock, governors)
+            // 3. Engine start/stop state machine & Drivetrain (8-speed auto, torque curve, reverse interlock, governors)
+            if (_suppressGearEventsTimer > 0f) _suppressGearEventsTimer -= dt;
+            if (_engineState == EngineState.Starting)
+            {
+                _engineStateTimer += dt;
+                if (_engineStateTimer >= _engineStartDuration)
+                {
+                    SetEngineState(EngineState.Running);
+                }
+            }
+            else if (_engineState == EngineState.Stopping)
+            {
+                _engineStateTimer += dt;
+                if (_engineStateTimer >= _engineStopDuration)
+                {
+                    SetEngineState(EngineState.Off);
+                }
+            }
+
+            bool engineRunning = _engineState == EngineState.Running;
+
             _drivetrain.Step(
                 spec,
                 dt,
@@ -240,20 +408,22 @@ namespace Overdrive.Car
                 out float motorThrottle,
                 out float serviceBrake,
                 out float totalWheelTorque,
-                out bool isEngineBraking
+                out bool isEngineBraking,
+                engineRunning
             );
 
             // 4. Parking hold (prevents shaking/creeping when stopped, including on slopes)
             bool shouldParkHold = motorThrottle < 0.05f && serviceBrake < 0.05f && !handbrake && speedKmh < spec.ParkHoldSpeedKmh;
 
-            // 5. Traction Control (TCS)
+            // 5. Traction Control (TCS) — ease off during normal turns so corner exits stay lively
             bool tcsActive = false;
             float tcsScale = 1f;
             if (spec.EnableTcs && motorThrottle > 0.1f && groundedCount > 0 && !isEngineBraking && maxFwdSlip > spec.TcsSlipThreshold)
             {
                 tcsActive = true;
                 float excess = Mathf.Clamp01((maxFwdSlip - spec.TcsSlipThreshold) / 0.35f);
-                tcsScale = Mathf.Lerp(1f, 1f - spec.TcsCutStrength, excess);
+                float turnEase = Mathf.Lerp(1f, 0.35f, Mathf.Abs(_currentSteerInput));
+                tcsScale = Mathf.Lerp(1f, 1f - (spec.TcsCutStrength * turnEase), excess);
             }
             totalWheelTorque *= tcsScale;
 
@@ -291,7 +461,7 @@ namespace Overdrive.Car
                 }
             }
 
-            // 7. ESP (Electronic Stability Program) — compares actual yaw rate to expected bicycle-model yaw rate
+            // 7. ESP (Electronic Stability Program) — original HEAD formula, gentler during normal arcade turns
             bool espActive = false;
             float yawRate = _rb.angularVelocity.y;
             if (spec.EnableEsp && speedKmh > spec.EspMinSpeedKmh && groundedCount >= 3 && !handbrake)
@@ -302,7 +472,6 @@ namespace Overdrive.Car
 
                 if (Mathf.Abs(yawError) > spec.EspYawErrorThreshold)
                 {
-                    espActive = true;
                     float factor = Mathf.Clamp01((Mathf.Abs(yawError) - spec.EspYawErrorThreshold) / 1.0f);
                     float espTorque = spec.EspBrakeStrength * factor;
 
@@ -311,14 +480,16 @@ namespace Overdrive.Car
                     bool oversteering = (turningRight && yawError > 0f) || (!turningRight && yawError < 0f);
                     if (oversteering)
                     {
+                        espActive = true;
                         if (yawError > 0f) brakeTorques[0] += espTorque; // FL
                         else brakeTorques[1] += espTorque;               // FR
                     }
-                    else
+                    else if (Mathf.Abs(_currentSteerInput) < 0.25f)
                     {
-                        // Understeer correction: brake inside rear wheel
-                        if (turningRight) brakeTorques[3] += espTorque;  // RR
-                        else brakeTorques[2] += espTorque;               // RL
+                        // Mild understeer correction only when nearly straight (don't fight normal turns)
+                        espActive = true;
+                        if (turningRight) brakeTorques[3] += espTorque * 0.2f;  // RR
+                        else brakeTorques[2] += espTorque * 0.2f;               // RL
                     }
                 }
             }
@@ -353,6 +524,37 @@ namespace Overdrive.Car
             // 8. Front & rear Anti-Roll Bars
             ApplyAntiRollBar(wheelFL, wheelFR, spec.FrontAntiRoll);
             ApplyAntiRollBar(wheelRL, wheelRR, spec.RearAntiRoll);
+
+            // 8b. Mild arcade yaw & grip assist while steering (prevents front-tyre washout without spinning; off on handbrake)
+            if (spec.EnableArcadeTurnAssist && !handbrake && groundedCount >= 3 && speedKmh > spec.ArcadeAssistMinSpeedKmh)
+            {
+                float absSteer = Mathf.Abs(_currentSteerInput);
+                if (absSteer > 0.02f)
+                {
+                    float dirSign = forwardSpeedMs >= -0.5f ? 1f : -1f;
+                    float yawSpeedNorm = Mathf.Clamp01(speedKmh / Mathf.Max(1f, spec.ArcadeYawSpeedRefKmh));
+                    float maxYaw = Mathf.Lerp(spec.ArcadeMaxYawRateLowSpeed, spec.ArcadeMaxYawRateHighSpeed, yawSpeedNorm);
+                    float targetYaw = _currentSteerInput * maxYaw * dirSign;
+
+                    // Gently assist yaw rate toward target without pushing beyond maxYaw
+                    Vector3 angVel = _rb.angularVelocity;
+                    float yawBlend = 1f - Mathf.Exp(-spec.ArcadeYawAssistStrength * absSteer * dt);
+                    angVel.y = Mathf.Lerp(angVel.y, targetYaw, yawBlend);
+                    _rb.angularVelocity = angVel;
+
+                    // Gently redirect horizontal velocity toward car heading to stop front tyres plowing wide
+                    Vector3 vel = _rb.linearVelocity;
+                    Vector3 flatVel = new Vector3(vel.x, 0f, vel.z);
+                    float flatSpeed = flatVel.magnitude;
+                    if (flatSpeed > 2f)
+                    {
+                        Vector3 desiredDir = Vector3.ProjectOnPlane(transform.forward * dirSign, Vector3.up).normalized;
+                        float gripBlend = 1f - Mathf.Exp(-spec.ArcadeGripAssistStrength * absSteer * dt);
+                        Vector3 redirected = Vector3.RotateTowards(flatVel.normalized, desiredDir, gripBlend * 0.45f, 0f) * flatSpeed;
+                        _rb.linearVelocity = new Vector3(redirected.x, vel.y, redirected.z);
+                    }
+                }
+            }
 
             // 9. Aerodynamics (drag + downforce) & surface rolling resistance
             float vSq = _rb.linearVelocity.sqrMagnitude;
@@ -391,12 +593,29 @@ namespace Overdrive.Car
             }
 
             // 11. Update telemetry snapshot
+            if (_drivetrain.GearIndex != _lastGearIndex)
+            {
+                int prev = _lastGearIndex;
+                _lastGearIndex = _drivetrain.GearIndex;
+                if (engineRunning && _suppressGearEventsTimer <= 0f)
+                {
+                    OnGearChanged?.Invoke(prev, _lastGearIndex);
+                }
+            }
+
+            if (_scrapeTimer > 0f)
+            {
+                _scrapeTimer -= dt;
+                if (_scrapeTimer <= 0f) _scrapeIntensity = 0f;
+            }
+
             _state.SpeedKmh = speedKmh;
             _state.ForwardSpeedMs = forwardSpeedMs;
             _state.ForwardSpeedKmh = forwardKmh;
             _state.Rpm = _drivetrain.EngineRpm;
             _state.NormalizedRpm = Mathf.InverseLerp(spec.IdleRpm, spec.MaxRpm, _drivetrain.EngineRpm);
             _state.Mode = _drivetrain.Mode;
+            _state.EngineState = _engineState;
             _state.GearIndex = _drivetrain.GearIndex;
             _state.GearLabel = _drivetrain.GetGearLabel();
             _state.IsShifting = _drivetrain.IsShifting;
@@ -425,6 +644,39 @@ namespace Overdrive.Car
         private void LateUpdate()
         {
             SyncVisualWheelsAndCalipers();
+        }
+
+        private void OnCollisionEnter(Collision collision)
+        {
+            if (collision == null) return;
+            float speed = collision.relativeVelocity.magnitude;
+            if (speed < 1.8f) return;
+            Vector3 hitPt = collision.contactCount > 0 ? collision.GetContact(0).point : transform.position;
+            Vector3 hitNormal = collision.contactCount > 0 ? collision.GetContact(0).normal : Vector3.forward;
+            OnImpact?.Invoke(speed, hitPt);
+            OnCollisionImpact?.Invoke(speed, hitPt, hitNormal);
+        }
+
+        private void OnCollisionStay(Collision collision)
+        {
+            if (collision == null || collision.contactCount == 0) return;
+            // Detect sustained wall/barrier scraping (horizontal normal relative to up vector)
+            Vector3 normal = collision.GetContact(0).normal;
+            if (Mathf.Abs(Vector3.Dot(normal, Vector3.up)) < 0.55f && _rb != null)
+            {
+                float speedMs = _rb.linearVelocity.magnitude;
+                if (speedMs > 1.5f)
+                {
+                    _scrapeIntensity = Mathf.Clamp01(speedMs / 25f);
+                    _scrapeTimer = 0.12f;
+                }
+            }
+        }
+
+        private void OnCollisionExit(Collision collision)
+        {
+            _scrapeIntensity = 0f;
+            _scrapeTimer = 0f;
         }
 
         private void ApplyAntiRollBar(WheelCollider left, WheelCollider right, float stiffness)
@@ -568,15 +820,24 @@ namespace Overdrive.Car
             }
 
             // Immediately sync telemetry state so UI never shows stale gear (e.g. "R") right after Reset.
+            // Reset leaves the car in a clean, playable state with engine running.
+            _lastGearIndex = 1;
+            _scrapeIntensity = 0f;
+            _scrapeTimer = 0f;
+            _suppressGearEventsTimer = 0.5f;
+            _engineStateTimer = 0f;
+            _engineState = EngineState.Running;
             _state = new CarPhysicsState
             {
                 Mode = DriveMode.Drive,
+                EngineState = EngineState.Running,
                 GearIndex = 1,
                 GearLabel = "D1",
                 Rpm = spec != null ? spec.IdleRpm : 800f,
                 GroundedWheels = 4,
                 PrimarySurface = SurfaceType.Road
             };
+            OnCarReset?.Invoke();
         }
     }
 }

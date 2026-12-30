@@ -13,8 +13,7 @@ namespace Overdrive.Settings
     }
 
     /// <summary>
-    /// Stores and persists game settings (Graphics, Volume, Day/Night, Dry/Wet, Test Mode) via PlayerPrefs.
-    /// Phase 5 connects volume channels to the audio mixer and full URP assets to graphics presets.
+    /// Stores and persists game settings (Graphics, Volume, Day/Night, Dry/Wet) via PlayerPrefs.
     /// </summary>
     public class SettingsManager : MonoBehaviour
     {
@@ -25,11 +24,9 @@ namespace Overdrive.Settings
         private const string KeyAmbientVol = "od_vol_ambient";
         private const string KeyNight = "od_night";
         private const string KeyWet = "od_wet";
-        private const string KeyTestMode = "od_testmode";
 
         [SerializeField] private EnvironmentDayNight dayNight;
         [SerializeField] private WetRoadController wetRoad;
-        [SerializeField] private TestModeHUD testModeHud;
 
         public GraphicsPreset Preset { get; private set; } = GraphicsPreset.Medium;
         public float MasterVolume { get; private set; } = 0.85f;
@@ -38,7 +35,6 @@ namespace Overdrive.Settings
         public float AmbientVolume { get; private set; } = 0.65f;
         public bool IsNight { get; private set; }
         public bool IsWet { get; private set; }
-        public bool ShowTestMode { get; private set; } = true;
 
         public event Action OnSettingsChanged;
 
@@ -46,7 +42,6 @@ namespace Overdrive.Settings
         {
             if (dayNight == null) dayNight = FindAnyObjectByType<EnvironmentDayNight>();
             if (wetRoad == null) wetRoad = FindAnyObjectByType<WetRoadController>();
-            if (testModeHud == null) testModeHud = FindAnyObjectByType<TestModeHUD>();
             Load();
         }
 
@@ -64,7 +59,6 @@ namespace Overdrive.Settings
             AmbientVolume = Mathf.Clamp01(PlayerPrefs.GetFloat(KeyAmbientVol, 0.65f));
             IsNight = PlayerPrefs.GetInt(KeyNight, 0) == 1;
             IsWet = PlayerPrefs.GetInt(KeyWet, 0) == 1;
-            ShowTestMode = PlayerPrefs.GetInt(KeyTestMode, 1) == 1;
         }
 
         public void Save()
@@ -76,7 +70,6 @@ namespace Overdrive.Settings
             PlayerPrefs.SetFloat(KeyAmbientVol, AmbientVolume);
             PlayerPrefs.SetInt(KeyNight, IsNight ? 1 : 0);
             PlayerPrefs.SetInt(KeyWet, IsWet ? 1 : 0);
-            PlayerPrefs.SetInt(KeyTestMode, ShowTestMode ? 1 : 0);
             PlayerPrefs.Save();
         }
 
@@ -115,21 +108,12 @@ namespace Overdrive.Settings
             OnSettingsChanged?.Invoke();
         }
 
-        public void ToggleTestMode()
-        {
-            ShowTestMode = !ShowTestMode;
-            if (testModeHud != null) testModeHud.SetVisible(ShowTestMode);
-            Save();
-            OnSettingsChanged?.Invoke();
-        }
-
         public void ApplyAll()
         {
             ApplyGraphics();
             AudioListener.volume = MasterVolume;
             if (dayNight != null) dayNight.SetNight(IsNight);
             if (wetRoad != null) wetRoad.SetWet(IsWet);
-            if (testModeHud != null) testModeHud.SetVisible(ShowTestMode);
             OnSettingsChanged?.Invoke();
         }
 
@@ -141,11 +125,10 @@ namespace Overdrive.Settings
             QualitySettings.SetQualityLevel(Mathf.Clamp(targetIdx, 0, maxIdx), true);
         }
 
-        public void BindReferences(EnvironmentDayNight dn, WetRoadController wr, TestModeHUD tm)
+        public void BindReferences(EnvironmentDayNight dn, WetRoadController wr)
         {
             dayNight = dn;
             wetRoad = wr;
-            testModeHud = tm;
         }
     }
 }

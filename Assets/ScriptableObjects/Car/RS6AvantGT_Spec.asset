@@ -157,8 +157,8 @@ MonoBehaviour:
   ParkHoldBrakeTorque: 5500
   ParkHoldSpeedKmh: 0.8
   MaxSteerAngleLowSpeed: 33
-  MinSteerAngleHighSpeed: 6.5
-  HighSpeedSteerRefKmh: 260
+  MinSteerAngleHighSpeed: 5.5
+  HighSpeedSteerRefKmh: 305
   SteerAngleVsSpeedNorm:
     serializedVersion: 2
     m_Curve:
@@ -166,26 +166,73 @@ MonoBehaviour:
       time: 0
       value: 1
       inSlope: 0
-      outSlope: 0
+      outSlope: -0.5
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.16393442
+      value: 0.8181818
+      inSlope: -1.39
+      outSlope: -1.39
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.32786885
+      value: 0.54545456
+      inSlope: -1.39
+      outSlope: -1.39
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.4918033
+      value: 0.36363637
+      inSlope: -0.88
+      outSlope: -0.88
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.6557377
+      value: 0.25757575
+      inSlope: -0.45
+      outSlope: -0.45
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
     - serializedVersion: 3
       time: 1
-      value: 0.197
+      value: 0.16666667
       inSlope: 0
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0
+      inWeight: 0.33333334
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
     m_RotationOrder: 4
-  SteerRateLowSpeed: 5.5
-  SteerRateHighSpeed: 3.2
-  SteerReturnRate: 7.5
+  SteerRateLowSpeed: 4
+  SteerRateHighSpeed: 2.5
+  SteerRateHighSpeedRefKmh: 100
+  SteerReturnRate: 5.56
+  GamepadSteerDeadzone: 0.08
+  GamepadSteerSmoothTime: 0.03
+  EnableArcadeTurnAssist: 1
+  ArcadeAssistMinSpeedKmh: 12
+  ArcadeYawAssistStrength: 2.2
+  ArcadeGripAssistStrength: 1.6
+  ArcadeMaxYawRateLowSpeed: 1.75
+  ArcadeMaxYawRateHighSpeed: 0.65
+  ArcadeYawSpeedRefKmh: 220
+  SteeringRatio: 15.8
   SuspensionDistance: 0.22
   SuspensionTargetPosition: 0.5
   FrontSpring: 46000
@@ -231,8 +278,8 @@ MonoBehaviour:
   TcsSlipThreshold: 0.24
   TcsCutStrength: 0.65
   EnableEsp: 1
-  EspYawErrorThreshold: 0.32
-  EspBrakeStrength: 2800
+  EspYawErrorThreshold: 0.55
+  EspBrakeStrength: 1400
   EspMinSpeedKmh: 25
   SubstepSpeedThreshold: 5
   SubstepsBelowThreshold: 15

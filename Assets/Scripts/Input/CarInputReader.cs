@@ -31,21 +31,29 @@ namespace Overdrive.Input
         private InputAction _cameraAction;
         private InputAction _mapAction;
         private InputAction _pauseAction;
+        private InputAction _hornAction;
+        private InputAction _engineToggleAction;
+        private InputAction _lookAction;
 
         public float RawThrottle { get; private set; }
         public float RawBrake { get; private set; }
         public float RawSteer { get; private set; }
+        public bool IsUsingGamepadSteering { get; private set; }
+        public Vector2 LookDelta { get; private set; }
+        public bool IsUsingGamepadLook { get; private set; }
 
         public float Throttle { get; private set; }
         public float Brake { get; private set; }
         public bool Handbrake { get; private set; }
         public bool HighBeamHeld { get; private set; }
+        public bool HornHeld { get; private set; }
 
         public event Action OnResetPressed;
         public event Action OnHeadlightsToggle;
         public event Action OnCameraToggle;
         public event Action OnMapToggle;
         public event Action OnPauseToggle;
+        public event Action OnEngineToggle;
 
         private bool _ownsRuntimeActions;
 
@@ -78,6 +86,9 @@ namespace Overdrive.Input
                 _cameraAction?.Dispose();
                 _mapAction?.Dispose();
                 _pauseAction?.Dispose();
+                _hornAction?.Dispose();
+                _engineToggleAction?.Dispose();
+                _lookAction?.Dispose();
             }
         }
 
@@ -98,6 +109,9 @@ namespace Overdrive.Input
                     _cameraAction = map.FindAction("Camera", false);
                     _mapAction = map.FindAction("Map", false);
                     _pauseAction = map.FindAction("Pause", false);
+                    _hornAction = map.FindAction("Horn", false);
+                    _engineToggleAction = map.FindAction("EngineToggle", false);
+                    _lookAction = map.FindAction("Look", false);
                 }
             }
 
@@ -146,6 +160,16 @@ namespace Overdrive.Input
 
                 _pauseAction = new InputAction("Pause", InputActionType.Button);
                 _pauseAction.AddBinding("<Keyboard>/escape");
+
+                _hornAction = new InputAction("Horn", InputActionType.Button);
+                _hornAction.AddBinding("<Keyboard>/h");
+
+                _engineToggleAction = new InputAction("EngineToggle", InputActionType.Button);
+                _engineToggleAction.AddBinding("<Keyboard>/i");
+
+                _lookAction = new InputAction("Look", InputActionType.Value, expectedControlType: "Vector2");
+                _lookAction.AddBinding("<Mouse>/delta");
+                _lookAction.AddBinding("<Gamepad>/rightStick");
             }
 
             if (_resetAction != null) _resetAction.performed += HandleReset;
@@ -153,6 +177,7 @@ namespace Overdrive.Input
             if (_cameraAction != null) _cameraAction.performed += HandleCamera;
             if (_mapAction != null) _mapAction.performed += HandleMap;
             if (_pauseAction != null) _pauseAction.performed += HandlePause;
+            if (_engineToggleAction != null) _engineToggleAction.performed += HandleEngineToggle;
         }
 
         private void EnableAll(bool enable)
@@ -168,6 +193,9 @@ namespace Overdrive.Input
             Set(_cameraAction);
             Set(_mapAction);
             Set(_pauseAction);
+            Set(_hornAction);
+            Set(_engineToggleAction);
+            Set(_lookAction);
         }
 
         private void HandleReset(InputAction.CallbackContext ctx) => OnResetPressed?.Invoke();
@@ -175,14 +203,28 @@ namespace Overdrive.Input
         private void HandleCamera(InputAction.CallbackContext ctx) => OnCameraToggle?.Invoke();
         private void HandleMap(InputAction.CallbackContext ctx) => OnMapToggle?.Invoke();
         private void HandlePause(InputAction.CallbackContext ctx) => OnPauseToggle?.Invoke();
+        private void HandleEngineToggle(InputAction.CallbackContext ctx) => OnEngineToggle?.Invoke();
 
         private void Update()
         {
             RawThrottle = _throttleAction != null ? Mathf.Clamp01(_throttleAction.ReadValue<float>()) : 0f;
             RawBrake = _brakeAction != null ? Mathf.Clamp01(_brakeAction.ReadValue<float>()) : 0f;
             RawSteer = _steerAction != null ? Mathf.Clamp(_steerAction.ReadValue<float>(), -1f, 1f) : 0f;
+            IsUsingGamepadSteering = _steerAction != null && _steerAction.activeControl != null && _steerAction.activeControl.device is Gamepad;
             Handbrake = _handbrakeAction != null && _handbrakeAction.IsPressed();
             HighBeamHeld = _highBeamAction != null && _highBeamAction.IsPressed();
+            HornHeld = _hornAction != null && _hornAction.IsPressed();
+
+            if (Time.timeScale <= 0f || _lookAction == null)
+            {
+                LookDelta = Vector2.zero;
+                IsUsingGamepadLook = false;
+            }
+            else
+            {
+                LookDelta = _lookAction.ReadValue<Vector2>();
+                IsUsingGamepadLook = _lookAction.activeControl != null && _lookAction.activeControl.device is Gamepad;
+            }
 
             float dt = Time.unscaledDeltaTime;
             float tRate = RawThrottle > Throttle ? throttleRiseSpeed : throttleFallSpeed;

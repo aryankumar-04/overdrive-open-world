@@ -1,0 +1,104 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 64adecea0505d384caa40826b534cee5, type: 3}
+  m_Name: DefaultAudioConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.Audio.AudioConfigSO
+  buttonClickClip: {fileID: 8300000, guid: ce6d1bb59a27faa419230c47016c4e97, type: 3}
+  carBumpClip: {fileID: 8300000, guid: 00369a96873e68c479db08ae84ccadf5, type: 3}
+  carCrashClip: {fileID: 8300000, guid: c3fc001cbaeb27e4d9b2002c8edacd26, type: 3}
+  carHornClip: {fileID: 8300000, guid: 181502ab667f0d148ad8db46dd4ee6ca, type: 3}
+  engineHighRpmClip: {fileID: 8300000, guid: f274b2873b1b01c4da476b6aedf31346, type: 3}
+  engineIdleClip: {fileID: 8300000, guid: d16ecfbc4fedfa5438b82b53b6aedf49, type: 3}
+  engineLowRpmClip: {fileID: 8300000, guid: b40fdceecd2eb61448fc0b72a68be423, type: 3}
+  engineStartClip: {fileID: 8300000, guid: d77ee7eef7c9d70438389f31d00b886e, type: 3}
+  engineStopClip: {fileID: 8300000, guid: 4f25fd342e5e8d74ab040f8de10b748b, type: 3}
+  gearShiftClip: {fileID: 8300000, guid: 0f1370723cdc9874593c1b17bce6de79, type: 3}
+  reverseWhineClip: {fileID: 8300000, guid: 88a310eb5b5b3194b8669a826daea6b2, type: 3}
+  roadWindNoiseClip: {fileID: 8300000, guid: 15d2aedf6ad61dc44aa23558e9f2d81d, type: 3}
+  tireSkidClip: {fileID: 8300000, guid: cc7f22bd4ec5f894e9a7306f33234053, type: 3}
+  buttonClickVolume: 0.65
+  engineStartVolume: 0.95
+  engineStopVolume: 0.42
+  startToIdleBlendLead: 0.35
+  engineStopFadeOutRate: 18
+  engineIdleVolume: 0.92
+  engineLowVolume: 0.6
+  engineHighVolume: 0.28
+  throttleOffVolumeScale: 0.82
+  engineSpeedBlendInfluence: 0.15
+  engineBlendSpeedRefKmh: 260
+  idleFadeOutEnd: 0.34
+  lowFadeInStart: 0.1
+  lowPeakBlend: 0.42
+  lowFadeOutEnd: 0.8
+  highFadeInStart: 0.48
+  highFullBlend: 0.9
+  idlePitchRange: {x: 0.94, y: 1.14}
+  lowPitchRange: {x: 0.82, y: 1.24}
+  highPitchRange: {x: 0.85, y: 1.2}
+  engineSmoothRate: 10
+  engineIdleLoopCrossfade: 0.14
+  engineLowLoopCrossfade: 0.12
+  engineHighLoopCrossfade: 0.14
+  gearShiftVolume: 0.85
+  gearShiftCooldown: 0.3
+  playShiftOnReverseEngage: 0
+  gearShiftStartSuppressSeconds: 0.6
+  gearShiftResetSuppressSeconds: 0.5
+  reverseWhineVolume: 0.26
+  reverseMinSpeedKmh: 0.5
+  reverseFullSpeedKmh: 40
+  reversePitchRange: {x: 0.84, y: 1.32}
+  reverseFadeRate: 10
+  reverseLoopCrossfade: 0.14
+  hornVolume: 0.45
+  hornLoopStartSeconds: 0.09
+  hornLoopEndSeconds: 0.43
+  hornLoopCrossfade: 0.06
+  hornFadeInRate: 40
+  hornFadeOutRate: 22
+  bumpVolume: 0.52
+  bumpCompressionDeltaThreshold: 0.09
+  bumpCompressionRateThreshold: 3.2
+  bumpLandingSpeedThreshold: 1.1
+  bumpMinSpeedKmh: 4
+  bumpCooldown: 0.22
+  bumpSuppressAfterCrashSeconds: 0.25
+  bumpStartSuppressSeconds: 0.6
+  bumpPitchVariation: 0.06
+  crashVolume: 0.9
+  crashMinSpeedMs: 4.5
+  crashFullSpeedMs: 20
+  crashMaxUpNormalDot: 0.82
+  crashCooldown: 0.35
+  crashPitchVariation: 0.05
+  tireSkidVolume: 0.72
+  skidMinSpeedKmh: 10
+  skidHandbrakeMinSpeedKmh: 12
+  skidSlipThreshold: 0.25
+  skidFullSlip: 0.85
+  skidHandbrakeIntensity: 0.72
+  skidPitchRange: {x: 0.9, y: 1.12}
+  skidLoopStartSeconds: 0.15
+  skidLoopEndSeconds: 0.86
+  skidLoopCrossfade: 0.08
+  skidFadeInRate: 10
+  skidFadeOutRate: 8
+  roadWindMakeupGain: 4
+  roadWindParkedVolume: 0.22
+  roadWindMaxVolume: 0.95
+  roadWindFullSpeedKmh: 280
+  roadWindPitchRange: {x: 0.9, y: 1.25}
+  roadWindLoopStartSeconds: 0.35
+  roadWindLoopEndSeconds: 2.95
+  roadWindLoopCrossfade: 0.25
+  roadWindSmoothRate: 6

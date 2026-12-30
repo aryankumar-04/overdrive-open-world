@@ -21,8 +21,3 @@ All assets used in Overdrive are tracked here with their title, author, source l
 - **Source:** https://sketchfab.com/3d-models/drive-for-speed-map-69235d34307f4df894492f13d8dded93
 - **Licence:** **CC-BY-NC-ND-4.0** (`http://creativecommons.org/licenses/by-nc-nd/4.0/`) — NonCommercial, **NoDerivatives**.
 - **Status:** **NOT integrated yet (pending licence decision before Phase 4).** Do not publicly distribute modified/split versions under ND.
-
----
-
-## Audio (Freesound)
-*To be populated in Phase 5 after user approves 3 options per key sound (CC0 / CC BY only).*

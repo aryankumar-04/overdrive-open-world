@@ -19362,7 +19362,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1524412528720648692}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 1b73c432a232a1d4fb8e6915c78c05a3, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -60137,7 +60137,7 @@ BoxCollider:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 4597557397706278741}
-  m_Material: {fileID: 0}
+  m_Material: {fileID: 13400000, guid: 1b73c432a232a1d4fb8e6915c78c05a3, type: 2}
   m_IncludeLayers:
     serializedVersion: 2
     m_Bits: 0
@@ -73161,6 +73161,7 @@ GameObject:
   - component: {fileID: 6554240684170139333}
   - component: {fileID: 3266954471241007440}
   - component: {fileID: 200307810557690771}
+  - component: {fileID: 918884845662108831}
   m_Layer: 0
   m_Name: RS6AvantGT
   m_TagString: Untagged
@@ -73308,6 +73309,22 @@ MonoBehaviour:
   highBeamIntensityNight: 480
   brakeLightIntensity: 18
   reverseLightIntensity: 30
+--- !u!114 &918884845662108831
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 5463599799574974003}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4531d3e11b69ec94aa37e21eebf0424b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.Audio.CarAudioController
+  car: {fileID: 3266954471241007440}
+  inputReader: {fileID: 6554240684170139333}
+  settings: {fileID: 0}
+  config: {fileID: 11400000, guid: e5dc0629257b52a4f8f8e339ca6552d3, type: 2}
 --- !u!1 &5466073427066266536
 GameObject:
   m_ObjectHideFlags: 0

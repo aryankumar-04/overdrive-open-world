@@ -54,6 +54,7 @@ namespace Overdrive.UI
             IsOpen = open;
             if (panelRoot != null) panelRoot.SetActive(open);
             Time.timeScale = open ? 0f : 1f;
+            AudioListener.pause = open;
             Cursor.visible = true;
             Cursor.lockState = CursorLockMode.None;
             if (open) UpdateArrow();

@@ -587,11 +587,6 @@ namespace Overdrive.EditorTools
             esGo.AddComponent<EventSystem>();
             esGo.AddComponent<InputSystemUIInputModule>();
 
-            // Test Mode HUD
-            var hudGo = new GameObject("TestModeHUD");
-            var hud = hudGo.AddComponent<TestModeHUD>();
-            hud.Configure(carCtrl, new Vector3(0f, 0.12f, 0f), Quaternion.identity);
-
             // Save scene & register in Build Settings
             EditorSceneManager.SaveScene(scene, TestTrackScenePath);
             var scenes = new List<EditorBuildSettingsScene> { new EditorBuildSettingsScene(TestTrackScenePath, true) };

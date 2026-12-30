@@ -56,6 +56,7 @@ namespace Overdrive.Map
             if (hitCar == null) return;
 
             if (car == null) car = hitCar;
+            hitCar.NotifyWaterSplash();
             RespawnCar(hitCar.transform.position);
         }
 

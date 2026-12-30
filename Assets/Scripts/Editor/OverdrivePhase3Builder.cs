@@ -17,7 +17,7 @@ namespace Overdrive.EditorTools
     /// - Bottom-right dark circular speedometer (0-320 km/h, red speed needle, digital km/h, gear, ABS/ESP/TCS)
     /// - Bottom-left circular rotating minimap (pre-rendered placeholder texture, zero extra camera)
     /// - M full map overlay (pauses game)
-    /// - Esc pause menu (Resume, Restart, Graphics, Volume, Controls, Day/Night, Dry/Wet, Test Mode, Credits, Quit)
+    /// - Esc pause menu (Resume, Restart, Graphics, Volume, Controls, Day/Night, Dry/Wet, Credits, Quit)
     /// - CanvasScaler configured for 16:9, 16:10, 21:9, and 4:3
     /// </summary>
     public static class OverdrivePhase3Builder
@@ -62,12 +62,11 @@ namespace Overdrive.EditorTools
                 var input = car != null ? car.GetComponent<CarInputReader>() : null;
                 var dayNight = UnityEngine.Object.FindAnyObjectByType<EnvironmentDayNight>();
                 var wetRoad = UnityEngine.Object.FindAnyObjectByType<WetRoadController>();
-                var testHud = UnityEngine.Object.FindAnyObjectByType<TestModeHUD>();
 
                 // SettingsManager
                 var smGo = new GameObject("SettingsManager");
                 var sm = smGo.AddComponent<SettingsManager>();
-                sm.BindReferences(dayNight, wetRoad, testHud);
+                sm.BindReferences(dayNight, wetRoad);
 
                 // Root Canvas (scales cleanly at 16:9, 16:10, 21:9, 4:3)
                 var canvasGo = new GameObject("OverdriveUI");
@@ -93,7 +92,7 @@ namespace Overdrive.EditorTools
                 var fullMap = BuildFullMap(canvasGo.transform, car, input, mapSpr, arrowSpr);
 
                 // 4. Pause Menu Overlay (Esc)
-                var pauseMenu = BuildPauseMenu(canvasGo.transform, car, input, sm, fullMap, testHud);
+                var pauseMenu = BuildPauseMenu(canvasGo.transform, car, input, sm, fullMap);
 
                 // Cross-wire PauseMenu into FullMapUI
                 var fmso = new SerializedObject(fullMap);
@@ -276,8 +275,7 @@ namespace Overdrive.EditorTools
             CarController car,
             CarInputReader input,
             SettingsManager sm,
-            FullMapUI fullMap,
-            TestModeHUD testHud)
+            FullMapUI fullMap)
         {
             var controller = CreateRect("PauseMenuController", parent);
             Stretch(controller);
@@ -314,7 +312,6 @@ namespace Overdrive.EditorTools
             CreateButton(menuBox, "Controls", BtnColor, pause.OnControlsClicked);
             var (_, dnTxt) = CreateButton(menuBox, "Time: DAY", BtnColor, pause.OnDayNightClicked);
             var (_, dwTxt) = CreateButton(menuBox, "Road: DRY", BtnColor, pause.OnDryWetClicked);
-            var (_, tmTxt) = CreateButton(menuBox, "Test Mode: ON", BtnColor, pause.OnTestModeClicked);
             CreateButton(menuBox, "Credits", BtnColor, pause.OnCreditsClicked);
             CreateButton(menuBox, "Quit", BtnColor, pause.OnQuitClicked);
 
@@ -336,7 +333,7 @@ namespace Overdrive.EditorTools
             var sEngine = CreateSliderRow(volPanel, "Engine", pause.OnVolumeSliderChanged);
             var sEffects = CreateSliderRow(volPanel, "Effects", pause.OnVolumeSliderChanged);
             var sAmbient = CreateSliderRow(volPanel, "Ambient", pause.OnVolumeSliderChanged);
-            var volNote = CreateText("Note", volPanel, "Audio channels connect in Phase 5.", 14, TextAnchor.MiddleCenter, TextMuted, FontStyle.Italic);
+            var volNote = CreateText("Note", volPanel, "Engine, Effects, and Ambient levels.", 14, TextAnchor.MiddleCenter, TextMuted, FontStyle.Italic);
             volNote.rectTransform.sizeDelta = new Vector2(0f, 26f);
             volPanel.gameObject.SetActive(false);
 
@@ -347,13 +344,16 @@ namespace Overdrive.EditorTools
                 "S  /  Down     —  Brake (hold when stopped: Reverse)\n" +
                 "A / D          —  Steer Left / Right\n" +
                 "Space          —  Handbrake\n" +
+                "I              —  Engine Start / Stop\n" +
+                "H (hold)       —  Horn\n" +
                 "L              —  Headlights Toggle\n" +
                 "F (hold)       —  High Beam\n" +
-                "C              —  Change Camera (Chase / Interior)\n" +
+                "C              —  Change Camera (Chase / Free / Interior)\n" +
+                "Mouse (Free)   —  Orbit Camera\n" +
                 "M              —  Full Map (Pauses Game)\n" +
                 "Esc            —  Pause Menu\n" +
-                "R              —  Reset Car (Test Mode)",
-                17, TextAnchor.UpperLeft, TextLight, FontStyle.Normal);
+                "R              —  Reset Car",
+                16, TextAnchor.UpperLeft, TextLight, FontStyle.Normal);
             ctrlBody.rectTransform.sizeDelta = new Vector2(0f, 340f);
             ctrlPanel.gameObject.SetActive(false);
 
@@ -363,11 +363,9 @@ namespace Overdrive.EditorTools
                 "<b>2024 Audi RS6 Avant GT (car.glb)</b>\n" +
                 "Author: Ddiaz Design (Sketchfab)\n" +
                 "Licence: CC-BY-NC-SA-4.0 (Non-Commercial, ShareAlike)\n\n" +
-                "<b>World Map (map.glb — not yet integrated)</b>\n" +
+                "<b>World Map (map.glb)</b>\n" +
                 "Author: amogusstrikesback2 (Sketchfab)\n" +
-                "Licence: CC-BY-NC-ND-4.0 (Pending Phase 4 decision)\n\n" +
-                "<b>Audio (Freesound)</b>\n" +
-                "To be added in Phase 5 (CC0 / CC BY only).\n\n" +
+                "Licence: CC-BY-NC-ND-4.0 (Local/personal use only — NoDerivatives)\n\n" +
                 "<i>Note: Check Audi trademark rules before public release.</i>",
                 16, TextAnchor.UpperLeft, TextLight, FontStyle.Normal);
             credBody.supportRichText = true;
@@ -380,7 +378,6 @@ namespace Overdrive.EditorTools
             so.FindProperty("inputReader").objectReferenceValue = input;
             so.FindProperty("settings").objectReferenceValue = sm;
             so.FindProperty("fullMap").objectReferenceValue = fullMap;
-            so.FindProperty("testModeHud").objectReferenceValue = testHud;
             so.FindProperty("rootPanel").objectReferenceValue = overlay.gameObject;
             so.FindProperty("graphicsPanel").objectReferenceValue = gfxPanel.gameObject;
             so.FindProperty("volumePanel").objectReferenceValue = volPanel.gameObject;
@@ -388,7 +385,6 @@ namespace Overdrive.EditorTools
             so.FindProperty("creditsPanel").objectReferenceValue = credPanel.gameObject;
             so.FindProperty("dayNightLabel").objectReferenceValue = dnTxt;
             so.FindProperty("dryWetLabel").objectReferenceValue = dwTxt;
-            so.FindProperty("testModeLabel").objectReferenceValue = tmTxt;
             so.FindProperty("graphicsStatusLabel").objectReferenceValue = gfxStatus;
             so.FindProperty("masterSlider").objectReferenceValue = sMaster;
             so.FindProperty("engineSlider").objectReferenceValue = sEngine;

@@ -1,0 +1,53 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: f7d453969ba3c03479a574042169df2c, type: 3}
+  m_Name: DefaultCameraConfig
+  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.CameraSystem.CameraConfigSO
+  ChaseOffset: {x: 0, y: 2.25, z: -6.1}
+  ChaseLookOffset: {x: 0, y: 1.02, z: 2.2}
+  VerticalFollowRate: 10
+  ChaseYawSmoothTime: 0.15
+  ChaseMaxYawLagDeg: 20
+  ChaseLookRotationRate: 15
+  ResetSnapDistance: 15
+  CollisionRadius: 0.35
+  MinWallDistance: 1.6
+  MinHeightAboveGround: 0.65
+  BaseFov: 60
+  MaxSpeedFov: 76
+  FovSpeedRefKmh: 300
+  FovSmoothRate: 5
+  InteriorFov: 64
+  ReverseEnterSpeedKmh: -3
+  ReverseEnterDelay: 0.35
+  ReverseExitSpeedKmh: 1
+  ReverseExitDelay: 0.25
+  ReverseSwingSpeed: 2.8
+  SteeringWheelSmoothRate: 16
+  SteeringWheelMaxVisualDeg: 450
+  FallbackSteeringRatio: 15.8
+  FreeOrbitDistance: 6.2
+  FreePivotOffset: {x: 0, y: 1.15, z: 0}
+  FreeDefaultPitchDeg: 10.2
+  FreePitchMinDeg: 5
+  FreePitchMaxDeg: 65
+  FreeMouseSensitivityX: 0.14
+  FreeMouseSensitivityY: 0.11
+  FreeGamepadSensitivityX: 140
+  FreeGamepadSensitivityY: 100
+  FreeInvertY: 0
+  FreeRotationSmoothTime: 0.055
+  FreeMouseDeadzone: 0.75
+  FreeGamepadDeadzone: 0.12
+  FreeRecenterSpeedThresholdKmh: 3
+  FreeRecenterIdleDelay: 2
+  FreeRecenterSmoothTime: 0.45

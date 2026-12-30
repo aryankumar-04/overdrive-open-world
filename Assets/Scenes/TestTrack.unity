@@ -304,7 +304,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 16
+    m_FontSize: 15
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
@@ -315,11 +315,11 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: "<b>2024 Audi RS6 Avant GT (car.glb)</b>\nAuthor: Ddiaz Design (Sketchfab)\nLicence:
-    CC-BY-NC-SA-4.0 (Non-Commercial, ShareAlike)\n\n<b>World Map (map.glb \u2014
-    not yet integrated)</b>\nAuthor: amogusstrikesback2 (Sketchfab)\nLicence: CC-BY-NC-ND-4.0
-    (Pending Phase 4 decision)\n\n<b>Audio (Freesound)</b>\nTo be added in Phase
-    5 (CC0 / CC BY only).\n\n<i>Note: Check Audi trademark rules before public release.</i>"
+  m_Text: "OVERDRIVE \u2014 CREDITS & LICENCES\n\n3D MODELS\n\u2022 2024 Audi RS6
+    Avant GT \u2014 Ddiaz Design (Sketchfab)\n  CC-BY-NC-SA-4.0 (NonCommercial, ShareAlike)\n\u2022
+    drive for speed - map \u2014 amogusstrikesback2 (Sketchfab)\n  CC-BY-NC-ND-4.0
+    (Local/personal use only \u2014 NoDerivatives)\n\nNote: Check Audi trademark
+    rules before any public release."
 --- !u!222 &7502877
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -2726,6 +2726,85 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 178381975}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &179557828
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 179557829}
+  - component: {fileID: 179557831}
+  - component: {fileID: 179557830}
+  m_Layer: 0
+  m_Name: Label
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &179557829
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 179557828}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 1194304756}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0, y: 0}
+  m_AnchorMax: {x: 1, y: 1}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 0, y: 0}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &179557830
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 179557828}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.95, g: 0.97, b: 1, a: 1}
+  m_RaycastTarget: 0
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_FontData:
+    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
+    m_FontSize: 18
+    m_FontStyle: 1
+    m_BestFit: 0
+    m_MinSize: 10
+    m_MaxSize: 40
+    m_Alignment: 4
+    m_AlignByGeometry: 0
+    m_RichText: 1
+    m_HorizontalOverflow: 0
+    m_VerticalOverflow: 0
+    m_LineSpacing: 1
+  m_Text: Open World Mode
+--- !u!222 &179557831
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 179557828}
+  m_CullTransparentMesh: 1
 --- !u!1 &225316840
 GameObject:
   m_ObjectHideFlags: 0
@@ -4060,7 +4139,6 @@ MonoBehaviour:
   inputReader: {fileID: 1943393073}
   settings: {fileID: 461514496}
   fullMap: {fileID: 121672025}
-  testModeHud: {fileID: 2063902057}
   rootPanel: {fileID: 1665527284}
   graphicsPanel: {fileID: 496777902}
   volumePanel: {fileID: 455381316}
@@ -4068,7 +4146,6 @@ MonoBehaviour:
   creditsPanel: {fileID: 917848674}
   dayNightLabel: {fileID: 1500085180}
   dryWetLabel: {fileID: 1206397397}
-  testModeLabel: {fileID: 1119932412}
   graphicsStatusLabel: {fileID: 459811102}
   masterSlider: {fileID: 1975710351}
   engineSlider: {fileID: 1769208752}
@@ -5932,6 +6009,7 @@ GameObject:
   m_Component:
   - component: {fileID: 461514497}
   - component: {fileID: 461514496}
+  - component: {fileID: 461514498}
   m_Layer: 0
   m_Name: SettingsManager
   m_TagString: Untagged
@@ -5953,7 +6031,6 @@ MonoBehaviour:
   m_EditorClassIdentifier: Assembly-CSharp::Overdrive.Settings.SettingsManager
   dayNight: {fileID: 2007150558}
   wetRoad: {fileID: 2007150557}
-  testModeHud: {fileID: 2063902057}
 --- !u!4 &461514497
 Transform:
   m_ObjectHideFlags: 0
@@ -5969,6 +6046,27 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &461514498
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 461514495}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 20246fdd5bf1fa149bdd18850b08965b, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.Settings.GraphicsPresetController
+  lowAsset: {fileID: 11400000, guid: 264fa1d17d77cbf43b96599121199da5, type: 2}
+  mediumAsset: {fileID: 11400000, guid: b86f5b4dda772414f8a0dd840e044984, type: 2}
+  highAsset: {fileID: 11400000, guid: 4c964b57aa960f740a703468d414b6d0, type: 2}
+  settings: {fileID: 0}
+  chunkStreamer: {fileID: 0}
+  tyreEffects: {fileID: 0}
+  mainCamera: {fileID: 0}
+  car: {fileID: 0}
+  hiddenEngineBayObjects: []
 --- !u!1 &463481105
 GameObject:
   m_ObjectHideFlags: 0
@@ -7418,6 +7516,52 @@ CanvasRenderer:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 607199842}
   m_CullTransparentMesh: 1
+--- !u!1 &608298099
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 608298101}
+  - component: {fileID: 608298100}
+  m_Layer: 0
+  m_Name: FpsCounterUI
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &608298100
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608298099}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 866105b39b8c66a43af53dfe5dc6d550, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.UI.FpsCounterUI
+  showCounter: 1
+  settings: {fileID: 461514496}
+--- !u!4 &608298101
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 608298099}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &611228403
 GameObject:
   m_ObjectHideFlags: 0
@@ -7457,8 +7601,8 @@ RectTransform:
   - {fileID: 735121140}
   - {fileID: 456922773}
   - {fileID: 487768310}
-  - {fileID: 626846068}
   - {fileID: 1849275872}
+  - {fileID: 1194304756}
   - {fileID: 1004081908}
   m_Father: {fileID: 1665527285}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
@@ -7530,139 +7674,6 @@ CanvasRenderer:
   m_PrefabInstance: {fileID: 0}
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 611228403}
-  m_CullTransparentMesh: 1
---- !u!1 &626846067
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 626846068}
-  - component: {fileID: 626846071}
-  - component: {fileID: 626846070}
-  - component: {fileID: 626846069}
-  m_Layer: 0
-  m_Name: Btn_Test_Mode:_ON
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!224 &626846068
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 626846067}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children:
-  - {fileID: 1119932414}
-  m_Father: {fileID: 611228404}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0.5, y: 0.5}
-  m_AnchorMax: {x: 0.5, y: 0.5}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 52}
-  m_Pivot: {x: 0.5, y: 0.5}
---- !u!114 &626846069
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 626846067}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
-  m_Navigation:
-    m_Mode: 3
-    m_WrapAround: 0
-    m_SelectOnUp: {fileID: 0}
-    m_SelectOnDown: {fileID: 0}
-    m_SelectOnLeft: {fileID: 0}
-    m_SelectOnRight: {fileID: 0}
-  m_Transition: 1
-  m_Colors:
-    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
-    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
-    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
-    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
-    m_ColorMultiplier: 1
-    m_FadeDuration: 0.1
-  m_SpriteState:
-    m_HighlightedSprite: {fileID: 0}
-    m_PressedSprite: {fileID: 0}
-    m_SelectedSprite: {fileID: 0}
-    m_DisabledSprite: {fileID: 0}
-  m_AnimationTriggers:
-    m_NormalTrigger: Normal
-    m_HighlightedTrigger: Highlighted
-    m_PressedTrigger: Pressed
-    m_SelectedTrigger: Selected
-    m_DisabledTrigger: Disabled
-  m_Interactable: 1
-  m_TargetGraphic: {fileID: 626846070}
-  m_OnClick:
-    m_PersistentCalls:
-      m_Calls:
-      - m_Target: {fileID: 319643048}
-        m_TargetAssemblyTypeName: Overdrive.UI.PauseMenuUI, Assembly-CSharp
-        m_MethodName: OnTestModeClicked
-        m_Mode: 0
-        m_Arguments:
-          m_ObjectArgument: {fileID: 0}
-          m_ObjectArgumentAssemblyTypeName: 
-          m_IntArgument: 0
-          m_FloatArgument: 0
-          m_StringArgument: 
-          m_BoolArgument: 0
-        m_CallState: 2
---- !u!114 &626846070
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 626846067}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.16, g: 0.19, b: 0.24, a: 0.95}
-  m_RaycastTarget: 1
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_Sprite: {fileID: 0}
-  m_Type: 0
-  m_PreserveAspect: 0
-  m_FillCenter: 1
-  m_FillMethod: 4
-  m_FillAmount: 1
-  m_FillClockwise: 1
-  m_FillOrigin: 0
-  m_UseSpriteMesh: 0
-  m_PixelsPerUnitMultiplier: 1
---- !u!222 &626846071
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 626846067}
   m_CullTransparentMesh: 1
 --- !u!1 &635132077
 GameObject:
@@ -8593,6 +8604,7 @@ GameObject:
   - component: {fileID: 699271362}
   - component: {fileID: 699271361}
   - component: {fileID: 699271360}
+  - component: {fileID: 699271364}
   m_Layer: 0
   m_Name: OverdriveUI
   m_TagString: Untagged
@@ -8687,6 +8699,20 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0, y: 0}
+--- !u!114 &699271364
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 699271359}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d796801d0012bea4eb050638d4c1bf17, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.Audio.UISoundPlayer
+  config: {fileID: 11400000, guid: e5dc0629257b52a4f8f8e339ca6552d3, type: 2}
+  settings: {fileID: 0}
 --- !u!1 &706327446
 GameObject:
   m_ObjectHideFlags: 0
@@ -12183,6 +12209,73 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 945735912}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &948314469
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 948314471}
+  - component: {fileID: 948314470}
+  m_Layer: 0
+  m_Name: TyreEffectsManager
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &948314470
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 948314469}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 0e253f13a3adca64095648359a5e6674, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.Effects.TyreEffectsManager
+  car: {fileID: 1943393067}
+  maxSkidQuads: 360
+  skidWidth: 0.27
+  skidGroundOffset: 0.025
+  minSegmentDist: 0.35
+  skidSlipThreshold: 0.28
+  skidMaterial: {fileID: 0}
+  maxSmokeParticles: 140
+  maxDustParticles: 75
+  maxDebrisParticles: 85
+  maxGrassParticles: 70
+  maxSprayParticles: 60
+  smokeMaterial: {fileID: 2100000, guid: 0faeed0e9fe49444cac756fab504dffe, type: 2}
+  dustMaterial: {fileID: 2100000, guid: 5779c3b0ddb835c448144fc19a8b05fe, type: 2}
+  debrisMaterial: {fileID: 2100000, guid: f4e180301e044a4478e04ad1f364162d, type: 2}
+  grassMaterial: {fileID: 2100000, guid: 4c4f43eecf39c694299f4cf114a2fbb1, type: 2}
+  sprayMaterial: {fileID: 2100000, guid: 716a01bfe288e8443946cdcfb5fc2b43, type: 2}
+  softDustTexture: {fileID: 2800000, guid: 67dc48b87c1be894ab8e9b08044b956b, type: 3}
+  debrisAtlasTexture: {fileID: 2800000, guid: 907aad63431459040962f93ca65295a5, type: 3}
+  grassAtlasTexture: {fileID: 2800000, guid: 7500ef14521c9084fb9ee813e51cba72, type: 3}
+  sprayDropTexture: {fileID: 2800000, guid: 73efa16679f8d6a4caf077c1d10b860d, type: 3}
+  smokeSlipThreshold: 0.36
+  smokeRatePerWheel: 28
+--- !u!4 &948314471
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 948314469}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &948596420
 GameObject:
   m_ObjectHideFlags: 0
@@ -13367,29 +13460,12 @@ MonoBehaviour:
   car: {fileID: 1943393067}
   inputReader: {fileID: 1943393073}
   mainCamera: {fileID: 0}
-  chaseOffset: {x: 0, y: 2.25, z: -6.1}
-  chaseLookOffset: {x: 0, y: 1.02, z: 2.2}
-  chaseFollowSmoothTime: 0.08
-  chaseRotationSpeed: 8.5
-  collisionRadius: 0.35
-  minWallDistance: 1.6
-  minHeightAboveGround: 0.65
+  config: {fileID: 11400000, guid: 02661d95decc55b4a80042d410ffb9e1, type: 2}
   collisionMask:
     serializedVersion: 2
     m_Bits: 4294967295
-  baseFov: 60
-  maxSpeedFov: 76
-  fovSpeedRefKmh: 300
-  interiorFov: 64
-  reverseEnterSpeedKmh: -3
-  reverseEnterDelay: 0.35
-  reverseExitSpeedKmh: 1
-  reverseExitDelay: 0.25
-  reverseSwingSpeed: 4.5
   interiorMount: {fileID: 1943393070}
   steeringWheelVisual: {fileID: 1943393071}
-  maxSteeringWheelDeg: 270
-  steeringWheelSmooth: 14
   rearViewCamera: {fileID: 1943393069}
   rearViewScreenObject: {fileID: 1943393068}
   rearViewWidth: 256
@@ -14760,85 +14836,6 @@ MonoBehaviour:
   mapImageRect: {fileID: 1073950629}
   worldMinXZ: {x: -2060, y: -200}
   worldMaxXZ: {x: 1940, y: 3800}
---- !u!1 &1119932411
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 1119932414}
-  - component: {fileID: 1119932413}
-  - component: {fileID: 1119932412}
-  m_Layer: 0
-  m_Name: Label
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &1119932412
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1119932411}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 5f7201a12d95ffc409449d95f23cf332, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Text
-  m_Material: {fileID: 0}
-  m_Color: {r: 0.94, g: 0.96, b: 0.98, a: 1}
-  m_RaycastTarget: 0
-  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
-  m_Maskable: 1
-  m_OnCullStateChanged:
-    m_PersistentCalls:
-      m_Calls: []
-  m_FontData:
-    m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 19
-    m_FontStyle: 1
-    m_BestFit: 0
-    m_MinSize: 10
-    m_MaxSize: 40
-    m_Alignment: 4
-    m_AlignByGeometry: 0
-    m_RichText: 1
-    m_HorizontalOverflow: 0
-    m_VerticalOverflow: 0
-    m_LineSpacing: 1
-  m_Text: 'Test Mode: ON'
---- !u!222 &1119932413
-CanvasRenderer:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1119932411}
-  m_CullTransparentMesh: 1
---- !u!224 &1119932414
-RectTransform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1119932411}
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 626846068}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
-  m_AnchorMin: {x: 0, y: 0}
-  m_AnchorMax: {x: 1, y: 1}
-  m_AnchoredPosition: {x: 0, y: 0}
-  m_SizeDelta: {x: 0, y: 0}
-  m_Pivot: {x: 0.5, y: 0.5}
 --- !u!1 &1124351731
 GameObject:
   m_ObjectHideFlags: 0
@@ -15678,6 +15675,160 @@ RectTransform:
   m_AnchoredPosition: {x: 0, y: 0}
   m_SizeDelta: {x: 0, y: 0}
   m_Pivot: {x: 0.5, y: 0.5}
+--- !u!1 &1194304755
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1194304756}
+  - component: {fileID: 1194304760}
+  - component: {fileID: 1194304759}
+  - component: {fileID: 1194304758}
+  - component: {fileID: 1194304757}
+  m_Layer: 0
+  m_Name: SwitchSceneButton
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!224 &1194304756
+RectTransform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1194304755}
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children:
+  - {fileID: 179557829}
+  m_Father: {fileID: 611228404}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+  m_AnchorMin: {x: 0.5, y: 0.5}
+  m_AnchorMax: {x: 0.5, y: 0.5}
+  m_AnchoredPosition: {x: 0, y: 0}
+  m_SizeDelta: {x: 100, y: 100}
+  m_Pivot: {x: 0.5, y: 0.5}
+--- !u!114 &1194304757
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1194304755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 306cc8c2b49d7114eaa3623786fc2126, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.LayoutElement
+  m_IgnoreLayout: 0
+  m_MinWidth: -1
+  m_MinHeight: -1
+  m_PreferredWidth: -1
+  m_PreferredHeight: 46
+  m_FlexibleWidth: 1
+  m_FlexibleHeight: -1
+  m_LayoutPriority: 1
+--- !u!114 &1194304758
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1194304755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 4e29b1a8efbd4b44bb3f3716e73f07ff, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Button
+  m_Navigation:
+    m_Mode: 3
+    m_WrapAround: 0
+    m_SelectOnUp: {fileID: 0}
+    m_SelectOnDown: {fileID: 0}
+    m_SelectOnLeft: {fileID: 0}
+    m_SelectOnRight: {fileID: 0}
+  m_Transition: 1
+  m_Colors:
+    m_NormalColor: {r: 1, g: 1, b: 1, a: 1}
+    m_HighlightedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_PressedColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 1}
+    m_SelectedColor: {r: 0.9607843, g: 0.9607843, b: 0.9607843, a: 1}
+    m_DisabledColor: {r: 0.78431374, g: 0.78431374, b: 0.78431374, a: 0.5019608}
+    m_ColorMultiplier: 1
+    m_FadeDuration: 0.1
+  m_SpriteState:
+    m_HighlightedSprite: {fileID: 0}
+    m_PressedSprite: {fileID: 0}
+    m_SelectedSprite: {fileID: 0}
+    m_DisabledSprite: {fileID: 0}
+  m_AnimationTriggers:
+    m_NormalTrigger: Normal
+    m_HighlightedTrigger: Highlighted
+    m_PressedTrigger: Pressed
+    m_SelectedTrigger: Selected
+    m_DisabledTrigger: Disabled
+  m_Interactable: 1
+  m_TargetGraphic: {fileID: 1194304759}
+  m_OnClick:
+    m_PersistentCalls:
+      m_Calls:
+      - m_Target: {fileID: 319643048}
+        m_TargetAssemblyTypeName: Overdrive.UI.PauseMenuUI, Assembly-CSharp
+        m_MethodName: OnSwitchSceneClicked
+        m_Mode: 0
+        m_Arguments:
+          m_ObjectArgument: {fileID: 0}
+          m_ObjectArgumentAssemblyTypeName: 
+          m_IntArgument: 0
+          m_FloatArgument: 0
+          m_StringArgument: 
+          m_BoolArgument: 0
+        m_CallState: 2
+--- !u!114 &1194304759
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1194304755}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: fe87c0e1cc204ed48ad3b37840f39efc, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: UnityEngine.UI::UnityEngine.UI.Image
+  m_Material: {fileID: 0}
+  m_Color: {r: 0.18, g: 0.34, b: 0.52, a: 0.96}
+  m_RaycastTarget: 1
+  m_RaycastPadding: {x: 0, y: 0, z: 0, w: 0}
+  m_Maskable: 1
+  m_OnCullStateChanged:
+    m_PersistentCalls:
+      m_Calls: []
+  m_Sprite: {fileID: 0}
+  m_Type: 0
+  m_PreserveAspect: 0
+  m_FillCenter: 1
+  m_FillMethod: 4
+  m_FillAmount: 1
+  m_FillClockwise: 1
+  m_FillOrigin: 0
+  m_UseSpriteMesh: 0
+  m_PixelsPerUnitMultiplier: 1
+--- !u!222 &1194304760
+CanvasRenderer:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1194304755}
+  m_CullTransparentMesh: 1
 --- !u!1 &1197299506
 GameObject:
   m_ObjectHideFlags: 0
@@ -15848,6 +15999,7 @@ GameObject:
   m_Component:
   - component: {fileID: 1200972645}
   - component: {fileID: 1200972644}
+  - component: {fileID: 1200972646}
   m_Layer: 0
   m_Name: Sun Light
   m_TagString: Untagged
@@ -15935,6 +16087,35 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1200972646
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1200972643}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 474bcb49853aa07438625e644c072ee6, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Unity.RenderPipelines.Universal.Runtime::UnityEngine.Rendering.Universal.UniversalAdditionalLightData
+  m_UsePipelineSettings: 1
+  m_AdditionalLightsShadowResolutionTier: 2
+  m_CustomShadowLayers: 0
+  m_LightCookieSize: {x: 1, y: 1}
+  m_LightCookieOffset: {x: 0, y: 0}
+  m_SoftShadowQuality: 0
+  m_RenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_ShadowRenderingLayersMask:
+    serializedVersion: 0
+    m_Bits: 1
+  m_Version: 4
+  m_LightLayerMask: 1
+  m_ShadowLayerMask: 1
+  m_RenderingLayers: 1
+  m_ShadowRenderingLayers: 1
 --- !u!1 &1206397396
 GameObject:
   m_ObjectHideFlags: 0
@@ -20730,7 +20911,7 @@ MonoBehaviour:
     m_FontStyle: 1
     m_BestFit: 0
     m_MinSize: 10
-    m_MaxSize: 40
+    m_MaxSize: 42
     m_Alignment: 4
     m_AlignByGeometry: 0
     m_RichText: 1
@@ -24138,7 +24319,7 @@ MonoBehaviour:
       m_Calls: []
   m_FontData:
     m_Font: {fileID: 10102, guid: 0000000000000000e000000000000000, type: 0}
-    m_FontSize: 17
+    m_FontSize: 15
     m_FontStyle: 0
     m_BestFit: 0
     m_MinSize: 10
@@ -24151,10 +24332,11 @@ MonoBehaviour:
     m_LineSpacing: 1
   m_Text: "W  /  Up       \u2014  Accelerate\nS  /  Down     \u2014  Brake (hold
     when stopped: Reverse)\nA / D          \u2014  Steer Left / Right\nSpace         
-    \u2014  Handbrake\nL              \u2014  Headlights Toggle\nF (hold)       \u2014 
-    High Beam\nC              \u2014  Change Camera (Chase / Interior)\nM             
+    \u2014  Handbrake\nI              \u2014  Engine Start / Stop\nH (hold)      
+    \u2014  Horn\nL              \u2014  Headlights Toggle\nF (hold)       \u2014 
+    High Beam\nC              \u2014  Change Camera (Chase / Free / Interior)\nMouse (Free)   \u2014  Orbit Camera\nM             
     \u2014  Full Map (Pauses Game)\nEsc            \u2014  Pause Menu\nR             
-    \u2014  Reset Car (Test Mode)"
+    \u2014  Reset Car"
 --- !u!222 &1862754302
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -27110,55 +27292,6 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2056050487}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
---- !u!1 &2063902056
-GameObject:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  serializedVersion: 6
-  m_Component:
-  - component: {fileID: 2063902058}
-  - component: {fileID: 2063902057}
-  m_Layer: 0
-  m_Name: TestModeHUD
-  m_TagString: Untagged
-  m_Icon: {fileID: 0}
-  m_NavMeshLayer: 0
-  m_StaticEditorFlags: 0
-  m_IsActive: 1
---- !u!114 &2063902057
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2063902056}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: 380a07d065bbe71438ac97fa413aff8c, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.UI.TestModeHUD
-  car: {fileID: 1943393067}
-  resetPosition: {x: 0, y: 0.12, z: 0}
-  resetRotation: {x: 0, y: 0, z: 0, w: 1}
-  readoutText: {fileID: 0}
-  resetButton: {fileID: 0}
---- !u!4 &2063902058
-Transform:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 2063902056}
-  serializedVersion: 2
-  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
-  m_LocalPosition: {x: 0, y: 0, z: 0}
-  m_LocalScale: {x: 1, y: 1, z: 1}
-  m_ConstrainProportionsScale: 0
-  m_Children: []
-  m_Father: {fileID: 0}
-  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2070013816
 GameObject:
   m_ObjectHideFlags: 0
@@ -27890,7 +28023,7 @@ MonoBehaviour:
     m_HorizontalOverflow: 0
     m_VerticalOverflow: 0
     m_LineSpacing: 1
-  m_Text: Audio channels connect in Phase 5.
+  m_Text: Engine, Effects, and Ambient levels.
 --- !u!222 &2102007971
 CanvasRenderer:
   m_ObjectHideFlags: 0
@@ -28542,7 +28675,8 @@ SceneRoots:
   - {fileID: 1943393066}
   - {fileID: 1033028977}
   - {fileID: 1794158186}
-  - {fileID: 2063902058}
   - {fileID: 2007150559}
   - {fileID: 461514497}
   - {fileID: 699271363}
+  - {fileID: 948314471}
+  - {fileID: 608298101}

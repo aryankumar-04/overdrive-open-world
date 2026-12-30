@@ -25,18 +25,24 @@ Read this file at the start of every session.
   - `SettingsManager.cs` (`PlayerPrefs`), `SpeedometerUI.cs`, `MinimapUI.cs`, `FullMapUI.cs`, `PauseMenuUI.cs`, `OverdrivePhase3Builder.cs`.
   - Visually verified `16:9`, `16:10`, `21:9`, `4:3`, Full Map, and Pause Menu.
 
-## In Progress / Awaiting User Testing
-- **Phase 4: Open World map integration** *(built locally & verified with 0 errors — awaiting user playtest & approval to commit scripts)*
-  - **All derived `map.glb` assets stay local-only (gitignored):** `Assets/Models/WorkingCopies/MapSplit/`, `Assets/Prefabs/MapChunks/`, `Assets/Materials/Map/`, `OpenWorld_Map.png`, `OpenWorld_RespawnPaths.asset`, and `OpenWorld.unity` are excluded from Git (and `OpenWorld.unity` is not yet added to Build Settings) pending final licence decision.
-  - Used **Blender 5.3** (read-only on `map.glb`) to scale `×100` (`5,495 × 2,750 × 91 m`) and split/combine **26,779 nodes / 12,103 unique meshes** into **25 clean `400 m × 400 m` chunk GLBs** (~200 combined meshes total!), plus **854 road respawn points**.
-  - Added modular scripts: `RespawnPathDataSO.cs`, `ChunkStreamer.cs` (load `680 m`, unload `880 m`, hysteresis, amortized 1 chunk/frame), `WaterRespawnTrigger.cs` (water + off-map Y/bounds respawn on nearest road facing along it), and `OverdrivePhase4Builder.cs`.
-  - Baked razor-sharp **`OpenWorld_Map.png`** (`1024×1024` orthographic render of real 3D city chunks — zero extra runtime camera!), converted `Vegetation` to **Alpha-Clipped Cutout** with shadow-casting OFF, added `MeshCollider` + `SurfaceTag` (`Road`, `Dirt`, `Grass`), added `OceanWaterPlane` at `Y = -0.85 m` with trigger respawn.
-  - Updated `CameraRigController.cs` to snap behind the car on `Awake()` so frame 1 never starts underground.
-  - Verified live Play Mode city screenshot (`(0, 0.35, 52)` boulevard spawn) matching minimap, roundabout, stadium, park, and buildings cleanly with **0 errors**.
+- **Phase 4: Open World map integration** (approved & committed `6ad8ecf` — scripts only!)
+  - **All derived `map.glb` assets stay local-only (gitignored):** `Assets/Models/map.glb`, `MapSplit/`, `MapChunks/`, `Materials/Map/`, `OpenWorld_Map.png`, `ScriptableObjects/Map/`, and `OpenWorld.unity` (all `.meta` files included) are excluded from Git and Build Settings.
+  - Blender 5.3 split/combined `map.glb` (`5,495 × 2,750 × 91 m`) into **25 `400 m × 400 m` chunk GLBs** + **854 road respawn points**.
+  - Added `RespawnPathDataSO.cs`, `ChunkStreamer.cs` (680/880 m hysteresis, amortized 1 chunk/frame), `WaterRespawnTrigger.cs`, `OverdrivePhase4Builder.cs`, and baked `OpenWorld_Map.png` (`1024×1024` ortho render).
+  - Updated `CameraRigController.cs` to snap behind the car on `Awake()`. Verified live Play Mode with 0 errors.
+
+## In Progress / Awaiting User Testing (Phase 5 Final Check)
+- **Phase 5: Sound, effects, presets, FPS counter & Windows build** *(built & packaged cleanly — awaiting user playtest & final approval to commit)*
+  - Downloaded all **20 user-selected Freesound HQ previews** (strictly CC0 / CC BY) and processed them with `ffmpeg` into **30 normalized, seamlessly crossfaded WAVs** (`Assets/Audio/{Engine,Tyres,Effects,Ambient,UI}/`).
+  - Configured Unity `AudioImporter` (Vorbis; `Streaming` for ambient loops, `DecompressOnLoad` for short SFX) and wired all 30 clips into both `OpenWorld.unity` and `TestTrack.unity` via `OverdrivePhase5AudioBuilder.cs` (**0 errors, 0 warnings**).
+  - Updated `CREDITS.md` AND the in-game Pause Menu **Credits** panel with all 3D models, CC BY attributions, CC0 sources, and trademark reminder. *(Author for Freesound `#848601` brake squeal flagged to verify on Freesound page before any public release.)*
+  - Added **Switch Mode (`Test Track Mode` / `Open World Mode`)** button to Pause Menu (`PauseMenuUI.OnSwitchSceneClicked()`).
+  - Built **local Windows x64 player**: `Builds/Overdrive_Local/Overdrive.exe` (`OpenWorld.unity` + `TestTrack.unity`, **Result: Success**). **Note:** Because it includes `OpenWorld.unity` (derived from `CC-BY-NC-ND-4.0` `map.glb`), keep this build strictly for **local/personal testing only**.
+  - Added `TyreEffectsManager.cs`, `FpsCounterUI.cs` (`F3` toggle), `GraphicsPresetController.cs` + `Overdrive_{Low,Med,High}_RP.asset` (Low hides 28.8k-tri engine bay), `CarAudioController.cs`, `AmbientAudioController.cs`, `UISoundPlayer.cs`, and matte vegetation polish.
 
 ## Pending
-- **Phase 4:** Map integration (chunks, colliders, surfaces, water/ocean plane, respawn paths, pre-rendered minimap texture).
-- **Phase 5:** Freesound audio (3 options per key sound for user choice), pooled skid marks & smoke, graphics presets (Low/Med/High), **lower-detail car variant/LOD for Low settings** (e.g., hide hidden 28.8k-tri engine bay + simplified exterior mesh copy for Target B / Intel UHD 620), settings persistence, FPS counter, Credits screen, profiling & Windows build benchmark.
+- User playtest of Phase 5 Windows build (`Overdrive.exe`), FPS measurement (Target A: 60 FPS @ 1080p Medium, Target B: 30 FPS @ 720p Low), 20-minute stability drive, and author verification for Freesound `#848601`.
+- Final Phase 5 Git commit (excluding `Builds/` and ND `map.glb` assets) after user approval.
 
 ## Known Issues & Open Decisions
 - **Blender confirmed installed:** Ready to split steering wheel and light meshes on a **working copy** of `car.glb` in Phase 2.

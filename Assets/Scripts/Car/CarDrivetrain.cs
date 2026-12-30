@@ -55,7 +55,8 @@ namespace Overdrive.Car
             out float motorThrottle,
             out float serviceBrake,
             out float totalWheelTorqueNm,
-            out bool isEngineBraking)
+            out bool isEngineBraking,
+            bool engineRunning = true)
         {
             float forwardKmh = forwardSpeedMs * 3.6f;
             float absSpeedKmh = Mathf.Abs(forwardKmh);
@@ -65,6 +66,24 @@ namespace Overdrive.Car
             {
                 _shiftTimer -= dt;
                 if (_shiftTimer <= 0f) IsShifting = false;
+            }
+
+            // When the engine is Off, Starting, or Stopping: block all drive/reverse torque,
+            // let the car coast naturally, and keep service braking functional in either travel direction.
+            if (!engineRunning)
+            {
+                motorThrottle = 0f;
+                isEngineBraking = false;
+                totalWheelTorqueNm = 0f;
+                if (forwardKmh > spec.ReverseEngageMaxSpeedKmh)
+                    serviceBrake = brakeIn;
+                else if (forwardKmh < -spec.ReverseEngageMaxSpeedKmh)
+                    serviceBrake = throttleIn;
+                else
+                    serviceBrake = brakeIn;
+
+                EngineRpm = Mathf.Lerp(EngineRpm, 0f, 1f - Mathf.Exp(-spec.RpmFallRate * dt));
+                return;
             }
 
             // Direction / Reverse interlock: S always brakes while moving forward; only shifts to R once stopped.

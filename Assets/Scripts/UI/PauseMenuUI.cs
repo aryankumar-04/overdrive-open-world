@@ -1,4 +1,5 @@
 using UnityEngine;
+using UnityEngine.SceneManagement;
 using UnityEngine.UI;
 using Overdrive.Car;
 using Overdrive.Input;
@@ -7,7 +8,7 @@ using Overdrive.Settings;
 namespace Overdrive.UI
 {
     /// <summary>
-    /// Full Pause Menu (Esc): Resume, Restart, Graphics, Volume, Controls, Day/Night, Dry/Wet, Test Mode, Credits, Quit.
+    /// Full Pause Menu (Esc): Resume, Restart, Graphics, Volume, Controls, Day/Night, Dry/Wet, Credits, Quit.
     /// </summary>
     public class PauseMenuUI : MonoBehaviour
     {
@@ -15,7 +16,6 @@ namespace Overdrive.UI
         [SerializeField] private CarInputReader inputReader;
         [SerializeField] private SettingsManager settings;
         [SerializeField] private FullMapUI fullMap;
-        [SerializeField] private TestModeHUD testModeHud;
 
         [Header("Panels")]
         [SerializeField] private GameObject rootPanel;
@@ -27,7 +27,6 @@ namespace Overdrive.UI
         [Header("Dynamic Button Labels")]
         [SerializeField] private Text dayNightLabel;
         [SerializeField] private Text dryWetLabel;
-        [SerializeField] private Text testModeLabel;
         [SerializeField] private Text graphicsStatusLabel;
 
         [Header("Volume Sliders")]
@@ -47,7 +46,6 @@ namespace Overdrive.UI
             if (inputReader == null && car != null) inputReader = car.GetComponent<CarInputReader>();
             if (settings == null) settings = FindAnyObjectByType<SettingsManager>();
             if (fullMap == null) fullMap = FindAnyObjectByType<FullMapUI>();
-            if (testModeHud == null) testModeHud = FindAnyObjectByType<TestModeHUD>();
 
             if (car != null)
             {
@@ -100,6 +98,7 @@ namespace Overdrive.UI
             }
 
             Time.timeScale = paused ? 0f : 1f;
+            AudioListener.pause = paused;
             Cursor.visible = true;
             Cursor.lockState = CursorLockMode.None;
         }
@@ -109,8 +108,7 @@ namespace Overdrive.UI
         public void OnRestartClicked()
         {
             SetPaused(false);
-            if (testModeHud != null) testModeHud.ResetTest();
-            else if (car != null) car.ResetTo(_spawnPos, _spawnRot);
+            if (car != null) car.ResetTo(_spawnPos, _spawnRot);
         }
 
         public void OnGraphicsClicked() => ToggleSubPanel(graphicsPanel);
@@ -127,12 +125,6 @@ namespace Overdrive.UI
         public void OnDryWetClicked()
         {
             if (settings != null) settings.ToggleDryWet();
-            RefreshLabels();
-        }
-
-        public void OnTestModeClicked()
-        {
-            if (settings != null) settings.ToggleTestMode();
             RefreshLabels();
         }
 
@@ -161,6 +153,22 @@ namespace Overdrive.UI
 #else
             Application.Quit();
 #endif
+        }
+
+        public void OnSwitchSceneClicked()
+        {
+            Time.timeScale = 1f;
+            AudioListener.pause = false;
+            string current = SceneManager.GetActiveScene().name;
+            string target = current == "OpenWorld" ? "TestTrack" : "OpenWorld";
+            if (Application.CanStreamedLevelBeLoaded(target))
+            {
+                SceneManager.LoadScene(target);
+            }
+            else
+            {
+                Debug.LogWarning($"[Overdrive] Scene '{target}' is not in Build Settings.");
+            }
         }
 
         private void ToggleSubPanel(GameObject target)
@@ -192,7 +200,6 @@ namespace Overdrive.UI
             if (settings == null) return;
             if (dayNightLabel != null) dayNightLabel.text = settings.IsNight ? "Time: NIGHT" : "Time: DAY";
             if (dryWetLabel != null) dryWetLabel.text = settings.IsWet ? "Road: WET" : "Road: DRY";
-            if (testModeLabel != null) testModeLabel.text = settings.ShowTestMode ? "Test Mode: ON" : "Test Mode: OFF";
             if (graphicsStatusLabel != null) graphicsStatusLabel.text = $"Current Preset: {settings.Preset}";
         }
     }
