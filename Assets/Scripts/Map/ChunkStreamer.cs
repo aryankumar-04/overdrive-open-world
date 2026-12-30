@@ -56,6 +56,31 @@ namespace Overdrive.Map
             unloadRadiusMeters = Mathf.Max(loadRadiusMeters + 120f, unloadRadius);
         }
 
+        public float LoadRadiusMeters => loadRadiusMeters;
+
+        public List<MapChunkEntry> GetChunksInRadius(Vector3 worldPos, float radius)
+        {
+            var result = new List<MapChunkEntry>();
+            if (chunks == null) return result;
+            float rSq = radius * radius;
+            for (int i = 0; i < chunks.Length; i++)
+            {
+                var c = chunks[i];
+                if (c == null || c.Prefab == null) continue;
+                float dx = c.Center.x - worldPos.x;
+                float dz = c.Center.z - worldPos.z;
+                if (dx * dx + dz * dz <= rSq)
+                    result.Add(c);
+            }
+            return result;
+        }
+
+        public void EnsureChunkLoaded(MapChunkEntry entry)
+        {
+            if (entry != null && entry.Prefab != null && !entry.IsLoaded)
+                LoadChunkImmediate(entry);
+        }
+
         public void ForceLoadAround(Vector3 worldPos, float radius)
         {
             if (chunks == null) return;

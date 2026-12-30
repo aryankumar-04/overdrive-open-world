@@ -1,8 +1,8 @@
 using System;
-using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using TMPro;
 using Overdrive.Audio;
 using Overdrive.Car;
 using Overdrive.Input;
@@ -27,14 +27,9 @@ namespace Overdrive.UI
     }
 
     /// <summary>
-    /// Full-screen, opaque dark-grey GTA V-inspired pause menu (original Overdrive styling).
-    /// Tabs: MAP | SETTINGS | CONTROLS | GAME.
-    /// - Esc opens menu on GAME (or closes from anywhere).
-    /// - M opens menu directly on MAP (or closes from MAP / switches to MAP from other tabs).
-    /// - Q/E or Left/Right switch tabs (except inside MAP, where arrows pan the map).
-    /// - Up/Down navigate rows, Enter enters/selects, Left/Right adjust settings, Backspace steps back.
-    /// - Solid opaque background completely hides gameplay; all transitions use Time.unscaledDeltaTime.
-    /// - Keeps UISoundPlayer click sounds and SettingsManager PlayerPrefs persistence.
+    /// Full-screen, opaque dark-grey GTA V-inspired pause menu using crisp TextMeshPro SDF fonts.
+    /// Tabs: MAP | SETTINGS | CONTROLS | GAME (Resume, Restart, Main Menu, Quit).
+    /// Also reused directly by MainMenuUI for Settings & Controls screens via OpenFromMainMenu().
     /// </summary>
     public class GtaPauseMenuUI : MonoBehaviour
     {
@@ -44,6 +39,8 @@ namespace Overdrive.UI
         [SerializeField] private SettingsManager settings;
         [SerializeField] private FullMapUI fullMap;
         [SerializeField] private UISoundPlayer uiSound;
+        [SerializeField] private GameSaveManager saveManager;
+        [SerializeField] private GameFlowManager gameFlow;
 
         [Header("Root & Transitions")]
         [SerializeField] private GameObject rootPanel;
@@ -56,7 +53,7 @@ namespace Overdrive.UI
         [SerializeField] private Button[] tabButtons = new Button[4];
         [SerializeField] private Image[] tabBackgrounds = new Image[4];
         [SerializeField] private Image[] tabUnderlines = new Image[4];
-        [SerializeField] private Text[] tabLabels = new Text[4];
+        [SerializeField] private TMP_Text[] tabLabels = new TMP_Text[4];
 
         [Header("Tab Content Roots")]
         [SerializeField] private GameObject mapTabContent;
@@ -66,15 +63,15 @@ namespace Overdrive.UI
         [SerializeField] private Button[] leftItemButtons = new Button[4];
         [SerializeField] private Image[] leftItemBgs = new Image[4];
         [SerializeField] private Image[] leftItemAccents = new Image[4];
-        [SerializeField] private Text[] leftItemLabels = new Text[4];
+        [SerializeField] private TMP_Text[] leftItemLabels = new TMP_Text[4];
 
         [Header("Right Panel Views")]
-        [SerializeField] private Text rightTitleText;
-        [SerializeField] private Text rightSubtitleText;
+        [SerializeField] private TMP_Text rightTitleText;
+        [SerializeField] private TMP_Text rightSubtitleText;
 
         [SerializeField] private GameObject settingsGraphicsPanel;
-        [SerializeField] private Text graphicsPresetValueText;
-        [SerializeField] private Text graphicsDescText;
+        [SerializeField] private TMP_Text graphicsPresetValueText;
+        [SerializeField] private TMP_Text graphicsDescText;
         [SerializeField] private Image[] graphicsRowBgs = new Image[1];
         [SerializeField] private Image[] graphicsRowAccents = new Image[1];
         [SerializeField] private Button[] graphicsPresetButtons = new Button[3];
@@ -82,34 +79,33 @@ namespace Overdrive.UI
 
         [SerializeField] private GameObject settingsAudioPanel;
         [SerializeField] private Slider[] audioSliders = new Slider[4];
-        [SerializeField] private Text[] audioValueTexts = new Text[4];
+        [SerializeField] private TMP_Text[] audioValueTexts = new TMP_Text[4];
         [SerializeField] private Image[] audioRowBgs = new Image[4];
         [SerializeField] private Image[] audioRowAccents = new Image[4];
 
         [SerializeField] private GameObject settingsGameplayPanel;
-        [SerializeField] private Text timeOfDayValueText;
-        [SerializeField] private Text roadSurfaceValueText;
+        [SerializeField] private TMP_Text timeOfDayValueText;
+        [SerializeField] private TMP_Text roadSurfaceValueText;
         [SerializeField] private Image[] gameplayRowBgs = new Image[2];
         [SerializeField] private Image[] gameplayRowAccents = new Image[2];
 
         [SerializeField] private GameObject controlsReadOnlyPanel;
-        [SerializeField] private Transform controlsRowsContainer;
         [SerializeField] private GameObject[] controlRowObjects = Array.Empty<GameObject>();
-        [SerializeField] private Text[] controlKeyTexts = Array.Empty<Text>();
-        [SerializeField] private Text[] controlActionTexts = Array.Empty<Text>();
+        [SerializeField] private TMP_Text[] controlKeyTexts = Array.Empty<TMP_Text>();
+        [SerializeField] private TMP_Text[] controlActionTexts = Array.Empty<TMP_Text>();
 
         [SerializeField] private GameObject gameActionInfoPanel;
-        [SerializeField] private Text gameInfoBodyText;
+        [SerializeField] private TMP_Text gameInfoBodyText;
 
         [SerializeField] private GameObject confirmPanel;
-        [SerializeField] private Text confirmPromptText;
+        [SerializeField] private TMP_Text confirmPromptText;
         [SerializeField] private Button confirmYesButton;
         [SerializeField] private Button confirmCancelButton;
         [SerializeField] private Image confirmYesBg;
         [SerializeField] private Image confirmCancelBg;
 
         [Header("Bottom Key Hints Bar")]
-        [SerializeField] private Text keyHintsText;
+        [SerializeField] private TMP_Text keyHintsText;
 
         [Header("Color Palette (Flat Modern Dark)")]
         [SerializeField] private Color tabActiveBg = new Color(0.18f, 0.20f, 0.24f, 1f);
@@ -123,9 +119,12 @@ namespace Overdrive.UI
         [SerializeField] private Color textMuted = new Color(0.64f, 0.68f, 0.75f, 1f);
 
         public bool IsOpen { get; private set; }
-        public bool IsPaused => IsOpen; // Compatibility alias
+        public bool IsPaused => IsOpen;
         public PauseTab ActiveTab { get; private set; } = PauseTab.Game;
         public MenuFocusLevel FocusLevel { get; private set; } = MenuFocusLevel.LeftList;
+
+        private bool _openedFromMainMenu;
+        private Action _onReturnToMainMenu;
 
         private int _leftIndex;
         private int _rightIndex;
@@ -146,7 +145,7 @@ namespace Overdrive.UI
 
         private readonly string[] _settingsLeftItems = { "Graphics", "Audio", "Gameplay" };
         private readonly string[] _controlsLeftItems = { "Driving", "Camera", "Car", "Menu" };
-        private readonly string[] _gameLeftItems = { "Resume", "Restart", "Quit" };
+        private readonly string[] _gameLeftItems = { "Resume", "Restart", "Main Menu", "Quit" };
 
         private struct ControlHint
         {
@@ -157,7 +156,6 @@ namespace Overdrive.UI
 
         private static readonly ControlHint[][] ControlsGroups =
         {
-            // Driving
             new[]
             {
                 new ControlHint("W  /  Up Arrow", "Accelerate"),
@@ -166,13 +164,11 @@ namespace Overdrive.UI
                 new ControlHint("Space", "Handbrake"),
                 new ControlHint("R", "Reset Car to Road"),
             },
-            // Camera
             new[]
             {
                 new ControlHint("C", "Cycle Camera (Chase / Free / Interior)"),
                 new ControlHint("Mouse  /  Right Stick", "Orbit Camera (Free View)"),
             },
-            // Car
             new[]
             {
                 new ControlHint("I", "Engine Start / Stop"),
@@ -180,7 +176,6 @@ namespace Overdrive.UI
                 new ControlHint("F  (hold)", "High Beam Flash"),
                 new ControlHint("H  (hold)", "Horn"),
             },
-            // Menu
             new[]
             {
                 new ControlHint("Esc", "Open / Close Pause Menu"),
@@ -200,6 +195,8 @@ namespace Overdrive.UI
             if (settings == null) settings = FindAnyObjectByType<SettingsManager>();
             if (fullMap == null) fullMap = FindAnyObjectByType<FullMapUI>();
             if (uiSound == null) uiSound = FindAnyObjectByType<UISoundPlayer>();
+            if (saveManager == null) saveManager = FindAnyObjectByType<GameSaveManager>();
+            if (gameFlow == null) gameFlow = FindAnyObjectByType<GameFlowManager>();
 
             if (car != null)
             {
@@ -245,7 +242,11 @@ namespace Overdrive.UI
             {
                 if (tabButtons[i] == null) continue;
                 int tabIdx = i;
-                tabButtons[i].onClick.AddListener(() => SelectTab((PauseTab)tabIdx, playClick: false, focusIntoTab: false));
+                tabButtons[i].onClick.AddListener(() =>
+                {
+                    if (_openedFromMainMenu && (tabIdx == (int)PauseTab.Map || tabIdx == (int)PauseTab.Game)) return;
+                    SelectTab((PauseTab)tabIdx, playClick: false, focusIntoTab: false);
+                });
             }
 
             for (int i = 0; i < leftItemButtons.Length; i++)
@@ -293,9 +294,14 @@ namespace Overdrive.UI
 
         private void HandleEscapeKey()
         {
+            // While inside Loading Screen or Main Menu (not inside submenu), ignore Esc here
+            if (gameFlow != null && gameFlow.CurrentState == GameFlowState.Loading) return;
+            if (gameFlow != null && gameFlow.CurrentState == GameFlowState.MainMenu && !_openedFromMainMenu) return;
+
             if (IsOpen)
             {
-                CloseMenu();
+                if (_openedFromMainMenu) ReturnToMainMenuSubmenu();
+                else CloseMenu();
             }
             else
             {
@@ -305,22 +311,25 @@ namespace Overdrive.UI
 
         private void HandleMapKey()
         {
+            if (gameFlow != null && gameFlow.IsMenuOrLoadingOpen) return;
+
             if (!IsOpen)
-            {
                 OpenMenu(PauseTab.Map);
-            }
             else if (ActiveTab == PauseTab.Map)
-            {
                 CloseMenu();
-            }
             else
-            {
                 SelectTab(PauseTab.Map, playClick: true, focusIntoTab: true);
-            }
         }
 
         public void OpenMenu(PauseTab startTab)
         {
+            _openedFromMainMenu = false;
+            _onReturnToMainMenu = null;
+
+            // Save progress cleanly on pause!
+            if (saveManager != null && (gameFlow == null || gameFlow.CurrentState == GameFlowState.Playing))
+                saveManager.TrySaveGame("pause");
+
             IsOpen = true;
             Time.timeScale = 0f;
             AudioListener.pause = true;
@@ -338,8 +347,44 @@ namespace Overdrive.UI
             RefreshVisuals();
         }
 
+        /// <summary>Reuses this pause menu's Settings or Controls screen cleanly from MainMenuUI.</summary>
+        public void OpenFromMainMenu(PauseTab tab, Action onClose)
+        {
+            _openedFromMainMenu = true;
+            _onReturnToMainMenu = onClose;
+            IsOpen = true;
+
+            if (rootPanel != null) rootPanel.SetActive(true);
+            if (rootCanvasGroup != null) rootCanvasGroup.alpha = 0f;
+
+            _pendingAction = PendingGameAction.None;
+            _leftIndex = 0;
+            _rightIndex = 0;
+
+            SelectTab(tab, playClick: false, focusIntoTab: true);
+            SyncSettingsDisplay();
+            RefreshVisuals();
+        }
+
+        private void ReturnToMainMenuSubmenu()
+        {
+            var cb = _onReturnToMainMenu;
+            _openedFromMainMenu = false;
+            _onReturnToMainMenu = null;
+            IsOpen = false;
+
+            if (fullMap != null) fullMap.SetEmbeddedActive(false);
+            if (rootPanel != null) rootPanel.SetActive(false);
+            if (rootCanvasGroup != null) rootCanvasGroup.alpha = 0f;
+
+            PlayClick();
+            cb?.Invoke();
+        }
+
         public void CloseMenu()
         {
+            _openedFromMainMenu = false;
+            _onReturnToMainMenu = null;
             IsOpen = false;
             _pendingAction = PendingGameAction.None;
 
@@ -350,6 +395,16 @@ namespace Overdrive.UI
             Time.timeScale = 1f;
             AudioListener.pause = false;
             if (inputReader != null) inputReader.SetGameplayBlocked(false);
+        }
+
+        public void CloseForFlowChange()
+        {
+            _openedFromMainMenu = false;
+            _onReturnToMainMenu = null;
+            IsOpen = false;
+            _pendingAction = PendingGameAction.None;
+            if (fullMap != null) fullMap.SetEmbeddedActive(false);
+            if (rootPanel != null) rootPanel.SetActive(false);
         }
 
         public void SelectTab(PauseTab tab, bool playClick, bool focusIntoTab)
@@ -379,8 +434,6 @@ namespace Overdrive.UI
             if (!IsOpen) return;
 
             float dt = Time.unscaledDeltaTime;
-
-            // Smooth fade-in while paused (unscaled time!)
             if (rootCanvasGroup != null && rootCanvasGroup.alpha < 1f)
                 rootCanvasGroup.alpha = Mathf.MoveTowards(rootCanvasGroup.alpha, 1f, openFadeSpeed * dt);
 
@@ -398,20 +451,21 @@ namespace Overdrive.UI
             var kb = Keyboard.current;
             if (kb == null) return;
 
-            // Q / E always switch tabs cleanly across ALL tabs (including MAP)
-            if (kb.qKey.wasPressedThisFrame)
+            if (!_openedFromMainMenu)
             {
-                StepTab(-1);
-                return;
+                if (kb.qKey.wasPressedThisFrame) { StepTab(-1); return; }
+                if (kb.eKey.wasPressedThisFrame) { StepTab(+1); return; }
             }
-            if (kb.eKey.wasPressedThisFrame)
+            else
             {
-                StepTab(+1);
-                return;
+                if (kb.qKey.wasPressedThisFrame || kb.eKey.wasPressedThisFrame)
+                {
+                    SelectTab(ActiveTab == PauseTab.Settings ? PauseTab.Controls : PauseTab.Settings, true, false);
+                    return;
+                }
             }
 
-            // Inside MAP tab: arrows & WASD MUST pan the map, NOT switch tabs or lists!
-            // FullMapUI handles pan, C recenter, and Enter waypoint placement.
+            // Inside MAP tab: arrows & WASD pan the map, never switch tabs!
             if (ActiveTab == PauseTab.Map)
             {
                 if (kb.backspaceKey.wasPressedThisFrame)
@@ -440,6 +494,10 @@ namespace Overdrive.UI
                     PlayClick();
                     RefreshVisuals();
                 }
+                else if (back && _openedFromMainMenu)
+                {
+                    ReturnToMainMenuSubmenu();
+                }
                 return;
             }
 
@@ -462,9 +520,8 @@ namespace Overdrive.UI
                 else if (right) StepTab(+1);
                 else if (back)
                 {
-                    FocusLevel = MenuFocusLevel.Tabs;
-                    PlayClick();
-                    RefreshVisuals();
+                    if (_openedFromMainMenu) ReturnToMainMenuSubmenu();
+                    else { FocusLevel = MenuFocusLevel.Tabs; PlayClick(); RefreshVisuals(); }
                 }
                 else if (enter)
                 {
@@ -476,16 +533,8 @@ namespace Overdrive.UI
             // FocusLevel == RightPanel
             if (back)
             {
-                if (_pendingAction != PendingGameAction.None)
-                {
-                    CancelConfirmation();
-                }
-                else
-                {
-                    FocusLevel = MenuFocusLevel.LeftList;
-                    PlayClick();
-                    RefreshVisuals();
-                }
+                if (_pendingAction != PendingGameAction.None) CancelConfirmation();
+                else { FocusLevel = MenuFocusLevel.LeftList; PlayClick(); RefreshVisuals(); }
                 return;
             }
 
@@ -506,14 +555,12 @@ namespace Overdrive.UI
             }
 
             if (ActiveTab == PauseTab.Settings)
-            {
                 HandleSettingsRightInput(up, down, left, right, enter);
-            }
         }
 
         private void HandleSettingsRightInput(bool up, bool down, bool left, bool right, bool enter)
         {
-            if (_leftIndex == 0) // Graphics (1 row: Preset Low / Med / High)
+            if (_leftIndex == 0)
             {
                 if (left || right || enter)
                 {
@@ -525,20 +572,10 @@ namespace Overdrive.UI
                     RefreshVisuals();
                 }
             }
-            else if (_leftIndex == 1) // Audio (4 rows: Master, Engine, Effects, Ambient)
+            else if (_leftIndex == 1)
             {
-                if (up)
-                {
-                    _rightIndex = (_rightIndex + 3) % 4;
-                    PlayClick();
-                    RefreshVisuals();
-                }
-                else if (down)
-                {
-                    _rightIndex = (_rightIndex + 1) % 4;
-                    PlayClick();
-                    RefreshVisuals();
-                }
+                if (up) { _rightIndex = (_rightIndex + 3) % 4; PlayClick(); RefreshVisuals(); }
+                else if (down) { _rightIndex = (_rightIndex + 1) % 4; PlayClick(); RefreshVisuals(); }
                 else if (left || right)
                 {
                     if (_rightIndex >= 0 && _rightIndex < audioSliders.Length && audioSliders[_rightIndex] != null)
@@ -552,14 +589,9 @@ namespace Overdrive.UI
                     }
                 }
             }
-            else if (_leftIndex == 2) // Gameplay (2 rows: Time of Day, Road Dry/Wet)
+            else if (_leftIndex == 2)
             {
-                if (up || down)
-                {
-                    _rightIndex = 1 - _rightIndex;
-                    PlayClick();
-                    RefreshVisuals();
-                }
+                if (up || down) { _rightIndex = 1 - _rightIndex; PlayClick(); RefreshVisuals(); }
                 else if (left || right || enter)
                 {
                     if (_rightIndex == 0)
@@ -581,6 +613,11 @@ namespace Overdrive.UI
 
         private void StepTab(int dir)
         {
+            if (_openedFromMainMenu)
+            {
+                SelectTab(ActiveTab == PauseTab.Settings ? PauseTab.Controls : PauseTab.Settings, playClick: true, focusIntoTab: false);
+                return;
+            }
             int next = ((int)ActiveTab + dir + 4) % 4;
             SelectTab((PauseTab)next, playClick: true, focusIntoTab: false);
         }
@@ -597,20 +634,25 @@ namespace Overdrive.UI
         {
             if (ActiveTab == PauseTab.Game)
             {
-                if (index == 0)
+                if (index == 0) // Resume
                 {
                     PlayClick();
                     CloseMenu();
                 }
-                else if (index == 1)
+                else if (index == 1) // Restart
                 {
                     PlayClick();
                     _pendingAction = PendingGameAction.Restart;
-                    _confirmChoice = 1; // Default safely to Cancel
+                    _confirmChoice = 1;
                     FocusLevel = MenuFocusLevel.RightPanel;
                     RefreshVisuals();
                 }
-                else if (index == 2)
+                else if (index == 2) // Main Menu (saves first!)
+                {
+                    PlayClick();
+                    if (gameFlow != null) gameFlow.EnterMainMenu(saveFirst: true);
+                }
+                else if (index == 3) // Quit
                 {
                     PlayClick();
                     _pendingAction = PendingGameAction.Quit;
@@ -673,6 +715,7 @@ namespace Overdrive.UI
             }
             else if (action == PendingGameAction.Quit)
             {
+                saveManager?.TrySaveGame("quit");
                 Time.timeScale = 1f;
                 AudioListener.pause = false;
 #if UNITY_EDITOR
@@ -722,8 +765,7 @@ namespace Overdrive.UI
             for (int i = 0; i < graphicsPresetButtonBgs.Length; i++)
             {
                 if (graphicsPresetButtonBgs[i] == null) continue;
-                bool active = (int)settings.Preset == i;
-                graphicsPresetButtonBgs[i].color = active ? accentColor : rowIdleBg;
+                graphicsPresetButtonBgs[i].color = (int)settings.Preset == i ? accentColor : rowIdleBg;
             }
 
             _suppressSliderCallback = true;
@@ -776,9 +818,13 @@ namespace Overdrive.UI
 
         private void RefreshVisuals()
         {
-            // Top tab bar highlight
             for (int i = 0; i < 4; i++)
             {
+                bool hidden = _openedFromMainMenu && (i == (int)PauseTab.Map || i == (int)PauseTab.Game);
+                if (tabButtons.Length > i && tabButtons[i] != null)
+                    tabButtons[i].gameObject.SetActive(!hidden);
+                if (hidden) continue;
+
                 bool active = (int)ActiveTab == i;
                 bool focused = active && FocusLevel == MenuFocusLevel.Tabs;
                 if (tabBackgrounds.Length > i && tabBackgrounds[i] != null)
@@ -789,22 +835,21 @@ namespace Overdrive.UI
                     tabLabels[i].color = active ? textBright : textMuted;
             }
 
-            // Bottom key hints strip adapts contextually
             if (keyHintsText != null)
             {
+                string closeHint = _openedFromMainMenu ? "Esc / Backspace: Main Menu" : "Esc: Resume";
                 keyHintsText.text = ActiveTab switch
                 {
                     PauseTab.Map => "Q / E: Switch Tab    •    Drag / WASD / Arrows: Pan    •    Scroll: Zoom    •    Right-Click / Enter: Waypoint    •    C: Center on Car    •    M / Esc: Close",
-                    PauseTab.Settings when FocusLevel == MenuFocusLevel.RightPanel => "↑ / ↓: Option    •    ← / →: Change Value    •    Backspace: Back    •    Q / E: Switch Tab    •    Esc: Resume",
+                    PauseTab.Settings when FocusLevel == MenuFocusLevel.RightPanel => $"↑ / ↓: Option    •    ← / →: Change Value    •    Backspace: Back    •    Q / E: Switch Tab    •    {closeHint}",
                     PauseTab.Game when _pendingAction != PendingGameAction.None => "← / →: Choose    •    Enter: Confirm    •    Backspace: Cancel    •    Esc: Resume",
-                    PauseTab.Controls => "↑ / ↓: Category    •    ← / → or Q / E: Switch Tab    •    Backspace: Tabs    •    Esc: Resume",
-                    _ => "← / → or Q / E: Switch Tab    •    ↑ / ↓: Select    •    Enter: Open    •    Backspace: Back    •    Esc: Resume"
+                    PauseTab.Controls => $"↑ / ↓: Category    •    ← / → or Q / E: Switch Tab    •    {closeHint}",
+                    _ => $"← / → or Q / E: Switch Tab    •    ↑ / ↓: Select    •    Enter: Open    •    Backspace: Back    •    {closeHint}"
                 };
             }
 
             if (ActiveTab == PauseTab.Map) return;
 
-            // Populate left list
             var items = GetLeftItems();
             for (int i = 0; i < leftItemButtons.Length; i++)
             {
@@ -825,7 +870,6 @@ namespace Overdrive.UI
                 }
             }
 
-            // Hide all right panels first
             SetActive(settingsGraphicsPanel, false);
             SetActive(settingsAudioPanel, false);
             SetActive(settingsGameplayPanel, false);
@@ -882,7 +926,7 @@ namespace Overdrive.UI
                     {
                         confirmPromptText.text = isRestart
                             ? "Are you sure?\n\nRestart will return your car to the spawn point."
-                            : "Are you sure?\n\nExit Overdrive to the desktop.";
+                            : "Are you sure?\n\nYour progress will be saved before exiting Overdrive.";
                     }
                     if (confirmYesBg != null) confirmYesBg.color = _confirmChoice == 0 ? accentColor : rowIdleBg;
                     if (confirmCancelBg != null) confirmCancelBg.color = _confirmChoice == 1 ? rowFocusedBg : rowIdleBg;
@@ -890,20 +934,24 @@ namespace Overdrive.UI
                 else
                 {
                     SetActive(gameActionInfoPanel, true);
-                    if (_leftIndex == 0)
+                    switch (_leftIndex)
                     {
-                        SetRightHeader("RESUME", "Return immediately to driving.");
-                        if (gameInfoBodyText != null) gameInfoBodyText.text = "Press Enter or click Resume (or press Esc) to jump right back into the open world.";
-                    }
-                    else if (_leftIndex == 1)
-                    {
-                        SetRightHeader("RESTART", "Reset your car to the starting road.");
-                        if (gameInfoBodyText != null) gameInfoBodyText.text = "Press Enter or click Restart to reset your car's position and velocity to spawn. You will be asked to confirm.";
-                    }
-                    else
-                    {
-                        SetRightHeader("QUIT", "Close Overdrive.");
-                        if (gameInfoBodyText != null) gameInfoBodyText.text = "Press Enter or click Quit to exit the game. All settings are already saved. You will be asked to confirm.";
+                        case 0:
+                            SetRightHeader("RESUME", "Return immediately to driving.");
+                            if (gameInfoBodyText != null) gameInfoBodyText.text = "Press Enter or click Resume (or press Esc) to jump right back into the open world.";
+                            break;
+                        case 1:
+                            SetRightHeader("RESTART", "Reset your car to the starting road.");
+                            if (gameInfoBodyText != null) gameInfoBodyText.text = "Press Enter or click Restart to reset your car's position and velocity to spawn. You will be asked to confirm.";
+                            break;
+                        case 2:
+                            SetRightHeader("MAIN MENU", "Save progress and return to the startup menu.");
+                            if (gameInfoBodyText != null) gameInfoBodyText.text = "Saves your current safe car position, direction, time of day, and waypoint first, then opens the Main Menu.";
+                            break;
+                        default:
+                            SetRightHeader("QUIT", "Close Overdrive.");
+                            if (gameInfoBodyText != null) gameInfoBodyText.text = "Your progress and settings are saved automatically. You will be asked to confirm.";
+                            break;
                     }
                 }
             }
@@ -935,15 +983,6 @@ namespace Overdrive.UI
         private static void SetActive(GameObject go, bool active)
         {
             if (go != null && go.activeSelf != active) go.SetActive(active);
-        }
-
-        public void BindCore(CarController c, CarInputReader inp, SettingsManager sm, FullMapUI fm, UISoundPlayer uis)
-        {
-            car = c;
-            inputReader = inp;
-            settings = sm;
-            fullMap = fm;
-            uiSound = uis;
         }
     }
 }

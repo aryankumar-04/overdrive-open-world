@@ -1,5 +1,6 @@
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 using Overdrive.Car;
 
 namespace Overdrive.Map
@@ -25,7 +26,7 @@ namespace Overdrive.Map
 
         [Header("Optional Floating Screen-Space Badge")]
         [SerializeField] private RectTransform hudBadgeRoot;
-        [SerializeField] private Text hudDistanceText;
+        [SerializeField] private TMP_Text hudDistanceText;
         [SerializeField] private CanvasGroup hudBadgeGroup;
 
         private GameObject _beaconRoot;
@@ -269,7 +270,7 @@ namespace Overdrive.Map
             return mesh;
         }
 
-        public void Bind(WaypointManager wm, CarController targetCar, Camera cam, RectTransform badge, Text distText, CanvasGroup badgeGroup)
+        public void Bind(WaypointManager wm, CarController targetCar, Camera cam, RectTransform badge, TMP_Text distText, CanvasGroup badgeGroup)
         {
             waypointManager = wm;
             car = targetCar;

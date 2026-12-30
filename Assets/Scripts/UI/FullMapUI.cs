@@ -2,6 +2,7 @@ using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
+using TMPro;
 using Overdrive.Car;
 using Overdrive.Input;
 using Overdrive.Map;
@@ -37,7 +38,7 @@ namespace Overdrive.UI
         [SerializeField] private RectTransform landmarksContainer;
         [SerializeField] private RectTransform crosshairRect;
         [SerializeField] private GameObject distanceBadgeRoot;
-        [SerializeField] private Text distanceBadgeText;
+        [SerializeField] private TMP_Text distanceBadgeText;
 
         [Header("World Bounds Matching Map Texture (Synced From RoadGraph If Assigned)")]
         [SerializeField] private Vector2 worldMinXZ = new Vector2(-1120f, -1260f);
@@ -585,7 +586,7 @@ namespace Overdrive.UI
             RectTransform landmarks,
             RectTransform crosshair,
             GameObject distRoot,
-            Text distText)
+            TMP_Text distText)
         {
             car = targetCar;
             inputReader = input;

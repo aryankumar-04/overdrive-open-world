@@ -1,6 +1,7 @@
 using System.Collections.Generic;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 using Overdrive.Car;
 using Overdrive.Map;
 
@@ -22,7 +23,7 @@ namespace Overdrive.UI
         [SerializeField] private RouteGraphic routeGraphic;
         [SerializeField] private RectTransform waypointIconRect;
         [SerializeField] private GameObject distancePillRoot;
-        [SerializeField] private Text distancePillText;
+        [SerializeField] private TMP_Text distancePillText;
         [SerializeField] private float edgeClampRadiusPx = 104f;
 
         [Header("World Bounds Matching Pre-Rendered Map Texture (Square 1:1)")]
@@ -151,7 +152,7 @@ namespace Overdrive.UI
             RouteGraphic route,
             RectTransform wpIcon,
             GameObject distRoot,
-            Text distText,
+            TMP_Text distText,
             float clampRadius = 104f)
         {
             waypointManager = wm;

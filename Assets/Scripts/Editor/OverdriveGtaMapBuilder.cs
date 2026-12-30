@@ -5,6 +5,7 @@ using UnityEditor;
 using UnityEditor.SceneManagement;
 using UnityEngine;
 using UnityEngine.UI;
+using TMPro;
 using Overdrive.Car;
 using Overdrive.Input;
 using Overdrive.Map;
@@ -222,7 +223,7 @@ namespace Overdrive.EditorTools
             return so;
         }
 
-        private static (RectTransform, Text, CanvasGroup) BuildBeaconHudBadge(Transform canvasRoot, Sprite wpMiniSpr)
+        private static (RectTransform, TMP_Text, CanvasGroup) BuildBeaconHudBadge(Transform canvasRoot, Sprite wpMiniSpr)
         {
             var root = CreateRect("BeaconHudBadge", canvasRoot);
             root.anchorMin = new Vector2(0.5f, 0.5f);
@@ -712,16 +713,23 @@ namespace Overdrive.EditorTools
             rt.offsetMax = Vector2.zero;
         }
 
-        private static Text CreateText(string name, Transform parent, string text, int size, TextAnchor align, Color color, FontStyle style)
+        private static TMP_Text CreateText(string name, Transform parent, string text, int size, TextAnchor align, Color color, FontStyle style)
         {
             var rt = CreateRect(name, parent);
-            var t = rt.gameObject.AddComponent<Text>();
-            t.font = _uiFont;
+            var t = rt.gameObject.AddComponent<TextMeshProUGUI>();
+            var tmpFont = AssetDatabase.LoadAssetAtPath<TMP_FontAsset>("Assets/TextMesh Pro/Resources/Fonts & Materials/LiberationSans SDF.asset");
+            if (tmpFont != null) t.font = tmpFont;
             t.text = text;
             t.fontSize = size;
-            t.alignment = align;
+            t.alignment = align switch
+            {
+                TextAnchor.MiddleLeft => TextAlignmentOptions.MidlineLeft,
+                TextAnchor.MiddleRight => TextAlignmentOptions.MidlineRight,
+                TextAnchor.UpperLeft => TextAlignmentOptions.TopLeft,
+                _ => TextAlignmentOptions.Center
+            };
             t.color = color;
-            t.fontStyle = style;
+            t.fontStyle = style == FontStyle.Bold ? FontStyles.Bold : (style == FontStyle.Italic ? FontStyles.Italic : FontStyles.Normal);
             t.raycastTarget = false;
             return t;
         }

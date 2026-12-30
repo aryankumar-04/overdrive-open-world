@@ -15,15 +15,18 @@ namespace Overdrive.Input
     {
         [SerializeField] private GtaPauseMenuUI pauseMenu;
         [SerializeField] private FullMapUI fullMap;
+        [SerializeField] private GameFlowManager gameFlow;
 
         public bool IsCursorAllowed =>
             (pauseMenu != null && pauseMenu.IsOpen) ||
-            (fullMap != null && fullMap.IsOpen);
+            (fullMap != null && fullMap.IsOpen) ||
+            (gameFlow != null && gameFlow.CurrentState == GameFlowState.MainMenu);
 
         private void Awake()
         {
             if (pauseMenu == null) pauseMenu = FindAnyObjectByType<GtaPauseMenuUI>();
             if (fullMap == null) fullMap = FindAnyObjectByType<FullMapUI>();
+            if (gameFlow == null) gameFlow = FindAnyObjectByType<GameFlowManager>();
         }
 
         private void Start()
@@ -85,10 +88,11 @@ namespace Overdrive.Input
             Cursor.visible = true;
         }
 
-        public void BindReferences(GtaPauseMenuUI pause, FullMapUI map)
+        public void BindReferences(GtaPauseMenuUI pause, FullMapUI map, GameFlowManager flow = null)
         {
             pauseMenu = pause;
             fullMap = map;
+            if (flow != null) gameFlow = flow;
         }
     }
 }
