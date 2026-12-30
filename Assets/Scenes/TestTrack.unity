@@ -8770,7 +8770,7 @@ GameObject:
   - component: {fileID: 1033028977}
   - component: {fileID: 1033028976}
   - component: {fileID: 1033028975}
-  - component: {fileID: 1033028974}
+  - component: {fileID: 1033028978}
   m_Layer: 0
   m_Name: Main Camera
   m_TagString: MainCamera
@@ -8778,24 +8778,6 @@ GameObject:
   m_NavMeshLayer: 0
   m_StaticEditorFlags: 0
   m_IsActive: 1
---- !u!114 &1033028974
-MonoBehaviour:
-  m_ObjectHideFlags: 0
-  m_CorrespondingSourceObject: {fileID: 0}
-  m_PrefabInstance: {fileID: 0}
-  m_PrefabAsset: {fileID: 0}
-  m_GameObject: {fileID: 1033028973}
-  m_Enabled: 1
-  m_EditorHideFlags: 0
-  m_Script: {fileID: 11500000, guid: ee2385110d8ee2440b2102f5665b9bb0, type: 3}
-  m_Name: 
-  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.CameraSystem.BasicChaseCamera
-  target: {fileID: 1943393068}
-  localOffset: {x: 0, y: 2.35, z: -6.2}
-  lookOffset: {x: 0, y: 1.05, z: 2}
-  positionSmoothTime: 0.08
-  rotationLerpSpeed: 8
-  minHeightAboveGround: 0.8
 --- !u!81 &1033028975
 AudioListener:
   m_ObjectHideFlags: 0
@@ -8870,6 +8852,48 @@ Transform:
   m_Children: []
   m_Father: {fileID: 0}
   m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
+--- !u!114 &1033028978
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1033028973}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d1d49f62839191a42bf94d51dd405198, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.CameraSystem.CameraRigController
+  car: {fileID: 1943393067}
+  inputReader: {fileID: 1943393073}
+  mainCamera: {fileID: 0}
+  chaseOffset: {x: 0, y: 2.25, z: -6.1}
+  chaseLookOffset: {x: 0, y: 1.02, z: 2.2}
+  chaseFollowSmoothTime: 0.08
+  chaseRotationSpeed: 8.5
+  collisionRadius: 0.35
+  minWallDistance: 1.6
+  minHeightAboveGround: 0.65
+  collisionMask:
+    serializedVersion: 2
+    m_Bits: 4294967295
+  baseFov: 60
+  maxSpeedFov: 76
+  fovSpeedRefKmh: 300
+  interiorFov: 64
+  reverseEnterSpeedKmh: -3
+  reverseEnterDelay: 0.35
+  reverseExitSpeedKmh: 1
+  reverseExitDelay: 0.25
+  reverseSwingSpeed: 4.5
+  interiorMount: {fileID: 1943393070}
+  steeringWheelVisual: {fileID: 1943393071}
+  maxSteeringWheelDeg: 270
+  steeringWheelSmooth: 14
+  rearViewCamera: {fileID: 1943393069}
+  rearViewScreenObject: {fileID: 1943393068}
+  rearViewWidth: 256
+  rearViewHeight: 128
 --- !u!1 &1035697231
 GameObject:
   m_ObjectHideFlags: 0
@@ -10695,6 +10719,55 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 1214485718}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &1221067345
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 1221067347}
+  - component: {fileID: 1221067346}
+  m_Layer: 0
+  m_Name: Phase2DebugBar
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &1221067346
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1221067345}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: e35e512bfc2389a49b6224915a3587ca, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.UI.Phase2DebugBar
+  inputReader: {fileID: 1943393073}
+  lights: {fileID: 1943393072}
+  cameraRig: {fileID: 1033028978}
+  dayNight: {fileID: 2007150558}
+  wetRoad: {fileID: 2007150557}
+--- !u!4 &1221067347
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 1221067345}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &1222783262
 GameObject:
   m_ObjectHideFlags: 0
@@ -17729,11 +17802,48 @@ MonoBehaviour:
   m_Script: {fileID: 11500000, guid: be40de510985f5b4d8340b1a57681d75, type: 3}
   m_Name: 
   m_EditorClassIdentifier: Assembly-CSharp::Overdrive.Car.CarController
---- !u!4 &1943393068 stripped
-Transform:
-  m_CorrespondingSourceObject: {fileID: 7647965195180929764, guid: 906fdc87e9678094abf3ddefc06031c3, type: 3}
+--- !u!1 &1943393068 stripped
+GameObject:
+  m_CorrespondingSourceObject: {fileID: 2674771867719317534, guid: 906fdc87e9678094abf3ddefc06031c3, type: 3}
   m_PrefabInstance: {fileID: 1943393066}
   m_PrefabAsset: {fileID: 0}
+--- !u!20 &1943393069 stripped
+Camera:
+  m_CorrespondingSourceObject: {fileID: 7156072037312830068, guid: 906fdc87e9678094abf3ddefc06031c3, type: 3}
+  m_PrefabInstance: {fileID: 1943393066}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1943393070 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 744827121324643344, guid: 906fdc87e9678094abf3ddefc06031c3, type: 3}
+  m_PrefabInstance: {fileID: 1943393066}
+  m_PrefabAsset: {fileID: 0}
+--- !u!4 &1943393071 stripped
+Transform:
+  m_CorrespondingSourceObject: {fileID: 6333871721792715856, guid: 906fdc87e9678094abf3ddefc06031c3, type: 3}
+  m_PrefabInstance: {fileID: 1943393066}
+  m_PrefabAsset: {fileID: 0}
+--- !u!114 &1943393072 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 200307810557690771, guid: 906fdc87e9678094abf3ddefc06031c3, type: 3}
+  m_PrefabInstance: {fileID: 1943393066}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: cea97e5246bd948498e97d825d780874, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.Lights.CarLightsController
+--- !u!114 &1943393073 stripped
+MonoBehaviour:
+  m_CorrespondingSourceObject: {fileID: 6554240684170139333, guid: 906fdc87e9678094abf3ddefc06031c3, type: 3}
+  m_PrefabInstance: {fileID: 1943393066}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 2931064724f02ca41863c3e8dce7966e, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.Input.CarInputReader
 --- !u!1 &1946779078
 GameObject:
   m_ObjectHideFlags: 0
@@ -18400,6 +18510,93 @@ MeshFilter:
   m_PrefabAsset: {fileID: 0}
   m_GameObject: {fileID: 2003134244}
   m_Mesh: {fileID: 10202, guid: 0000000000000000e000000000000000, type: 0}
+--- !u!1 &2007150556
+GameObject:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  serializedVersion: 6
+  m_Component:
+  - component: {fileID: 2007150559}
+  - component: {fileID: 2007150558}
+  - component: {fileID: 2007150557}
+  m_Layer: 0
+  m_Name: EnvironmentSystems
+  m_TagString: Untagged
+  m_Icon: {fileID: 0}
+  m_NavMeshLayer: 0
+  m_StaticEditorFlags: 0
+  m_IsActive: 1
+--- !u!114 &2007150557
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2007150556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 03fe82975ca2cb942a20ef5efe4688a1, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.Lights.WetRoadController
+  car: {fileID: 1943393067}
+  roadMaterials:
+  - {fileID: 2100000, guid: 8cc494b9adcbee24a93dc8a94d77f516, type: 2}
+  - {fileID: 2100000, guid: 3fe3a53a8e44fae4595df8e861e48c1b, type: 2}
+  drySmoothness: 0.25
+  wetSmoothness: 0.88
+  dryColor: {r: 1, g: 1, b: 1, a: 1}
+  wetColor: {r: 0.62, g: 0.66, b: 0.72, a: 1}
+  startWet: 0
+--- !u!114 &2007150558
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2007150556}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: 85457077b40cdd34e96c5ae363604c19, type: 3}
+  m_Name: 
+  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.Lights.EnvironmentDayNight
+  sunLight: {fileID: 0}
+  targetCamera: {fileID: 0}
+  startAtNight: 0
+  daySunRotation: {x: 42, y: -38, z: 0}
+  daySunColor: {r: 1, g: 0.96, b: 0.89, a: 1}
+  daySunIntensity: 1.25
+  daySkyAmbient: {r: 0.55, g: 0.68, b: 0.85, a: 1}
+  dayEquatorAmbient: {r: 0.45, g: 0.48, b: 0.52, a: 1}
+  dayGroundAmbient: {r: 0.22, g: 0.22, b: 0.2, a: 1}
+  dayFogColor: {r: 0.72, g: 0.8, b: 0.9, a: 1}
+  dayFogStart: 280
+  dayFogEnd: 1600
+  nightMoonRotation: {x: 32, y: 145, z: 0}
+  nightMoonColor: {r: 0.45, g: 0.58, b: 0.88, a: 1}
+  nightMoonIntensity: 0.16
+  nightSkyAmbient: {r: 0.05, g: 0.08, b: 0.15, a: 1}
+  nightEquatorAmbient: {r: 0.03, g: 0.04, b: 0.08, a: 1}
+  nightGroundAmbient: {r: 0.015, g: 0.018, b: 0.025, a: 1}
+  nightFogColor: {r: 0.02, g: 0.03, b: 0.06, a: 1}
+  nightFogStart: 80
+  nightFogEnd: 650
+--- !u!4 &2007150559
+Transform:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 2007150556}
+  serializedVersion: 2
+  m_LocalRotation: {x: 0, y: 0, z: 0, w: 1}
+  m_LocalPosition: {x: 0, y: 0, z: 0}
+  m_LocalScale: {x: 1, y: 1, z: 1}
+  m_ConstrainProportionsScale: 0
+  m_Children: []
+  m_Father: {fileID: 0}
+  m_LocalEulerAnglesHint: {x: 0, y: 0, z: 0}
 --- !u!1 &2010169981
 GameObject:
   m_ObjectHideFlags: 0
@@ -20261,3 +20458,5 @@ SceneRoots:
   - {fileID: 1033028977}
   - {fileID: 1794158186}
   - {fileID: 2063902058}
+  - {fileID: 2007150559}
+  - {fileID: 1221067347}

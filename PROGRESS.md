@@ -7,27 +7,23 @@ Read this file at the start of every session.
   - Verified Unity `6000.5.1f1`, URP `17.5.0`, Input System `1.19.0`, glTFast `6.22.0`, live Unity CLI on port `7800`.
   - Audited `Assets/Models/car.glb` (15.59 MiB, 287,067 tris, 100× too small, 964 wheel/caliper sub-nodes, merged steering wheel & lights, `CC-BY-NC-SA-4.0`).
   - Audited `Assets/Models/map.glb` (187.26 MiB, 2,956,492 tris, 100× too small -> 5.5 × 2.75 km, 1 collider, no railway, `CC-BY-NC-ND-4.0`).
-  - Verified official 2024 Audi RS6 Avant GT specs (630 PS, 850 Nm @ 2300–4500 rpm, 8-speed Tiptronic ratios, 2075 kg, 2.929 m wheelbase, 3.3 s 0–100, 11.5 s 0–200, 305 km/h top speed).
+  - Verified official 2024 Audi RS6 Avant GT specs (630 PS, 850 Nm @ 2300–4500 rpm, 2075 kg, 2.929 m wheelbase, 3.3 s 0–100, 11.5 s 0–200, 305 km/h top speed).
   - Checked Freesound MCP (`freesound_search` requires client-side license URL filtering; `freesound_download` fetches HQ/LQ MP3 previews without OAuth2).
   - Selected SRP Batcher + per-chunk mesh combining + selective GPU instancing, and real-time Sun/Moon Day/Night Option A.
+- **Phase 1: Car physics on test track** (approved & committed `5c3172f`)
+  - Git + Git LFS initialized; `Assets/Models/map.glb` & `.meta` excluded from Git and builds.
+  - `RS6AvantGT_Spec.asset`, `SurfaceGrips.asset`, `CarBrandConfig.asset`, `OverdriveControls.inputactions`, modular car/input/camera/HUD scripts, `RS6AvantGT.prefab`, `TestTrack.unity`.
+  - Fixed launch `D1 → D2 → D1` double-shift bug and stale Reset gear label. Verified live Unity PhysX: **0–100 = `3.30 s`**, **0–200 = `11.94 s`**, **Top Speed = `305 km/h`**.
+  - Note: Gear ratios (`4.714 / 3.143 / 2.106 / 1.667 / 1.285 / 1.000 / 0.839 / 0.667`), reverse (`3.317`), and final drive (`3.204`) came from Audi MediaCenter search snippets; marked as estimates pending direct PDF URL confirmation.
 
 ## In Progress / Awaiting User Testing
-- **Phase 1: Car physics on test track** *(fixes applied, compiled with 0 errors — awaiting user re-test & approval to commit)*
-  - Git + Git LFS initialized (`.gitignore`, `.gitattributes`; commit pending approval). `Assets/Models/map.glb` and `.meta` excluded from Git and builds.
-  - Created `ScriptableObjects`: `RS6AvantGT_Spec.asset`, `SurfaceGrips.asset`, `CarBrandConfig.asset`.
-  - Created modular scripts under `Assets/Scripts/`: `CarSpecSO`, `SurfaceGripProfileSO`, `CarBrandConfigSO`, `SurfaceTag`, `CarPhysicsState`, `CarDrivetrain`, `CarController`, `CarInputReader`, `BasicChaseCamera`, `TestModeHUD`, and Editor tool `OverdrivePhase1Builder`.
-  - Created `Assets/Settings/OverdriveControls.inputactions` (New Input System, keyboard + gamepad-ready).
-  - Built `Assets/Prefabs/Car/RS6AvantGT.prefab` non-destructively from `car.glb` (scaled ×100 -> `2.113 × 1.493 × 5.013 m`, `Wheel_FL/FR/RL/RR` + `Caliper_FL/FR/RL/RR` combined from 964 sub-nodes into 8 meshes, opaque double-sided culling disabled on material copies).
-  - Built `Assets/Scenes/TestTrack.unity` (3,800 m straight, 100 m distance markers, 2.5 m thick barriers, 180 m skid pad, wet/dirt/grass surface lanes, launch ramp, rollover wedge, 14° slope hold pad, `BasicChaseCamera`, `TestModeHUD`).
-  - **Phase 1 fix pass:**
-    - Fixed `D1 → D2 → D1` launch double-shift bug in `CarDrivetrain.cs` (use ground-consistent RPM for shift checks + `22 km/h` min speed before `D1 → D2`), which had slowed 0–100 km/h from `3.30 s` to `3.66–3.8 s`.
-    - Fixed stale gear label (`"R"`) shown immediately after `ResetTo()` in `CarController.cs`.
-    - Live Unity 6.5 PhysX benchmark (same `RS6AvantGT_Spec.asset` feel): **0–100 = `3.30 s`** (target `3.3 s`, 0.0%), **0–200 = `11.94 s`** (target `11.5 s`, +3.8%), **100–200 split = `8.64 s`**.
-  - Verified 0 compile errors, 0 console errors, z-fighting-free Game View capture, and original `car.glb`/`map.glb` untouched.
-  - **Note on gear ratios & final drive:** Ratios (`4.714 / 3.143 / 2.106 / 1.667 / 1.285 / 1.000 / 0.839 / 0.667`), reverse (`3.317`), and final drive (`3.204`) came from Audi MediaCenter search snippets; treat final drive `3.204` as **estimate pending direct PDF URL confirmation** (all values remain editable in `RS6AvantGT_Spec.asset`).
+- **Phase 2: Final controls, cameras & lights** *(built & compiled with 0 errors — awaiting user playtest & approval to commit)*
+  - Used **Blender 5.3** on a read-only copy of `car.glb` to export split working copies under `Assets/Models/WorkingCopies/CarSplit/`: `SteeringWheel.glb` (exact column pivot + `21.66°` tilt), `InteriorNoWheel.glb`, `Lights_Front.glb`, `Lights_Rear.glb`. Original `car.glb` / `map.glb` untouched.
+  - Added modular scripts: `CarLightsController.cs`, `EnvironmentDayNight.cs` (Option A instant Day/Night, ~0 MB VRAM), `WetRoadController.cs`, `CameraRigController.cs` (Chase w/ SphereCast anti-clipping, dynamic speed FOV, hysteresis reverse view, Interior driver eye view, smooth steering wheel rotation, low-res `256×128` RearViewScreen rendered ONLY when reversing in Interior view), `Phase2DebugBar.cs`, and `OverdrivePhase2Builder.cs`.
+  - Updated `RS6AvantGT.prefab` & `TestTrack.unity` (tucked emissive lens strips, URP low/high beams, brake glow, reverse spot, interior camera mount, mirror-mounted rear-view screen, Day/Night & Dry/Wet toggles, `M`/`Esc` key hooks ready for Phase 3).
+  - Visually verified 4 views (Chase day, Front 3/4 day, Night lights, Interior steering wheel turned 90°).
 
 ## Pending
-- **Phase 2:** Final controls (`L`, `F`, `C`, `M`, `Esc`), smooth camera system (collision, FOV boost, reverse swing), interior camera (requires Blender-separated steering wheel copy), low-res rear-view screen, headlights/high-beam/brake/reverse lights (requires Blender-split light meshes copy), Day/Night & Dry/Wet toggles.
 - **Phase 3:** Circular speedometer (0–320 km/h speed needle, digital km/h, D1–D8/N/R, ABS/ESP/TCS), circular rotating minimap (placeholder), `M` full map, Pause Menu, aspect ratio scaling (16:9, 16:10, 21:9, 4:3).
 - **Phase 4:** Map integration (chunks, colliders, surfaces, water/ocean plane, respawn paths, pre-rendered minimap texture).
 - **Phase 5:** Freesound audio (3 options per key sound for user choice), pooled skid marks & smoke, graphics presets (Low/Med/High), **lower-detail car variant/LOD for Low settings** (e.g., hide hidden 28.8k-tri engine bay + simplified exterior mesh copy for Target B / Intel UHD 620), settings persistence, FPS counter, Credits screen, profiling & Windows build benchmark.
