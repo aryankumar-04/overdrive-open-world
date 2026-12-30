@@ -27,11 +27,8 @@ namespace Overdrive.EditorTools
         private const string CarMeshOutDir = "Assets/Models/WorkingCopies/CarMeshes";
         private const string CarMatOutDir = "Assets/Materials/Car";
         private const string CarPrefabPath = "Assets/Prefabs/Car/RS6AvantGT.prefab";
-        private const string TestTrackTexDir = "Assets/Textures/TestTrack";
-        private const string TestTrackMatDir = "Assets/Materials/TestTrack";
-        private const string TestTrackScenePath = "Assets/Scenes/TestTrack.unity";
 
-        [MenuItem("Overdrive/Build Phase 1 (Test Track & Car)")]
+        [MenuItem("Overdrive/Rebuild Car Prefab (Phase 1)")]
         public static void BuildPhase1()
         {
             try
@@ -45,14 +42,11 @@ namespace Overdrive.EditorTools
                 var controls = AssetDatabase.LoadAssetAtPath<InputActionAsset>(ControlsPath);
 
                 // 2. Build non-destructive RS6 Avant GT prefab from car.glb copy
-                var carPrefab = BuildCarPrefab(spec, grips, brand, controls);
-
-                // 3. Build TestTrack scene
-                BuildTestTrackScene(carPrefab);
+                BuildCarPrefab(spec, grips, brand, controls);
 
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();
-                Debug.Log("[Overdrive] Phase 1 build completed successfully!");
+                Debug.Log("[Overdrive] Car prefab rebuilt (TestTrack scene permanently removed).");
             }
             catch (Exception ex)
             {
@@ -66,7 +60,7 @@ namespace Overdrive.EditorTools
             string[] folders =
             {
                 CarSoDir, CarMeshOutDir, CarMatOutDir,
-                "Assets/Prefabs/Car", TestTrackTexDir, TestTrackMatDir, "Assets/Scenes"
+                "Assets/Prefabs/Car", "Assets/Scenes"
             };
             foreach (var f in folders)
             {
@@ -452,147 +446,7 @@ namespace Overdrive.EditorTools
             return null;
         }
 
-        // ======================== TEST TRACK SCENE ========================
-
-        private static void BuildTestTrackScene(GameObject carPrefab)
-        {
-            var scene = EditorSceneManager.NewScene(NewSceneSetup.EmptyScene, NewSceneMode.Single);
-
-            // Lighting & Sky
-            var sunGo = new GameObject("Sun Light");
-            var sun = sunGo.AddComponent<Light>();
-            sun.type = LightType.Directional;
-            sun.intensity = 1.25f;
-            sun.color = new Color(1.0f, 0.96f, 0.89f);
-            sun.shadows = LightShadows.Soft;
-            sunGo.transform.rotation = Quaternion.Euler(42f, -38f, 0f);
-            RenderSettings.sun = sun;
-            RenderSettings.ambientMode = UnityEngine.Rendering.AmbientMode.Trilight;
-            RenderSettings.ambientSkyColor = new Color(0.55f, 0.68f, 0.85f);
-            RenderSettings.ambientEquatorColor = new Color(0.45f, 0.48f, 0.52f);
-            RenderSettings.ambientGroundColor = new Color(0.22f, 0.22f, 0.20f);
-            RenderSettings.fog = true;
-            RenderSettings.fogMode = FogMode.Linear;
-            RenderSettings.fogColor = new Color(0.72f, 0.80f, 0.90f);
-            RenderSettings.fogStartDistance = 280f;
-            RenderSettings.fogEndDistance = 1600f;
-
-            // Materials
-            var asphaltTex = CreateGridTexture($"{TestTrackTexDir}/AsphaltGrid.png", new Color(0.18f, 0.19f, 0.21f), new Color(0.27f, 0.28f, 0.30f), 256);
-            var wetTex = CreateGridTexture($"{TestTrackTexDir}/WetGrid.png", new Color(0.10f, 0.12f, 0.15f), new Color(0.17f, 0.21f, 0.26f), 256);
-            var grassTex = CreateGridTexture($"{TestTrackTexDir}/GrassGrid.png", new Color(0.20f, 0.36f, 0.16f), new Color(0.25f, 0.44f, 0.20f), 256);
-            var dirtTex = CreateGridTexture($"{TestTrackTexDir}/DirtGrid.png", new Color(0.42f, 0.30f, 0.18f), new Color(0.50f, 0.37f, 0.22f), 256);
-
-            var matAsphalt = CreateUrpMat($"{TestTrackMatDir}/Asphalt.mat", asphaltTex, 0.25f, new Vector2(6f, 600f));
-            var matSkidPad = CreateUrpMat($"{TestTrackMatDir}/SkidPad.mat", asphaltTex, 0.28f, new Vector2(28f, 28f));
-            var matWet = CreateUrpMat($"{TestTrackMatDir}/WetAsphalt.mat", wetTex, 0.86f, new Vector2(4f, 65f));
-            var matGrass = CreateUrpMat($"{TestTrackMatDir}/Grass.mat", grassTex, 0.10f, new Vector2(4f, 65f));
-            var matDirt = CreateUrpMat($"{TestTrackMatDir}/Dirt.mat", dirtTex, 0.12f, new Vector2(4f, 65f));
-            var matConcrete = CreateSolidUrpMat($"{TestTrackMatDir}/Barrier.mat", new Color(0.76f, 0.77f, 0.79f), 0.15f);
-            var matRed = CreateSolidUrpMat($"{TestTrackMatDir}/MarkerRed.mat", new Color(0.85f, 0.18f, 0.15f), 0.2f);
-            var matGreen = CreateSolidUrpMat($"{TestTrackMatDir}/MarkerGreen.mat", new Color(0.18f, 0.75f, 0.30f), 0.2f);
-            var matBlue = CreateSolidUrpMat($"{TestTrackMatDir}/MarkerBlue.mat", new Color(0.18f, 0.45f, 0.90f), 0.2f);
-            var matYellow = CreateSolidUrpMat($"{TestTrackMatDir}/LineYellow.mat", new Color(0.95f, 0.80f, 0.15f), 0.2f);
-            var matRamp = CreateSolidUrpMat($"{TestTrackMatDir}/Ramp.mat", new Color(0.32f, 0.34f, 0.38f), 0.25f);
-            var matOuter = CreateSolidUrpMat($"{TestTrackMatDir}/OuterGround.mat", new Color(0.34f, 0.38f, 0.30f), 0.05f);
-
-            var trackRoot = new GameObject("TestTrack");
-
-            // Large safety base floor below track so nothing can fall out into void (kept 0.08m below road top to avoid z-fighting)
-            CreateBox("OuterFloor", trackRoot.transform, new Vector3(0f, -0.58f, 1800f), new Vector3(1200f, 1f, 4400f), matOuter, SurfaceType.Grass);
-
-            // 1. Main High-Speed Straight: 3,800 m long x 36 m wide (Z: -100 .. +3700), top flush at Y = 0.000
-            CreateBox("MainStraight", trackRoot.transform, new Vector3(0f, -0.05f, 1800f), new Vector3(36f, 0.10f, 3800f), matAsphalt, SurfaceType.Road);
-            // Center start line & dashed stripes
-            CreateBox("StartLine", trackRoot.transform, new Vector3(0f, 0.015f, 0f), new Vector3(36f, 0.01f, 0.6f), matYellow, SurfaceType.Road, false);
-            for (int z = -80; z <= 3680; z += 40)
-            {
-                CreateBox($"Dash_{z}", trackRoot.transform, new Vector3(0f, 0.012f, z), new Vector3(0.35f, 0.01f, 14f), matYellow, SurfaceType.Road, false);
-            }
-
-            // Thick barrier walls (2.5m thick, 3.5m tall) so zero tunneling at 305 km/h
-            CreateBox("Barrier_East", trackRoot.transform, new Vector3(122f, 1.75f, 1800f), new Vector3(2.5f, 3.5f, 3820f), matConcrete, SurfaceType.Road);
-            CreateBox("Barrier_West_Far", trackRoot.transform, new Vector3(-260f, 1.75f, 1800f), new Vector3(2.5f, 3.5f, 3820f), matConcrete, SurfaceType.Road);
-            CreateBox("Barrier_NorthEnd", trackRoot.transform, new Vector3(-69f, 1.75f, 3705f), new Vector3(385f, 3.5f, 3.0f), matConcrete, SurfaceType.Road);
-            CreateBox("Barrier_SouthEnd", trackRoot.transform, new Vector3(-69f, 1.75f, -105f), new Vector3(385f, 3.5f, 3.0f), matConcrete, SurfaceType.Road);
-
-            // Narrow inner wall only along far straight (leave X west open near Z=-80..500 for Skid Pad & Ramps!)
-            CreateBox("Barrier_Straight_WestUpper", trackRoot.transform, new Vector3(-19.25f, 1.75f, 2100f), new Vector3(2.5f, 3.5f, 3200f), matConcrete, SurfaceType.Road);
-
-            // 100 m distance markers
-            var markersRoot = new GameObject("DistanceMarkers");
-            markersRoot.transform.SetParent(trackRoot.transform, false);
-            for (int z = 100; z <= 3600; z += 100)
-            {
-                Material m = (z % 1000 == 0) ? matRed : (z % 500 == 0) ? matBlue : matGreen;
-                CreateBox($"MarkerR_{z}m", markersRoot.transform, new Vector3(19.5f, 1.6f, z), new Vector3(0.8f, 3.2f, 1.2f), m, SurfaceType.Road, true);
-                if (z >= 500)
-                    CreateBox($"MarkerL_{z}m", markersRoot.transform, new Vector3(-19.5f, 1.6f, z), new Vector3(0.8f, 3.2f, 1.2f), m, SurfaceType.Road, true);
-            }
-
-            // 2. Surface Grip Test Lanes (East of straight: Z = -40..420, flush at Y = 0.000, side-by-side)
-            CreateBox("Lane_WetRoad", trackRoot.transform, new Vector3(32f, -0.05f, 190f), new Vector3(26f, 0.10f, 460f), matWet, SurfaceType.WetRoad);
-            CreateBox("Lane_Dirt", trackRoot.transform, new Vector3(60f, -0.05f, 190f), new Vector3(26f, 0.10f, 460f), matDirt, SurfaceType.Dirt);
-            CreateBox("Lane_Grass", trackRoot.transform, new Vector3(88f, -0.05f, 190f), new Vector3(26f, 0.10f, 460f), matGrass, SurfaceType.Grass);
-
-            // 3. Skid Pad (West of straight: 180 m diameter at X = -125, Z = 100, flush at Y = 0.000)
-            var skidPad = GameObject.CreatePrimitive(PrimitiveType.Cylinder);
-            skidPad.name = "SkidPad";
-            skidPad.transform.SetParent(trackRoot.transform, false);
-            skidPad.transform.localPosition = new Vector3(-125f, -0.05f, 100f);
-            skidPad.transform.localScale = new Vector3(180f, 0.05f, 180f);
-            skidPad.GetComponent<Renderer>().sharedMaterial = matSkidPad;
-            skidPad.AddComponent<SurfaceTag>().SurfaceType = SurfaceType.Road;
-
-            // Flat tarmac apron connecting MainStraight -> SkidPad & Ramps cleanly at Y = 0.000
-            CreateBox("SkidPad_Apron", trackRoot.transform, new Vector3(-70f, -0.06f, 150f), new Vector3(106f, 0.10f, 400f), matSkidPad, SurfaceType.Road);
-
-            // Skid pad center pylon ring
-            CreateBox("SkidPad_CenterPylon", trackRoot.transform, new Vector3(-125f, 0.6f, 100f), new Vector3(1.5f, 1.2f, 1.5f), matYellow, SurfaceType.Road);
-
-            // 4. Jump Ramp, Rollover Wedge & 15-degree Slope Hold Pad (X = -60 .. -130, Z = 250 .. 430)
-            // Gentle launch ramp (12 deg pitch)
-            var jumpRamp = CreateBox("LaunchRamp", trackRoot.transform, new Vector3(-55f, 0.7f, 280f), new Vector3(12f, 0.4f, 14f), matRamp, SurfaceType.Road);
-            jumpRamp.transform.localRotation = Quaternion.Euler(-11f, 0f, 0f);
-
-            // Rollover wedge (steep side wedge to flip car & verify 3s recovery)
-            var rollWedge = CreateBox("RolloverWedge", trackRoot.transform, new Vector3(-90f, 0.55f, 280f), new Vector3(8f, 0.4f, 16f), matRed, SurfaceType.Road);
-            rollWedge.transform.localRotation = Quaternion.Euler(-8f, 0f, -26f);
-
-            // 15-degree Slope Hold Pad (drive onto it and release W/S to verify zero creeping/shaking!)
-            var slopeUp = CreateBox("SlopePad_15deg", trackRoot.transform, new Vector3(-55f, 1.6f, 360f), new Vector3(14f, 0.4f, 24f), matConcrete, SurfaceType.Road);
-            slopeUp.transform.localRotation = Quaternion.Euler(-14f, 0f, 0f);
-            var slopeTop = CreateBox("SlopePad_Top", trackRoot.transform, new Vector3(-55f, 4.35f, 381f), new Vector3(14f, 0.4f, 18f), matConcrete, SurfaceType.Road);
-            var slopeDown = CreateBox("SlopePad_Down", trackRoot.transform, new Vector3(-55f, 1.6f, 402f), new Vector3(14f, 0.4f, 24f), matConcrete, SurfaceType.Road);
-            slopeDown.transform.localRotation = Quaternion.Euler(14f, 0f, 0f);
-
-            // Spawn Car at (0, 0.12, 0) facing +Z
-            var carObj = (GameObject)PrefabUtility.InstantiatePrefab(carPrefab);
-            carObj.transform.SetPositionAndRotation(new Vector3(0f, 0.12f, 0f), Quaternion.identity);
-            var carCtrl = carObj.GetComponent<CarController>();
-
-            // Camera
-            var camGo = new GameObject("Main Camera");
-            camGo.tag = "MainCamera";
-            var cam = camGo.AddComponent<Camera>();
-            cam.nearClipPlane = 0.2f;
-            cam.farClipPlane = 2000f;
-            cam.fieldOfView = 62f;
-            camGo.AddComponent<AudioListener>();
-            var chase = camGo.AddComponent<BasicChaseCamera>();
-            chase.SetTarget(carObj.transform);
-
-            // EventSystem (New Input System UI module)
-            var esGo = new GameObject("EventSystem");
-            esGo.AddComponent<EventSystem>();
-            esGo.AddComponent<InputSystemUIInputModule>();
-
-            // Save scene & register in Build Settings
-            EditorSceneManager.SaveScene(scene, TestTrackScenePath);
-            var scenes = new List<EditorBuildSettingsScene> { new EditorBuildSettingsScene(TestTrackScenePath, true) };
-            EditorBuildSettings.scenes = scenes.ToArray();
-            Debug.Log($"[Overdrive] Saved {TestTrackScenePath} and set as Build Settings scene 0.");
-        }
+        // TestTrack scene builder intentionally removed; OpenWorld.unity is the sole scene.
 
         private static GameObject CreateBox(string name, Transform parent, Vector3 pos, Vector3 size, Material mat, SurfaceType surface, bool addCollider = true)
         {

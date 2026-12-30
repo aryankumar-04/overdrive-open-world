@@ -1050,7 +1050,7 @@ namespace Overdrive.EditorTools
                 new Vector2(manifest.worldMaxX, manifest.worldMaxZ));
 
             EditorSceneManager.SaveScene(scene, OpenWorldScenePath);
-            Debug.Log($"[Overdrive] Saved {OpenWorldScenePath} (TestTrack remains Build Settings scene 0 until you approve swapping!).");
+            Debug.Log($"[Overdrive] Saved {OpenWorldScenePath} (TestTrack permanently removed; use OverdriveGtaMapBuilder & OverdriveGtaMenuBuilder for UI).");
         }
 
         private static void BuildOpenWorldUI(
@@ -1062,60 +1062,7 @@ namespace Overdrive.EditorTools
             Vector2 wMin,
             Vector2 wMax)
         {
-            var ttScene = EditorSceneManager.OpenScene("Assets/Scenes/TestTrack.unity", OpenSceneMode.Additive);
-            GameObject srcCanvas = null;
-            foreach (var r in ttScene.GetRootGameObjects())
-                if (r.name == "OverdriveUI") { srcCanvas = r; break; }
-
-            if (srcCanvas != null)
-            {
-                var clone = UnityEngine.Object.Instantiate(srcCanvas);
-                clone.name = "OverdriveUI";
-                SceneManager.MoveGameObjectToScene(clone, openWorldScene);
-
-                var mm = clone.GetComponentInChildren<MinimapUI>(true);
-                if (mm != null)
-                {
-                    mm.SetWorldBounds(wMin, wMax);
-                    var mmImg = FindChild(mm.transform, "MapImage")?.GetComponent<Image>();
-                    if (mmImg != null && mapSpr != null) mmImg.sprite = mapSpr;
-                    var mmso = new SerializedObject(mm);
-                    mmso.FindProperty("car").objectReferenceValue = car;
-                    mmso.ApplyModifiedPropertiesWithoutUndo();
-                }
-
-                var fm = clone.GetComponentInChildren<FullMapUI>(true);
-                if (fm != null)
-                {
-                    var fmso = new SerializedObject(fm);
-                    fmso.FindProperty("car").objectReferenceValue = car;
-                    fmso.FindProperty("inputReader").objectReferenceValue = input;
-                    fmso.FindProperty("worldMinXZ").vector2Value = wMin;
-                    fmso.FindProperty("worldMaxXZ").vector2Value = wMax;
-                    fmso.ApplyModifiedPropertiesWithoutUndo();
-                    var fmImg = FindChild(fm.transform, "MapFrame")?.GetComponent<Image>();
-                    if (fmImg != null && mapSpr != null) fmImg.sprite = mapSpr;
-                }
-
-                var sp = clone.GetComponentInChildren<SpeedometerUI>(true);
-                if (sp != null)
-                {
-                    var spso = new SerializedObject(sp);
-                    spso.FindProperty("car").objectReferenceValue = car;
-                    spso.ApplyModifiedPropertiesWithoutUndo();
-                }
-
-                var pm = clone.GetComponentInChildren<PauseMenuUI>(true);
-                if (pm != null)
-                {
-                    var pmso = new SerializedObject(pm);
-                    pmso.FindProperty("car").objectReferenceValue = car;
-                    pmso.FindProperty("inputReader").objectReferenceValue = input;
-                    pmso.FindProperty("settings").objectReferenceValue = sm;
-                    pmso.ApplyModifiedPropertiesWithoutUndo();
-                }
-            }
-            EditorSceneManager.CloseScene(ttScene, true);
+            // Legacy TestTrack UI cloning removed. Run Overdrive > Build GTA Map & Build GTA Pause Menu instead.
         }
 
         private static Sprite ConfigureSprite(string path)

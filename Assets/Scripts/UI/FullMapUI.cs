@@ -23,7 +23,7 @@ namespace Overdrive.UI
         [Header("Core References")]
         [SerializeField] private CarController car;
         [SerializeField] private CarInputReader inputReader;
-        [SerializeField] private PauseMenuUI pauseMenu;
+        [SerializeField] private GtaPauseMenuUI pauseMenu;
         [SerializeField] private WaypointManager waypointManager;
         [SerializeField] private MapRoadGraphSO roadGraph;
 
@@ -56,6 +56,9 @@ namespace Overdrive.UI
         [SerializeField] private float baseWaypointSize = 36f;
         [SerializeField] private float baseLandmarkIconSize = 26f;
 
+        [Header("Embedded Mode (Controlled by GtaPauseMenuUI MAP tab)")]
+        [SerializeField] private bool embeddedInPauseMenu = true;
+
         public bool IsOpen { get; private set; }
 
         private float _currentZoom = 1.0f;
@@ -85,7 +88,7 @@ namespace Overdrive.UI
         {
             if (car == null) car = FindAnyObjectByType<CarController>();
             if (inputReader == null && car != null) inputReader = car.GetComponent<CarInputReader>();
-            if (pauseMenu == null) pauseMenu = FindAnyObjectByType<PauseMenuUI>();
+            if (pauseMenu == null) pauseMenu = FindAnyObjectByType<GtaPauseMenuUI>();
             if (waypointManager == null) waypointManager = FindAnyObjectByType<WaypointManager>();
             if (roadGraph == null && waypointManager != null) roadGraph = waypointManager.RoadGraph;
 
@@ -106,7 +109,7 @@ namespace Overdrive.UI
 
         private void OnEnable()
         {
-            if (inputReader != null)
+            if (inputReader != null && !embeddedInPauseMenu)
                 inputReader.OnMapToggle += ToggleMap;
             if (waypointManager != null)
             {
@@ -117,21 +120,52 @@ namespace Overdrive.UI
 
         private void OnDisable()
         {
-            if (inputReader != null)
+            if (inputReader != null && !embeddedInPauseMenu)
                 inputReader.OnMapToggle -= ToggleMap;
             if (waypointManager != null)
             {
                 waypointManager.OnWaypointChanged -= RefreshWaypointVisuals;
                 waypointManager.OnRouteUpdated -= RefreshRouteGraphic;
             }
-            if (inputReader != null && IsOpen)
+            if (!embeddedInPauseMenu && inputReader != null && IsOpen)
                 inputReader.SetGameplayBlocked(false);
         }
 
         public void ToggleMap()
         {
+            if (embeddedInPauseMenu && pauseMenu != null)
+            {
+                if (pauseMenu.IsOpen && pauseMenu.ActiveTab == PauseTab.Map) pauseMenu.CloseMenu();
+                else pauseMenu.OpenMenu(PauseTab.Map);
+                return;
+            }
             if (pauseMenu != null && pauseMenu.IsPaused) return;
             SetOpen(!IsOpen);
+        }
+
+        /// <summary>
+        /// Activates or hides the interactive map when embedded inside GtaPauseMenuUI's MAP tab
+        /// (does not alter Time.timeScale, AudioListener.pause, or GameplayInputBlocked).
+        /// </summary>
+        public void SetEmbeddedActive(bool active)
+        {
+            embeddedInPauseMenu = true;
+            IsOpen = active;
+            if (panelRoot != null) panelRoot.SetActive(active);
+            _isDragging = false;
+            _hasZoomFocus = false;
+
+            if (active)
+            {
+                Canvas.ForceUpdateCanvases();
+                _currentZoom = _targetZoom = Mathf.Clamp(2.2f, minZoom, maxZoom);
+                if (viewportRect == null) _currentZoom = _targetZoom = 1.0f;
+                CenterOnCar(instant: true);
+                ApplyTransformAndClamp();
+                if (waypointManager != null && waypointManager.HasWaypoint)
+                    waypointManager.RecalculateRoute();
+                RefreshAllMarkers();
+            }
         }
 
         public void SetOpen(bool open)
@@ -526,7 +560,7 @@ namespace Overdrive.UI
                 Mathf.Lerp(worldMinXZ.y, worldMaxXZ.y, uv.y));
         }
 
-        public void Bind(CarController targetCar, CarInputReader input, PauseMenuUI pause, GameObject root, RectTransform area, RectTransform arrow)
+        public void Bind(CarController targetCar, CarInputReader input, GtaPauseMenuUI pause, GameObject root, RectTransform area, RectTransform arrow)
         {
             car = targetCar;
             inputReader = input;
@@ -539,7 +573,7 @@ namespace Overdrive.UI
         public void BindGtaMap(
             CarController targetCar,
             CarInputReader input,
-            PauseMenuUI pause,
+            GtaPauseMenuUI pause,
             WaypointManager wm,
             MapRoadGraphSO graph,
             GameObject root,

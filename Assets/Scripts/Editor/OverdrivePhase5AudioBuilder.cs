@@ -22,16 +22,6 @@ namespace Overdrive.EditorTools
         private const string ConfigPath = "Assets/ScriptableObjects/Audio/DefaultAudioConfig.asset";
         private const string CarPrefabPath = "Assets/Prefabs/Car/RS6AvantGT.prefab";
         private const string OpenWorldPath = "Assets/Scenes/OpenWorld.unity";
-        private const string TestTrackPath = "Assets/Scenes/TestTrack.unity";
-
-        private static readonly string CreditsBody =
-            "OVERDRIVE — CREDITS & LICENCES\n\n" +
-            "3D MODELS\n" +
-            "• 2024 Audi RS6 Avant GT — Ddiaz Design (Sketchfab)\n" +
-            "  CC-BY-NC-SA-4.0 (NonCommercial, ShareAlike)\n" +
-            "• drive for speed - map — amogusstrikesback2 (Sketchfab)\n" +
-            "  CC-BY-NC-ND-4.0 (Local/personal use only — NoDerivatives)\n\n" +
-            "Note: Check Audi trademark rules before any public release.";
 
         private static readonly string ControlsBody =
             "W  /  Up       —  Accelerate\n" +
@@ -58,10 +48,6 @@ namespace Overdrive.EditorTools
                 var config = CreateOrUpdateAudioConfig();
                 WireCarPrefab(config);
 
-                if (File.Exists(TestTrackPath))
-                {
-                    WireScene(TestTrackPath, config);
-                }
                 if (File.Exists(OpenWorldPath))
                 {
                     WireScene(OpenWorldPath, config);
@@ -76,7 +62,7 @@ namespace Overdrive.EditorTools
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();
                 ValidateNoMissingAudioRefs();
-                Debug.Log("[Overdrive] New 13-WAV audio setup wired across RS6AvantGT.prefab, TestTrack.unity, and OpenWorld.unity!");
+                Debug.Log("[Overdrive] New 13-WAV audio setup wired across RS6AvantGT.prefab and OpenWorld.unity!");
             }
             catch (Exception ex)
             {
@@ -239,19 +225,7 @@ namespace Overdrive.EditorTools
                 EditorUtility.SetDirty(uiSound);
             }
 
-            // 4. Update CreditsText (remove all old audio credits), ControlsText (add I & H), and Volume Note.
-            var credObj = FindInactiveByName("CreditsText");
-            if (credObj != null)
-            {
-                var txt = credObj.GetComponent<Text>();
-                if (txt != null)
-                {
-                    txt.text = CreditsBody;
-                    txt.fontSize = 15;
-                    EditorUtility.SetDirty(txt);
-                }
-            }
-
+            // 4. Update ControlsText and Volume Note if present (in-game Credits removed; CREDITS.md kept).
             var ctrlObj = FindInactiveByName("ControlsText");
             if (ctrlObj != null)
             {
@@ -286,7 +260,7 @@ namespace Overdrive.EditorTools
 
         private static void ValidateNoMissingAudioRefs()
         {
-            string[] paths = { OpenWorldPath, TestTrackPath };
+            string[] paths = { OpenWorldPath };
             foreach (var p in paths)
             {
                 if (!File.Exists(p)) continue;

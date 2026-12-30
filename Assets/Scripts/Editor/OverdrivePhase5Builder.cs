@@ -27,7 +27,6 @@ namespace Overdrive.EditorTools
         private const string EffectsMatDir = "Assets/Materials/Effects";
         private const string BasePcAsset = "Assets/Settings/PC_RPAsset.asset";
         private const string BaseMobileAsset = "Assets/Settings/Mobile_RPAsset.asset";
-        private const string TestTrackPath = "Assets/Scenes/TestTrack.unity";
         private const string OpenWorldPath = "Assets/Scenes/OpenWorld.unity";
 
         [MenuItem("Overdrive/Rebuild Tyre Particle Assets & Bind Scenes")]
@@ -36,7 +35,6 @@ namespace Overdrive.EditorTools
             try
             {
                 var bundle = CreateOrUpdateTyreParticleAssets();
-                if (File.Exists(TestTrackPath)) BindTyreParticlesToScene(TestTrackPath, bundle);
                 if (File.Exists(OpenWorldPath)) BindTyreParticlesToScene(OpenWorldPath, bundle);
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();
@@ -156,9 +154,6 @@ namespace Overdrive.EditorTools
                 var particleBundle = CreateOrUpdateTyreParticleAssets();
 
                 PolishVegetationMaterials();
-
-                if (File.Exists(TestTrackPath))
-                    WireScene(TestTrackPath, lowAsset, medAsset, highAsset, particleBundle);
 
                 if (File.Exists(OpenWorldPath))
                     WireScene(OpenWorldPath, lowAsset, medAsset, highAsset, particleBundle);

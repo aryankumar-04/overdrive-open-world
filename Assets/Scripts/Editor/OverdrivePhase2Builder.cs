@@ -21,7 +21,6 @@ namespace Overdrive.EditorTools
     public static class OverdrivePhase2Builder
     {
         private const string CarPrefabPath = "Assets/Prefabs/Car/RS6AvantGT.prefab";
-        private const string TestTrackScenePath = "Assets/Scenes/TestTrack.unity";
         private const string SplitDir = "Assets/Models/WorkingCopies/CarSplit";
         private const string CarMatDir = "Assets/Materials/Car";
 
@@ -46,12 +45,9 @@ namespace Overdrive.EditorTools
                 // 2. Edit RS6AvantGT.prefab safely
                 UpdateCarPrefab(swAsset, intAsset, lfAsset, lrAsset);
 
-                // 3. Wire TestTrack scene
-                UpdateTestTrackScene();
-
                 AssetDatabase.SaveAssets();
                 AssetDatabase.Refresh();
-                Debug.Log("[Overdrive] Phase 2 applied successfully!");
+                Debug.Log("[Overdrive] Phase 2 car prefab split applied (TestTrack scene permanently removed).");
             }
             catch (Exception ex)
             {
@@ -230,75 +226,7 @@ namespace Overdrive.EditorTools
             }
         }
 
-        private static void UpdateTestTrackScene()
-        {
-            var scene = EditorSceneManager.OpenScene(TestTrackScenePath, OpenSceneMode.Single);
-            var car = UnityEngine.Object.FindAnyObjectByType<CarController>();
-            var input = car != null ? car.GetComponent<CarInputReader>() : null;
-            var lights = car != null ? car.GetComponent<CarLightsController>() : null;
-
-            // Remove old Phase 2 system holder if re-running
-            var oldSys = GameObject.Find("EnvironmentSystems");
-            if (oldSys != null) UnityEngine.Object.DestroyImmediate(oldSys);
-            var oldBar = GameObject.Find("Phase2DebugBar");
-            if (oldBar != null) UnityEngine.Object.DestroyImmediate(oldBar);
-
-            var mainCamGo = Camera.main != null ? Camera.main.gameObject : GameObject.Find("Main Camera");
-            if (mainCamGo != null && car != null)
-            {
-                var oldChase = mainCamGo.GetComponent<BasicChaseCamera>();
-                if (oldChase != null) UnityEngine.Object.DestroyImmediate(oldChase);
-
-                var rig = mainCamGo.GetComponent<CameraRigController>();
-                if (rig == null) rig = mainCamGo.AddComponent<CameraRigController>();
-
-                var eyeMount = FindChildByName(car.transform, "InteriorCameraMount");
-                var swSpinner = FindChildByName(car.transform, "SteeringWheelSpinner");
-                var rvCamTr = FindChildByName(car.transform, "RearViewCamera");
-                var rvScreenTr = FindChildByName(car.transform, "RearViewScreen");
-
-                rig.SetReferences(
-                    car,
-                    input,
-                    eyeMount,
-                    swSpinner,
-                    rvCamTr != null ? rvCamTr.GetComponent<Camera>() : null,
-                    rvScreenTr != null ? rvScreenTr.gameObject : null
-                );
-            }
-
-            // EnvironmentSystems: Day/Night + Dry/Wet
-            var envGo = new GameObject("EnvironmentSystems");
-            var dayNight = envGo.AddComponent<EnvironmentDayNight>();
-            var wetRoad = envGo.AddComponent<WetRoadController>();
-
-            var asphaltMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/TestTrack/Asphalt.mat");
-            var skidMat = AssetDatabase.LoadAssetAtPath<Material>("Assets/Materials/TestTrack/SkidPad.mat");
-            var wso = new SerializedObject(wetRoad);
-            wso.FindProperty("car").objectReferenceValue = car;
-            var roadArr = wso.FindProperty("roadMaterials");
-            var matList = new List<Material>();
-            if (asphaltMat != null) matList.Add(asphaltMat);
-            if (skidMat != null) matList.Add(skidMat);
-            roadArr.arraySize = matList.Count;
-            for (int i = 0; i < matList.Count; i++)
-                roadArr.GetArrayElementAtIndex(i).objectReferenceValue = matList[i];
-            wso.ApplyModifiedPropertiesWithoutUndo();
-
-            // Minimal Phase 2 control bar (Day/Night, Dry/Wet, Lights, Camera, M/Esc hints)
-            var barGo = new GameObject("Phase2DebugBar");
-            var bar = barGo.AddComponent<Phase2DebugBar>();
-            var bso = new SerializedObject(bar);
-            bso.FindProperty("inputReader").objectReferenceValue = input;
-            bso.FindProperty("lights").objectReferenceValue = lights;
-            bso.FindProperty("cameraRig").objectReferenceValue = mainCamGo != null ? mainCamGo.GetComponent<CameraRigController>() : null;
-            bso.FindProperty("dayNight").objectReferenceValue = dayNight;
-            bso.FindProperty("wetRoad").objectReferenceValue = wetRoad;
-            bso.ApplyModifiedPropertiesWithoutUndo();
-
-            EditorSceneManager.SaveScene(scene, TestTrackScenePath);
-            Debug.Log($"[Overdrive] Updated {TestTrackScenePath} with CameraRigController, Day/Night, Dry/Wet, and Phase2DebugBar.");
-        }
+        // TestTrack & Phase2DebugBar intentionally removed; OpenWorld.unity is the sole scene.
 
         private static GameObject InstantiateUnpacked(GameObject glbAsset, Transform parent, string name, Material overrideMat)
         {

@@ -112,7 +112,7 @@ namespace Overdrive.EditorTools
 
                 var car = UnityEngine.Object.FindAnyObjectByType<CarController>();
                 var input = car != null ? car.GetComponent<CarInputReader>() : null;
-                var pauseMenu = UnityEngine.Object.FindAnyObjectByType<PauseMenuUI>();
+                var pauseMenu = UnityEngine.Object.FindAnyObjectByType<GtaPauseMenuUI>();
                 var mainCam = Camera.main;
                 var canvasGo = GameObject.Find("OverdriveUI");
                 if (canvasGo == null)
@@ -354,7 +354,7 @@ namespace Overdrive.EditorTools
             Transform canvasRoot,
             CarController car,
             CarInputReader input,
-            PauseMenuUI pauseMenu,
+            GtaPauseMenuUI pauseMenu,
             WaypointManager wm,
             MapRoadGraphSO graphSo,
             Sprite[,] tileSprites,

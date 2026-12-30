@@ -13,16 +13,16 @@ namespace Overdrive.Input
     /// </summary>
     public class CursorLockController : MonoBehaviour
     {
-        [SerializeField] private PauseMenuUI pauseMenu;
+        [SerializeField] private GtaPauseMenuUI pauseMenu;
         [SerializeField] private FullMapUI fullMap;
 
         public bool IsCursorAllowed =>
-            (pauseMenu != null && pauseMenu.IsPaused) ||
+            (pauseMenu != null && pauseMenu.IsOpen) ||
             (fullMap != null && fullMap.IsOpen);
 
         private void Awake()
         {
-            if (pauseMenu == null) pauseMenu = FindAnyObjectByType<PauseMenuUI>();
+            if (pauseMenu == null) pauseMenu = FindAnyObjectByType<GtaPauseMenuUI>();
             if (fullMap == null) fullMap = FindAnyObjectByType<FullMapUI>();
         }
 
@@ -85,7 +85,7 @@ namespace Overdrive.Input
             Cursor.visible = true;
         }
 
-        public void BindReferences(PauseMenuUI pause, FullMapUI map)
+        public void BindReferences(GtaPauseMenuUI pause, FullMapUI map)
         {
             pauseMenu = pause;
             fullMap = map;

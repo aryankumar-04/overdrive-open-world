@@ -34,7 +34,6 @@ namespace Overdrive.EditorTools
         private const string CarPrefabPath = "Assets/Prefabs/Car/RS6AvantGT.prefab";
         private const string CarLodDir = "Assets/Models/WorkingCopies/CarLOD";
         private const string OpenWorldPath = "Assets/Scenes/OpenWorld.unity";
-        private const string TestTrackPath = "Assets/Scenes/TestTrack.unity";
         private const string PcRendererPath = "Assets/Settings/PC_Renderer.asset";
         private const string MobileRendererPath = "Assets/Settings/Mobile_Renderer.asset";
 
@@ -88,9 +87,7 @@ namespace Overdrive.EditorTools
                 // 6. Optimize Map Chunk Prefabs (layers + disable unnecessary shadow casting)
                 OptimizeMapChunks();
 
-                // 7. Wire TestTrack.unity first, then OpenWorld.unity (leaving OpenWorld.unity open and saved!)
-                if (File.Exists(TestTrackPath))
-                    WireScene(TestTrackPath, lowRp, medRp, highRp, lowVol, medVol, highVol, skyMat, dnConfig, dustMat, roadMats, tex);
+                // 7. Wire OpenWorld.unity
                 if (File.Exists(OpenWorldPath))
                     WireScene(OpenWorldPath, lowRp, medRp, highRp, lowVol, medVol, highVol, skyMat, dnConfig, dustMat, roadMats, tex);
 

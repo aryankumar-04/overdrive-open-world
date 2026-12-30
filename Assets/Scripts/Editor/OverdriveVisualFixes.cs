@@ -26,7 +26,6 @@ namespace Overdrive.EditorTools
         private const string CarPrefabPath = "Assets/Prefabs/Car/RS6AvantGT.prefab";
         private const string CarLodDir = "Assets/Models/WorkingCopies/CarLOD";
         private const string OpenWorldPath = "Assets/Scenes/OpenWorld.unity";
-        private const string TestTrackPath = "Assets/Scenes/TestTrack.unity";
         private const string LowIconPath = "Assets/Textures/UI/Headlight_Low.png";
         private const string HighIconPath = "Assets/Textures/UI/Headlight_High.png";
         private const string ContactAoPath = "Assets/Textures/Graphics/Car_ContactAO.png";
@@ -46,9 +45,7 @@ namespace Overdrive.EditorTools
                 // 2. Fix RS6AvantGT.prefab (all 4 issues!)
                 UpdateCarPrefab();
 
-                // 3. Apply UI headlight icon & updated Controls text to TestTrack.unity and OpenWorld.unity
-                if (File.Exists(TestTrackPath))
-                    UpdateScene(TestTrackPath, lowSpr, highSpr);
+                // 3. Apply UI headlight icon & updated Controls text to OpenWorld.unity
                 if (File.Exists(OpenWorldPath))
                     UpdateScene(OpenWorldPath, lowSpr, highSpr);
 
