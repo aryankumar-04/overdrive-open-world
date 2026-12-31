@@ -33,7 +33,6 @@
 - [📁 Project Structure](#project-structure)
 - [🚀 Getting Started](#getting-started)
 - [📊 Performance](#performance)
-- [📜 Credits and Licences](#credits-and-licences)
 - [📬 Contact and Connect](#contact-and-connect)
 
 ---
@@ -254,15 +253,6 @@ Overdrive/
 - **Git** and **Git LFS**
 - **Windows 64-bit**
 
-> **Important:** To respect the `CC-BY-NC-ND-4.0` (NoDerivatives) licence of the world map model, the map source file and all generated open-world files are excluded by `.gitignore`. A **fresh clone is not fully playable** without supplying those local-only files yourself:
-> - `Assets/Models/map.glb` (and `.meta`)
-> - `Assets/Models/WorkingCopies/MapSplit/` (and `.meta`)
-> - `Assets/Prefabs/MapChunks/` (and `.meta`)
-> - `Assets/Materials/Map/` (and `.meta`)
-> - `Assets/Textures/Minimap/OpenWorld_Map.png`, `OpenWorld_Map_HD.png`, `OpenWorldTiles/` (and `.meta`)
-> - `Assets/ScriptableObjects/Map/` (and `.meta`)
-> - `Assets/Scenes/OpenWorld.unity` (and `.meta`)
-
 ### Setup & Run
 
 1. Install Git LFS and clone the repository:
@@ -308,47 +298,6 @@ The project targets two baseline hardware configurations noted during developmen
 | Tyre Particle Quality Scale | `0.45×` | `0.90×` | `1.20×` |
 | Car Reflection Probe | Disabled | Realtime (`128`, sliced) | Realtime (`256`, sliced) |
 | Car Exterior Detail | Low-LOD mesh (`<100k` tris) | Full exterior mesh | Full exterior mesh |
-
----
-
-## <a id="credits-and-licences"></a>📜 Credits and Licences
-
-This repository does **not** carry an open-source licence (such as MIT). All third-party assets retain their own respective licences listed below. Audi names, logos, and vehicle trade dress belong to their respective owner.
-
-### 3D Models
-
-| Asset | Title | Author | Source | Licence |
-| --- | --- | --- | --- | --- |
-| Player Vehicle (`Assets/Models/car.glb`) | 2024 Audi RS6 Avant GT | [Ddiaz Design](https://sketchfab.com/ddiaz-design) | [Sketchfab](https://sketchfab.com/3d-models/2024-audi-rs6-avant-gt-85ccb4a2903e4eeab4c8298a8fa4e39f) | [CC-BY-NC-SA-4.0](https://creativecommons.org/licenses/by-nc-sa/4.0/) |
-| World Map (`Assets/Models/map.glb`, local-only) | drive for speed - map | [amogusstrikesback2](https://sketchfab.com/amogusstrikesback2) | [Sketchfab](https://sketchfab.com/3d-models/drive-for-speed-map-69235d34307f4df894492f13d8dded93) | [CC-BY-NC-ND-4.0](https://creativecommons.org/licenses/by-nc-nd/4.0/) |
-
-> **Car modifications:** Working copies are scaled `×100`, with wheel/caliper sub-meshes merged and interior/lights/steering wheel split for runtime animation. The original `car.glb` is untouched.
-> **Map licence note:** `map.glb` carries a **NoDerivatives (`ND`)** licence. It and all derived assets are kept local-only and excluded from Git so modified/split versions are not publicly distributed.
-
-### Fonts
-
-| Asset | Title | Author | Source | Licence |
-| --- | --- | --- | --- | --- |
-| `Assets/UI/Fonts/TitanOne/TitanOne-Regular.ttf` | Titan One | [Rodrigo Fuenzalida](https://github.com/google/fonts/tree/main/ofl/titanone) | [Google Fonts](https://fonts.google.com/specimen/Titan+One) | SIL Open Font License 1.1 (`Assets/UI/Fonts/TitanOne/OFL.txt`) |
-
-### Audio (`Assets/Audio/`)
-
-| File | Author / Source | Licence |
-| --- | --- | --- |
-| `music.wav` (Menu & Pause Music) | source not recorded | to be verified before public release |
-| `button_click.wav` | source not recorded | to be verified before public release |
-| `car_bump.wav` | source not recorded | to be verified before public release |
-| `car_crash.wav` | source not recorded | to be verified before public release |
-| `car_horn.wav` | source not recorded | to be verified before public release |
-| `engine_high_rpm.wav` | source not recorded | to be verified before public release |
-| `engine_idle.wav` | source not recorded | to be verified before public release |
-| `engine_low_rpm.wav` | source not recorded | to be verified before public release |
-| `engine_start.wav` | source not recorded | to be verified before public release |
-| `engine_stop.wav` | source not recorded | to be verified before public release |
-| `gear_shift.wav` | source not recorded | to be verified before public release |
-| `reverse_whine.wav` | source not recorded | to be verified before public release |
-| `road_wind_noise.wav` | source not recorded | to be verified before public release |
-| `tire_skid.wav` | source not recorded | to be verified before public release |
 
 ---
 
