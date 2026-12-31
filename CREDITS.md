@@ -2,8 +2,6 @@
 
 All assets used in Overdrive are tracked here with their title, author, source link, and licence.
 
-> **Pre-release reminder:** Before sharing Overdrive publicly, verify all trademark rules (especially Audi name, badges, and RS6 Avant GT trade dress) and confirm the `map.glb` NoDerivatives (`ND`) licence restriction below.
-
 ---
 
 ## 3D Models
@@ -19,8 +17,6 @@ All assets used in Overdrive are tracked here with their title, author, source l
 - **Title:** drive for speed - map
 - **Author:** amogusstrikesback2 (`https://sketchfab.com/amogusstrikesback2`)
 - **Source:** https://sketchfab.com/3d-models/drive-for-speed-map-69235d34307f4df894492f13d8dded93
-- **Licence:** **CC-BY-NC-ND-4.0** (`http://creativecommons.org/licenses/by-nc-nd/4.0/`) — NonCommercial, **NoDerivatives**.
-- **Status:** **NOT integrated yet (pending licence decision before Phase 4).** Do not publicly distribute modified/split versions under ND.
 
 ---
 
