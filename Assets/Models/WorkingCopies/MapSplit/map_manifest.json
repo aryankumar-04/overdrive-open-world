@@ -1,0 +1,267 @@
+{
+  "chunkSize": 400.0,
+  "worldMinX": -2100.0,
+  "worldMaxX": 1700.0,
+  "worldMinZ": -2100.0,
+  "worldMaxZ": 1700.0,
+  "spawn": {
+    "x": -0.0,
+    "y": 0.0,
+    "z": 0.0,
+    "fx": 0.9321,
+    "fz": -0.3622
+  },
+  "oceanY": -0.45,
+  "chunks": [
+    {
+      "name": "Chunk_-4_0",
+      "file": "Chunk_-4_0.glb",
+      "cx": -4,
+      "cz": 0,
+      "centerX": 1400.0,
+      "centerZ": -200.0,
+      "tris": 26687,
+      "bytes": 5948864
+    },
+    {
+      "name": "Chunk_-4_1",
+      "file": "Chunk_-4_1.glb",
+      "cx": -4,
+      "cz": 1,
+      "centerX": 1400.0,
+      "centerZ": -600.0,
+      "tris": 200009,
+      "bytes": 16914976
+    },
+    {
+      "name": "Chunk_-4_2",
+      "file": "Chunk_-4_2.glb",
+      "cx": -4,
+      "cz": 2,
+      "centerX": 1400.0,
+      "centerZ": -1000.0,
+      "tris": 38698,
+      "bytes": 7593336
+    },
+    {
+      "name": "Chunk_-3_-2",
+      "file": "Chunk_-3_-2.glb",
+      "cx": -3,
+      "cz": -2,
+      "centerX": 1000.0,
+      "centerZ": 600.0,
+      "tris": 7481,
+      "bytes": 4887128
+    },
+    {
+      "name": "Chunk_-3_-1",
+      "file": "Chunk_-3_-1.glb",
+      "cx": -3,
+      "cz": -1,
+      "centerX": 1000.0,
+      "centerZ": 200.0,
+      "tris": 6489,
+      "bytes": 5047784
+    },
+    {
+      "name": "Chunk_-3_0",
+      "file": "Chunk_-3_0.glb",
+      "cx": -3,
+      "cz": 0,
+      "centerX": 1000.0,
+      "centerZ": -200.0,
+      "tris": 134684,
+      "bytes": 12426848
+    },
+    {
+      "name": "Chunk_-3_1",
+      "file": "Chunk_-3_1.glb",
+      "cx": -3,
+      "cz": 1,
+      "centerX": 1000.0,
+      "centerZ": -600.0,
+      "tris": 156885,
+      "bytes": 14691212
+    },
+    {
+      "name": "Chunk_-3_2",
+      "file": "Chunk_-3_2.glb",
+      "cx": -3,
+      "cz": 2,
+      "centerX": 1000.0,
+      "centerZ": -1000.0,
+      "tris": 129284,
+      "bytes": 12504280
+    },
+    {
+      "name": "Chunk_-2_-2",
+      "file": "Chunk_-2_-2.glb",
+      "cx": -2,
+      "cz": -2,
+      "centerX": 600.0,
+      "centerZ": 600.0,
+      "tris": 64057,
+      "bytes": 8592260
+    },
+    {
+      "name": "Chunk_-2_-1",
+      "file": "Chunk_-2_-1.glb",
+      "cx": -2,
+      "cz": -1,
+      "centerX": 600.0,
+      "centerZ": 200.0,
+      "tris": 193828,
+      "bytes": 15076244
+    },
+    {
+      "name": "Chunk_-2_0",
+      "file": "Chunk_-2_0.glb",
+      "cx": -2,
+      "cz": 0,
+      "centerX": 600.0,
+      "centerZ": -200.0,
+      "tris": 222587,
+      "bytes": 18750844
+    },
+    {
+      "name": "Chunk_-2_1",
+      "file": "Chunk_-2_1.glb",
+      "cx": -2,
+      "cz": 1,
+      "centerX": 600.0,
+      "centerZ": -600.0,
+      "tris": 47696,
+      "bytes": 7247132
+    },
+    {
+      "name": "Chunk_-1_-2",
+      "file": "Chunk_-1_-2.glb",
+      "cx": -1,
+      "cz": -2,
+      "centerX": 200.0,
+      "centerZ": 600.0,
+      "tris": 104530,
+      "bytes": 11544600
+    },
+    {
+      "name": "Chunk_-1_-1",
+      "file": "Chunk_-1_-1.glb",
+      "cx": -1,
+      "cz": -1,
+      "centerX": 200.0,
+      "centerZ": 200.0,
+      "tris": 310243,
+      "bytes": 24793280
+    },
+    {
+      "name": "Chunk_-1_0",
+      "file": "Chunk_-1_0.glb",
+      "cx": -1,
+      "cz": 0,
+      "centerX": 200.0,
+      "centerZ": -200.0,
+      "tris": 286677,
+      "bytes": 22882056
+    },
+    {
+      "name": "Chunk_-1_1",
+      "file": "Chunk_-1_1.glb",
+      "cx": -1,
+      "cz": 1,
+      "centerX": 200.0,
+      "centerZ": -600.0,
+      "tris": 95815,
+      "bytes": 10445436
+    },
+    {
+      "name": "Chunk_0_-2",
+      "file": "Chunk_0_-2.glb",
+      "cx": 0,
+      "cz": -2,
+      "centerX": -200.0,
+      "centerZ": 600.0,
+      "tris": 115721,
+      "bytes": 13598740
+    },
+    {
+      "name": "Chunk_0_-1",
+      "file": "Chunk_0_-1.glb",
+      "cx": 0,
+      "cz": -1,
+      "centerX": -200.0,
+      "centerZ": 200.0,
+      "tris": 333384,
+      "bytes": 24319964
+    },
+    {
+      "name": "Chunk_0_0",
+      "file": "Chunk_0_0.glb",
+      "cx": 0,
+      "cz": 0,
+      "centerX": -200.0,
+      "centerZ": -200.0,
+      "tris": 242507,
+      "bytes": 20443088
+    },
+    {
+      "name": "Chunk_0_1",
+      "file": "Chunk_0_1.glb",
+      "cx": 0,
+      "cz": 1,
+      "centerX": -200.0,
+      "centerZ": -600.0,
+      "tris": 91593,
+      "bytes": 11278336
+    },
+    {
+      "name": "Chunk_1_-2",
+      "file": "Chunk_1_-2.glb",
+      "cx": 1,
+      "cz": -2,
+      "centerX": -600.0,
+      "centerZ": 600.0,
+      "tris": 21831,
+      "bytes": 7348112
+    },
+    {
+      "name": "Chunk_1_-1",
+      "file": "Chunk_1_-1.glb",
+      "cx": 1,
+      "cz": -1,
+      "centerX": -600.0,
+      "centerZ": 200.0,
+      "tris": 84439,
+      "bytes": 10499704
+    },
+    {
+      "name": "Chunk_1_0",
+      "file": "Chunk_1_0.glb",
+      "cx": 1,
+      "cz": 0,
+      "centerX": -600.0,
+      "centerZ": -200.0,
+      "tris": 36734,
+      "bytes": 9050088
+    },
+    {
+      "name": "Chunk_1_1",
+      "file": "Chunk_1_1.glb",
+      "cx": 1,
+      "cz": 1,
+      "centerX": -600.0,
+      "centerZ": -600.0,
+      "tris": 2375,
+      "bytes": 5381960
+    },
+    {
+      "name": "Chunk_4_0",
+      "file": "Chunk_4_0.glb",
+      "cx": 4,
+      "cz": 0,
+      "centerX": -1800.0,
+      "centerZ": -200.0,
+      "tris": 834,
+      "bytes": 1795432
+    }
+  ]
+}

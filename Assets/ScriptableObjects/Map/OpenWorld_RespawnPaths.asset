@@ -1,0 +1,1723 @@
+%YAML 1.1
+%TAG !u! tag:unity3d.com,2011:
+--- !u!114 &11400000
+MonoBehaviour:
+  m_ObjectHideFlags: 0
+  m_CorrespondingSourceObject: {fileID: 0}
+  m_PrefabInstance: {fileID: 0}
+  m_PrefabAsset: {fileID: 0}
+  m_GameObject: {fileID: 0}
+  m_Enabled: 1
+  m_EditorHideFlags: 0
+  m_Script: {fileID: 11500000, guid: d0167f79a19b24642aec44ff877db57a, type: 3}
+  m_Name: OpenWorld_RespawnPaths
+  m_EditorClassIdentifier: Assembly-CSharp::Overdrive.Map.RespawnPathDataSO
+  Points:
+  - Position: {x: -0, y: 0, z: 0}
+    Forward: {x: 0.9321, y: 0, z: -0.3622}
+  - Position: {x: 33.2, y: 0.16, z: -12.9}
+    Forward: {x: 0.9679, y: 0, z: 0.2515}
+  - Position: {x: 41.36, y: 0.16, z: -10.78}
+    Forward: {x: 0.9983, y: 0, z: 0.0591}
+  - Position: {x: 47.61, y: 0.16, z: -10.41}
+    Forward: {x: 0.9993, y: 0, z: 0.0368}
+  - Position: {x: 49.71, y: 0.16, z: -12.31}
+    Forward: {x: -0.9836, y: 0, z: 0.1802}
+  - Position: {x: 53.86, y: 0.16, z: -10.18}
+    Forward: {x: -0.9993, y: 0, z: -0.0368}
+  - Position: {x: 48.51, y: 0.16, z: -40.7}
+    Forward: {x: 0.0422, y: 0, z: 0.9991}
+  - Position: {x: -56.3, y: 30.58, z: 56}
+    Forward: {x: 0.709, y: 0, z: -0.7052}
+  - Position: {x: 56.1, y: 26.11, z: 56.3}
+    Forward: {x: -0.0337, y: 0, z: -0.9994}
+  - Position: {x: 32.65, y: 0.16, z: -84.58}
+    Forward: {x: -0.7429, y: 0, z: -0.6694}
+  - Position: {x: 110.54, y: 0.15, z: 0}
+    Forward: {x: 0.8769, y: 0, z: 0.4807}
+  - Position: {x: 0, y: 0.15, z: -114}
+    Forward: {x: 0.7429, y: 0, z: 0.6694}
+  - Position: {x: -0, y: 0.15, z: 117}
+    Forward: {x: 0.4805, y: 0, z: 0.877}
+  - Position: {x: -118, y: 11.16, z: 0}
+    Forward: {x: 0.7405, y: 0, z: 0.6721}
+  - Position: {x: 133.89, y: 0.19, z: 12.8}
+    Forward: {x: 0.5564, y: 0, z: 0.8309}
+  - Position: {x: 133.45, y: 0.16, z: -47.54}
+    Forward: {x: 0.9722, y: 0, z: 0.2342}
+  - Position: {x: -69.84, y: 0.16, z: -126.93}
+    Forward: {x: -0.687, y: 0, z: -0.7267}
+  - Position: {x: 147.53, y: 0.17, z: 33.17}
+    Forward: {x: 0.4744, y: 0, z: 0.8803}
+  - Position: {x: 110.54, y: 9.17, z: -109}
+    Forward: {x: 0.3493, y: 0, z: 0.937}
+  - Position: {x: -113, y: 0.15, z: -109}
+    Forward: {x: 0.6295, y: 0, z: -0.777}
+  - Position: {x: 158.85, y: 0.19, z: 12.71}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: -111.41, y: 0.16, z: 115.88}
+    Forward: {x: 0.5956, y: 0, z: 0.8033}
+  - Position: {x: 108.93, y: 4.23, z: 119.97}
+    Forward: {x: 0.8531, y: 0, z: 0.5217}
+  - Position: {x: 35.46, y: 0.16, z: 159.28}
+    Forward: {x: -0.8924, y: 0, z: 0.4513}
+  - Position: {x: 164.27, y: 0.16, z: -18.46}
+    Forward: {x: 0.3807, y: 0, z: -0.9247}
+  - Position: {x: -34.9, y: 0.16, z: -162}
+    Forward: {x: -0.965, y: 0, z: -0.2621}
+  - Position: {x: 25.83, y: 0.16, z: 164.15}
+    Forward: {x: 0.8924, y: 0, z: -0.4513}
+  - Position: {x: -85.26, y: 0.16, z: -143.24}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 158.25, y: 0.17, z: 53.06}
+    Forward: {x: -0.4744, y: 0, z: -0.8803}
+  - Position: {x: 41.65, y: 0.16, z: -162.05}
+    Forward: {x: 0.8242, y: 0, z: -0.5663}
+  - Position: {x: 167.8, y: 0.19, z: 12.71}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 172.38, y: 0.16, z: -38.16}
+    Forward: {x: 0.8249, y: 0, z: -0.5652}
+  - Position: {x: -80.57, y: 0.17, z: 157.47}
+    Forward: {x: -0.2513, y: 0, z: 0.9679}
+  - Position: {x: -160.39, y: 0.17, z: -80.5}
+    Forward: {x: -0.9996, y: 0, z: -0.0292}
+  - Position: {x: -85.26, y: 0.16, z: -160.42}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: -69.84, y: 0.16, z: -171.49}
+    Forward: {x: -0.8123, y: 0, z: 0.5832}
+  - Position: {x: 187.62, y: 0.17, z: 18.88}
+    Forward: {x: -0.9548, y: 0, z: -0.2972}
+  - Position: {x: 185.01, y: 0.16, z: 41.54}
+    Forward: {x: 0.1144, y: 0, z: -0.9934}
+  - Position: {x: -84.15, y: 0.16, z: 171.26}
+    Forward: {x: 0.5325, y: 0, z: 0.8464}
+  - Position: {x: -54.32, y: 0.17, z: 183.6}
+    Forward: {x: -0.7197, y: 0, z: 0.6943}
+  - Position: {x: 186.58, y: 0.16, z: -47.89}
+    Forward: {x: -0.8249, y: 0, z: 0.5652}
+  - Position: {x: -80.91, y: 0.16, z: 176.41}
+    Forward: {x: -0.5325, y: 0, z: -0.8464}
+  - Position: {x: -101.01, y: 0.17, z: 171.23}
+    Forward: {x: 1, y: 0, z: 0.0018}
+  - Position: {x: -192.22, y: 0.16, z: -57.1}
+    Forward: {x: -0.0004, y: 0, z: -1}
+  - Position: {x: -64.83, y: 0.16, z: 193.74}
+    Forward: {x: -0.893, y: 0, z: 0.45}
+  - Position: {x: -153.71, y: 0.16, z: -139.51}
+    Forward: {x: 0.8002, y: 0, z: 0.5997}
+  - Position: {x: -192.23, y: 0.16, z: -81.43}
+    Forward: {x: 0.0004, y: 0, z: 1}
+  - Position: {x: -76.5, y: 0.17, z: 199.62}
+    Forward: {x: 0.893, y: 0, z: -0.45}
+  - Position: {x: 89.97, y: 0.16, z: -195.25}
+    Forward: {x: 0.6948, y: 0, z: -0.7192}
+  - Position: {x: -0, y: 0.15, z: -216.5}
+    Forward: {x: 0.8512, y: 0, z: -0.5248}
+  - Position: {x: 168.19, y: 0.16, z: 138.81}
+    Forward: {x: 0.2033, y: 0, z: 0.9791}
+  - Position: {x: 161.95, y: 0.16, z: 152.39}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: -0, y: 0.15, z: 224}
+    Forward: {x: 0.3963, y: 0, z: -0.9181}
+  - Position: {x: 224, y: 0.15, z: 0}
+    Forward: {x: -0.8876, y: 0, z: 0.4606}
+  - Position: {x: 199, y: 0.15, z: 112}
+    Forward: {x: -0.7544, y: 0, z: 0.6564}
+  - Position: {x: -155.29, y: 0.16, z: 167.98}
+    Forward: {x: -0.9986, y: 0, z: -0.0521}
+  - Position: {x: 171.01, y: 0.16, z: 152.39}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: -229.36, y: 7.8, z: 0}
+    Forward: {x: -0.6875, y: 0, z: 0.7262}
+  - Position: {x: 180.03, y: 0.16, z: 152.39}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 37.39, y: 0.16, z: -239.55}
+    Forward: {x: 0.9975, y: 0, z: -0.0712}
+  - Position: {x: 110.5, y: 0.15, z: -216.5}
+    Forward: {x: -0.6948, y: 0, z: 0.7192}
+  - Position: {x: 66.21, y: 0.16, z: -234.26}
+    Forward: {x: -0.2238, y: 0, z: -0.9746}
+  - Position: {x: -113, y: 0.15, z: -216.5}
+    Forward: {x: -0.7482, y: 0, z: -0.6634}
+  - Position: {x: 163.96, y: 0.16, z: 181.38}
+    Forward: {x: -0.4481, y: 0, z: 0.894}
+  - Position: {x: 160.12, y: 0.16, z: 189.04}
+    Forward: {x: 0.4481, y: 0, z: -0.894}
+  - Position: {x: 222.41, y: 0.15, z: -110.59}
+    Forward: {x: 0.9983, y: 0, z: -0.0574}
+  - Position: {x: -108, y: 0.15, z: 224}
+    Forward: {x: 0.7908, y: 0, z: -0.6121}
+  - Position: {x: 110.54, y: 0.15, z: 224}
+    Forward: {x: 0.6392, y: 0, z: 0.769}
+  - Position: {x: 64.55, y: 0.16, z: -241.49}
+    Forward: {x: 0.2238, y: 0, z: 0.9746}
+  - Position: {x: -226, y: 0.15, z: 107}
+    Forward: {x: -0.7721, y: 0, z: -0.6355}
+  - Position: {x: -226, y: 0.15, z: -109}
+    Forward: {x: 0.7746, y: 0, z: 0.6324}
+  - Position: {x: 200.52, y: 0.16, z: 153.07}
+    Forward: {x: -0.9994, y: 0, z: -0.0332}
+  - Position: {x: -201.66, y: 0.16, z: 165.56}
+    Forward: {x: 0.0818, y: 0, z: 0.9966}
+  - Position: {x: -191.79, y: 0.16, z: -178.5}
+    Forward: {x: -0.6691, y: 0, z: -0.7432}
+  - Position: {x: -260.58, y: 0.16, z: 32.98}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: -260.26, y: 0.16, z: 78.8}
+    Forward: {x: -0.9998, y: 0, z: -0.0182}
+  - Position: {x: -55.47, y: -0.05, z: -271.05}
+    Forward: {x: 0.8878, y: 0, z: -0.4602}
+  - Position: {x: -199.51, y: 0.16, z: 191.76}
+    Forward: {x: -0.0818, y: 0, z: -0.9966}
+  - Position: {x: 24.72, y: 0.16, z: -280.42}
+    Forward: {x: 0.2961, y: 0, z: 0.9552}
+  - Position: {x: 277.2, y: 15.36, z: -56.1}
+    Forward: {x: 0.1175, y: 0, z: -0.9931}
+  - Position: {x: 260.13, y: 0.16, z: -112.76}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 260.13, y: 0.16, z: -119.72}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: -146.71, y: 14.12, z: -246.39}
+    Forward: {x: 0.7482, y: 0, z: 0.6634}
+  - Position: {x: -21.15, y: 0.94, z: -288.84}
+    Forward: {x: -0.8878, y: 0, z: 0.4602}
+  - Position: {x: -290.8, y: 0.16, z: -20.26}
+    Forward: {x: -0.9143, y: 0, z: 0.405}
+  - Position: {x: 91.33, y: 0.16, z: -281.93}
+    Forward: {x: -0.7054, y: 0, z: -0.7088}
+  - Position: {x: 165.55, y: 0.16, z: -246.98}
+    Forward: {x: -0.0008, y: 0, z: -1}
+  - Position: {x: 142.6, y: 0.16, z: 262.57}
+    Forward: {x: 1, y: 0, z: -0.0015}
+  - Position: {x: 35.12, y: 0.16, z: 298.07}
+    Forward: {x: 0.7128, y: 0, z: 0.7014}
+  - Position: {x: 282.93, y: 8.44, z: 112}
+    Forward: {x: 0.9337, y: 0, z: 0.3582}
+  - Position: {x: -303.58, y: 0.16, z: 32.98}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 283.9, y: 0.16, z: -112.74}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 46.75, y: 0.17, z: 304.78}
+    Forward: {x: -0.8662, y: 0, z: -0.4997}
+  - Position: {x: 283.9, y: 0.16, z: -121.09}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 44.52, y: 0.17, z: 307.32}
+    Forward: {x: -0.7128, y: 0, z: -0.7014}
+  - Position: {x: 224, y: 0.15, z: -216.5}
+    Forward: {x: -0.8867, y: 0, z: -0.4624}
+  - Position: {x: -195.22, y: 0.16, z: -242.81}
+    Forward: {x: -0.9404, y: 0, z: 0.3402}
+  - Position: {x: 68.03, y: 0.16, z: -305.34}
+    Forward: {x: 0.7054, y: 0, z: 0.7088}
+  - Position: {x: -226, y: 0.15, z: -216.5}
+    Forward: {x: 0.6999, y: 0, z: -0.7142}
+  - Position: {x: -304.2, y: 0.16, z: 78}
+    Forward: {x: 0.9998, y: 0, z: 0.0182}
+  - Position: {x: -202.96, y: 14.91, z: -240.01}
+    Forward: {x: 0.9404, y: 0, z: -0.3402}
+  - Position: {x: 224, y: 0.15, z: 224}
+    Forward: {x: -0.7319, y: 0, z: 0.6814}
+  - Position: {x: -226, y: 0, z: 224}
+    Forward: {x: 0.649, y: 0, z: 0.7608}
+  - Position: {x: 298.12, y: 0.16, z: -112.75}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 182.64, y: 0.16, z: 262.51}
+    Forward: {x: -1, y: 0, z: 0.0015}
+  - Position: {x: -282.02, y: 0.16, z: 152.01}
+    Forward: {x: -0.5973, y: 0, z: 0.802}
+  - Position: {x: 298.12, y: 0.16, z: -119.85}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: -199.42, y: 0.16, z: 255.16}
+    Forward: {x: -0.6452, y: 0, z: 0.764}
+  - Position: {x: -0, y: 0.15, z: -325.5}
+    Forward: {x: -0.4997, y: 0, z: 0.8662}
+  - Position: {x: -203.87, y: 0.16, z: 260.43}
+    Forward: {x: 0.6452, y: 0, z: -0.764}
+  - Position: {x: -312.48, y: 0.15, z: -109}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 0, y: 0.15, z: 336}
+    Forward: {x: 0.6794, y: 0, z: -0.7338}
+  - Position: {x: 336, y: 0.15, z: -0}
+    Forward: {x: 0.9259, y: 0, z: 0.3778}
+  - Position: {x: -336.5, y: 0.15, z: -0.02}
+    Forward: {x: -0.8319, y: 0, z: -0.5549}
+  - Position: {x: -204.45, y: 0.16, z: 268.04}
+    Forward: {x: 0.076, y: 0, z: -0.9971}
+  - Position: {x: 165.51, y: 0.16, z: -294.3}
+    Forward: {x: 0.0008, y: 0, z: 1}
+  - Position: {x: -166.71, y: 0.16, z: -293.79}
+    Forward: {x: 0.3888, y: 0, z: 0.9213}
+  - Position: {x: 150.31, y: 0.16, z: 302.54}
+    Forward: {x: -0.1894, y: 0, z: -0.9819}
+  - Position: {x: 339.73, y: 0.16, z: -24.64}
+    Forward: {x: 1, y: 0, z: 0.0079}
+  - Position: {x: 339.73, y: 0.16, z: 33.09}
+    Forward: {x: 1, y: 0, z: 0.0074}
+  - Position: {x: 339.73, y: 0.16, z: -43}
+    Forward: {x: 0.9999, y: 0, z: 0.0156}
+  - Position: {x: 110.54, y: 0.15, z: -325.63}
+    Forward: {x: -0.9025, y: 0, z: 0.4307}
+  - Position: {x: -204.85, y: 0.16, z: 276.51}
+    Forward: {x: 0.0472, y: 0, z: -0.9989}
+  - Position: {x: 339.73, y: 0.16, z: 54.89}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: -113, y: 0.15, z: -325.63}
+    Forward: {x: 0.7871, y: 0, z: -0.6168}
+  - Position: {x: -298.97, y: 0.16, z: 174.77}
+    Forward: {x: 0.5973, y: 0, z: -0.802}
+  - Position: {x: 339.73, y: 0.16, z: 71.84}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 339.73, y: 0.16, z: -75.29}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 347.3, y: 0.16, z: -24.58}
+    Forward: {x: -1, y: 0, z: -0.0079}
+  - Position: {x: 347.81, y: 0.16, z: 33.15}
+    Forward: {x: -1, y: 0, z: -0.0074}
+  - Position: {x: 346.77, y: 0.16, z: -42.89}
+    Forward: {x: -0.9999, y: 0, z: -0.0156}
+  - Position: {x: 346.77, y: 0.16, z: 54.95}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 352.1, y: 0.16, z: 6.57}
+    Forward: {x: 0.0062, y: 0, z: 1}
+  - Position: {x: 352.15, y: 0.16, z: 14.57}
+    Forward: {x: -0.0062, y: 0, z: -1}
+  - Position: {x: -111.41, y: 0.15, z: 334.41}
+    Forward: {x: -0.7158, y: 0, z: 0.6983}
+  - Position: {x: 336, y: 0.15, z: -109}
+    Forward: {x: 0.11, y: 0, z: 0.9939}
+  - Position: {x: 110.5, y: 0.15, z: 336}
+    Forward: {x: 0.7655, y: 0, z: -0.6434}
+  - Position: {x: 346.77, y: 0.16, z: 71.9}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: -336.5, y: 0.15, z: 111.97}
+    Forward: {x: 0.6891, y: 0, z: -0.7247}
+  - Position: {x: 346.77, y: 0.16, z: -75.23}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 293.64, y: 0.16, z: -204.28}
+    Forward: {x: -0.0071, y: 0, z: -1}
+  - Position: {x: 56.67, y: 0.16, z: -356.76}
+    Forward: {x: -0.3464, y: 0, z: -0.9381}
+  - Position: {x: 293.59, y: 0.16, z: -211.37}
+    Forward: {x: 0.0071, y: 0, z: 1}
+  - Position: {x: -75.37, y: 0.16, z: -355.12}
+    Forward: {x: -0.1696, y: 0, z: -0.9855}
+  - Position: {x: 339.73, y: 0.16, z: 133.79}
+    Forward: {x: 0.9999, y: 0, z: -0.0114}
+  - Position: {x: 366.25, y: 0.16, z: -6.83}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 366.25, y: 0.16, z: -13.87}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 339.73, y: 0.16, z: -146.23}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 339.73, y: 0.16, z: 148.81}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 346.77, y: 0.16, z: 133.71}
+    Forward: {x: -0.2429, y: 0, z: 0.97}
+  - Position: {x: 345.23, y: 0.16, z: 139.86}
+    Forward: {x: 0.7653, y: 0, z: 0.6436}
+  - Position: {x: 345.23, y: 0.16, z: 143.78}
+    Forward: {x: 0.2896, y: 0, z: 0.9572}
+  - Position: {x: 282.17, y: 0.16, z: 246.12}
+    Forward: {x: 0.9132, y: 0, z: 0.4075}
+  - Position: {x: -372.98, y: 0.16, z: -42.33}
+    Forward: {x: -0.1225, y: 0, z: 0.9925}
+  - Position: {x: -375.03, y: 0.16, z: -25.72}
+    Forward: {x: 0.1225, y: 0, z: -0.9925}
+  - Position: {x: 346.77, y: 0.16, z: -146.17}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 339.73, y: 0.16, z: -163.18}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 56.12, y: 0.16, z: 372.82}
+    Forward: {x: -0.032, y: 0, z: 0.9995}
+  - Position: {x: 346.77, y: 0.16, z: 148.87}
+    Forward: {x: -0.2896, y: 0, z: -0.9572}
+  - Position: {x: 349.38, y: 0.16, z: 143.35}
+    Forward: {x: -0.7653, y: 0, z: -0.6436}
+  - Position: {x: 305.64, y: 0.16, z: -221.83}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 361, y: 0.15, z: 112}
+    Forward: {x: 0.8146, y: 0, z: 0.58}
+  - Position: {x: 339.73, y: 0.16, z: 167.12}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 378.63, y: 0.16, z: 6.57}
+    Forward: {x: 0.0069, y: 0, z: 1}
+  - Position: {x: 378.68, y: 0.16, z: 13.79}
+    Forward: {x: -0.0069, y: 0, z: -1}
+  - Position: {x: 305.64, y: 0.16, z: -228.87}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: -78.73, y: 0.16, z: -374.65}
+    Forward: {x: 0.1696, y: 0, z: 0.9855}
+  - Position: {x: 370.38, y: 0.16, z: 98.34}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 346.77, y: 0.16, z: -163.12}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 370.36, y: 0.16, z: -99.79}
+    Forward: {x: 0.0015, y: 0, z: -1}
+  - Position: {x: 346.77, y: 0.16, z: 167.18}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 370.38, y: 0.16, z: 105.25}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 339.73, y: 0.16, z: 184.83}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 339.73, y: 0.16, z: -184.98}
+    Forward: {x: 1, y: 0, z: 0.0074}
+  - Position: {x: 370.38, y: 0.16, z: -112.75}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 370.34, y: 0.16, z: 118.65}
+    Forward: {x: 0.0028, y: 0, z: 1}
+  - Position: {x: 346.77, y: 0.16, z: 176.05}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 370.38, y: 0.16, z: -119.72}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 370.36, y: 0.16, z: 125.68}
+    Forward: {x: -0.0028, y: 0, z: -1}
+  - Position: {x: 346.77, y: 0.16, z: 184.89}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 347.81, y: 0.16, z: -184.92}
+    Forward: {x: -1, y: 0, z: -0.0074}
+  - Position: {x: 164.35, y: 0.19, z: -358.9}
+    Forward: {x: -0.0037, y: 0, z: -1}
+  - Position: {x: -170.07, y: 0.16, z: -356.72}
+    Forward: {x: -0.5351, y: 0, z: -0.8448}
+  - Position: {x: 224, y: 0.15, z: -325.63}
+    Forward: {x: 0.9274, y: 0, z: 0.3741}
+  - Position: {x: -227.59, y: 0.15, z: -323.91}
+    Forward: {x: 0.8686, y: 0, z: -0.4955}
+  - Position: {x: -302.66, y: 0.16, z: 256.6}
+    Forward: {x: -0.0563, y: 0, z: 0.9984}
+  - Position: {x: -258.66, y: 0.16, z: 303.57}
+    Forward: {x: -1, y: 0, z: -0.0032}
+  - Position: {x: -148.36, y: 0.16, z: 370.46}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 336, y: 0.15, z: -216.5}
+    Forward: {x: 0.9528, y: 0, z: 0.3036}
+  - Position: {x: 399.69, y: 0.16, z: 6.57}
+    Forward: {x: 0.0069, y: 0, z: 1}
+  - Position: {x: 399.74, y: 0.16, z: 13.79}
+    Forward: {x: -0.0069, y: 0, z: -1}
+  - Position: {x: -336.5, y: 0.15, z: -216.5}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 40.96, y: 0.16, z: -399.31}
+    Forward: {x: 0.9677, y: 0, z: -0.252}
+  - Position: {x: 224, y: 0.15, z: 336}
+    Forward: {x: -0.5887, y: 0, z: 0.8084}
+  - Position: {x: 336, y: 0.15, z: 224}
+    Forward: {x: 0.9237, y: 0, z: 0.3832}
+  - Position: {x: 256.4, y: 0.16, z: -312.56}
+    Forward: {x: 0.994, y: 0, z: -0.1096}
+  - Position: {x: 352.15, y: 0.16, z: -203.5}
+    Forward: {x: -0.0064, y: 0, z: -1}
+  - Position: {x: 325.14, y: 0.16, z: -247.5}
+    Forward: {x: 0.9999, y: 0, z: -0.0128}
+  - Position: {x: -226, y: 0.15, z: 341}
+    Forward: {x: 0.7593, y: 0, z: 0.6508}
+  - Position: {x: 397.48, y: 0.16, z: -99.79}
+    Forward: {x: 0.9827, y: 0, z: 0.1852}
+  - Position: {x: 264.2, y: 0.16, z: -313.42}
+    Forward: {x: 0.0057, y: 0, z: -1}
+  - Position: {x: 352.1, y: 0.16, z: -211.37}
+    Forward: {x: 0.0064, y: 0, z: 1}
+  - Position: {x: 411.74, y: 0.16, z: -6.83}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 411.74, y: 0.16, z: -15.98}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 271.94, y: 0.16, z: -309.78}
+    Forward: {x: 0.8964, y: 0, z: -0.4433}
+  - Position: {x: 332.18, y: 0.16, z: -247.59}
+    Forward: {x: -0.9999, y: 0, z: 0.0128}
+  - Position: {x: -349.05, y: 7.73, z: 224}
+    Forward: {x: 0.8182, y: 0, z: 0.575}
+  - Position: {x: 264.24, y: 0.16, z: -320.46}
+    Forward: {x: -0.0057, y: 0, z: 1}
+  - Position: {x: 404.22, y: 0.16, z: 98.2}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: -191.63, y: 0.16, z: 370.46}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 404.22, y: 0.16, z: 105.24}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 324.26, y: 0.16, z: 264.9}
+    Forward: {x: 0.895, y: 0, z: -0.4461}
+  - Position: {x: 84.35, y: 0.16, z: -410.61}
+    Forward: {x: 0.7653, y: 0, z: -0.6437}
+  - Position: {x: 404.22, y: 0.16, z: -112.77}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 199.99, y: 0.17, z: 368.97}
+    Forward: {x: 0.5887, y: 0, z: -0.8084}
+  - Position: {x: 54.73, y: 0.16, z: 416.21}
+    Forward: {x: 0.032, y: 0, z: -0.9995}
+  - Position: {x: 279.3, y: 0.16, z: -313.42}
+    Forward: {x: -0.0043, y: 0, z: -1}
+  - Position: {x: 408.62, y: 0.16, z: -97.69}
+    Forward: {x: -0.9827, y: 0, z: -0.1852}
+  - Position: {x: 352.1, y: 0.16, z: 230.68}
+    Forward: {x: 0.0063, y: 0, z: 1}
+  - Position: {x: 404.22, y: 0.16, z: -119.83}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 366.25, y: 0.16, z: 210.23}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: -423.5, y: 0.15, z: 0}
+    Forward: {x: 0.8833, y: 0, z: -0.4687}
+  - Position: {x: -390.94, y: 0.16, z: 164.26}
+    Forward: {x: 0.5741, y: 0, z: 0.8188}
+  - Position: {x: 279.27, y: 0.16, z: -320.46}
+    Forward: {x: 0.0043, y: 0, z: 1}
+  - Position: {x: 352.15, y: 0.16, z: 238.67}
+    Forward: {x: 0.9783, y: 0, z: 0.2072}
+  - Position: {x: 408.6, y: 0.16, z: 118.65}
+    Forward: {x: 0.0026, y: 0, z: 1}
+  - Position: {x: 366.25, y: 0.16, z: 217.27}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 339.73, y: 0.16, z: 257.19}
+    Forward: {x: 1, y: 0, z: 0.0074}
+  - Position: {x: 408.62, y: 0.16, z: 126.41}
+    Forward: {x: -0.0026, y: 0, z: -1}
+  - Position: {x: 366.15, y: 0.16, z: -221.83}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 378.68, y: 0.16, z: -204.28}
+    Forward: {x: -0.0071, y: 0, z: -1}
+  - Position: {x: -305.3, y: 0.16, z: 303.42}
+    Forward: {x: -0.6916, y: 0, z: 0.7222}
+  - Position: {x: 366.15, y: 0.16, z: -228.87}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 359.47, y: 0.16, z: 240.22}
+    Forward: {x: 0.9951, y: 0, z: 0.0991}
+  - Position: {x: 431.24, y: 0.16, z: -32.5}
+    Forward: {x: -0.763, y: 0, z: 0.6464}
+  - Position: {x: 324.26, y: 0.16, z: -286.23}
+    Forward: {x: 0.9668, y: 0, z: -0.2554}
+  - Position: {x: 347.81, y: 0.16, z: 257.25}
+    Forward: {x: -1, y: 0, z: -0.0074}
+  - Position: {x: 366.45, y: 0.16, z: 230.68}
+    Forward: {x: 0.0049, y: 0, z: 1}
+  - Position: {x: 378.63, y: 0.16, z: -211.36}
+    Forward: {x: 0.0071, y: 0, z: 1}
+  - Position: {x: 149.1, y: 0.16, z: 408.06}
+    Forward: {x: -0.9124, y: 0, z: 0.4094}
+  - Position: {x: 253.06, y: 0.16, z: -353.93}
+    Forward: {x: 0.3168, y: 0, z: 0.9485}
+  - Position: {x: -0, y: 0.15, z: -436}
+    Forward: {x: 0.7449, y: 0, z: 0.6672}
+  - Position: {x: 129.4, y: 0.16, z: 416.9}
+    Forward: {x: -0.961, y: 0, z: 0.2767}
+  - Position: {x: 110.54, y: 0.15, z: 422.33}
+    Forward: {x: 0.961, y: 0, z: -0.2767}
+  - Position: {x: 164.18, y: 0.19, z: -405.02}
+    Forward: {x: 0.0037, y: 0, z: 1}
+  - Position: {x: 430.85, y: 0.16, z: -74.6}
+    Forward: {x: 0.9989, y: 0, z: -0.0464}
+  - Position: {x: 366.5, y: 0.16, z: 240.92}
+    Forward: {x: -0.9951, y: 0, z: -0.0991}
+  - Position: {x: 339.73, y: 0.16, z: 278.99}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 442, y: 0.15, z: -0}
+    Forward: {x: 0.1659, y: 0, z: 0.9861}
+  - Position: {x: 378.63, y: 0.16, z: 230.68}
+    Forward: {x: 0.0069, y: 0, z: 1}
+  - Position: {x: 305.64, y: 0.16, z: 322.22}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 325.18, y: 0.17, z: 303.63}
+    Forward: {x: 0.9999, y: 0, z: -0.0126}
+  - Position: {x: 346.77, y: 0.16, z: 279.05}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 445.7, y: 0.16, z: 21.99}
+    Forward: {x: 0.9999, y: 0, z: -0.0127}
+  - Position: {x: 110.54, y: 7.8, z: -432.64}
+    Forward: {x: -0.7653, y: 0, z: 0.6437}
+  - Position: {x: 339.63, y: 0.16, z: -290.29}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 378.68, y: 0.16, z: 237.89}
+    Forward: {x: -0.0069, y: 0, z: -1}
+  - Position: {x: 445.68, y: 0.16, z: 37.01}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 0, y: 0.15, z: 447.33}
+    Forward: {x: -0.7855, y: 0, z: 0.6189}
+  - Position: {x: 399.74, y: 0.16, z: -204.28}
+    Forward: {x: -0.007, y: 0, z: -1}
+  - Position: {x: 445.73, y: 0.16, z: 54.89}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 305.64, y: 0.16, z: 329.26}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 332.31, y: 0.16, z: 303.54}
+    Forward: {x: -0.9999, y: 0, z: 0.0126}
+  - Position: {x: -311.5, y: 0.15, z: -325.5}
+    Forward: {x: 0.9998, y: 0, z: 0.0189}
+  - Position: {x: 293.59, y: 0.16, z: 342.64}
+    Forward: {x: 0.0071, y: 0, z: 1}
+  - Position: {x: 445.7, y: 0.16, z: 71.84}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 445.71, y: 0.16, z: -75.29}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 451.23, y: 0.16, z: 28.06}
+    Forward: {x: 0.7663, y: 0, z: 0.6425}
+  - Position: {x: 346.67, y: 0.16, z: -290.23}
+    Forward: {x: -0.2896, y: 0, z: -0.9572}
+  - Position: {x: 399.69, y: 0.16, z: -211.38}
+    Forward: {x: 0.007, y: 0, z: 1}
+  - Position: {x: 451.23, y: 0.16, z: 31.98}
+    Forward: {x: 0.2896, y: 0, z: 0.9572}
+  - Position: {x: -200.99, y: 0.16, z: -405.53}
+    Forward: {x: -0.6345, y: 0, z: -0.773}
+  - Position: {x: -260.58, y: 0.16, z: 370.48}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 452.77, y: 0.16, z: 21.9}
+    Forward: {x: -0.2425, y: 0, z: 0.9701}
+  - Position: {x: -129.83, y: 7.73, z: -434.41}
+    Forward: {x: -0.9266, y: 0, z: 0.3761}
+  - Position: {x: 345.13, y: 0.16, z: -295.32}
+    Forward: {x: 0.2896, y: 0, z: 0.9572}
+  - Position: {x: 452.77, y: 0.16, z: 37.07}
+    Forward: {x: -0.2896, y: 0, z: -0.9572}
+  - Position: {x: 445.71, y: 0.16, z: -90.31}
+    Forward: {x: 0.9999, y: 0, z: -0.0127}
+  - Position: {x: 442, y: 0.15, z: -109}
+    Forward: {x: 0.1947, y: 0, z: 0.9809}
+  - Position: {x: 172.47, y: 0.16, z: 421.32}
+    Forward: {x: -0.9158, y: 0, z: 0.4017}
+  - Position: {x: 165.38, y: 0.16, z: 424.43}
+    Forward: {x: 0.9158, y: 0, z: -0.4017}
+  - Position: {x: 442, y: 0.15, z: 112}
+    Forward: {x: 0.1687, y: 0, z: 0.9857}
+  - Position: {x: -191.59, y: 0.16, z: 413.8}
+    Forward: {x: -0.0009, y: 0, z: -1}
+  - Position: {x: 430.85, y: 0.16, z: 149.5}
+    Forward: {x: 0.9999, y: 0, z: -0.0121}
+  - Position: {x: 452.77, y: 0.16, z: 54.95}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 339.73, y: 0.16, z: 304.87}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 455.38, y: 0.16, z: 31.54}
+    Forward: {x: -0.7663, y: 0, z: -0.6425}
+  - Position: {x: 293.64, y: 0.16, z: 349.71}
+    Forward: {x: -0.0071, y: 0, z: -1}
+  - Position: {x: 339.63, y: 0.16, z: -305.31}
+    Forward: {x: 0.9999, y: 0, z: -0.0128}
+  - Position: {x: 345.13, y: 0.16, z: -299.24}
+    Forward: {x: 0.7663, y: 0, z: 0.6425}
+  - Position: {x: 349.28, y: 0.16, z: -295.76}
+    Forward: {x: -0.7663, y: 0, z: -0.6425}
+  - Position: {x: 451.23, y: 0.16, z: -80.32}
+    Forward: {x: 0.2896, y: 0, z: 0.9572}
+  - Position: {x: 452.77, y: 0.16, z: 71.9}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 261.18, y: 0.16, z: 377.14}
+    Forward: {x: 0.7638, y: 0, z: -0.6454}
+  - Position: {x: -445.41, y: 0.15, z: -110.59}
+    Forward: {x: -1, y: 0, z: -0.0007}
+  - Position: {x: -445.41, y: 0.15, z: -110.59}
+    Forward: {x: -1, y: 0, z: -0.0007}
+  - Position: {x: 452.77, y: 0.16, z: -75.23}
+    Forward: {x: -0.2896, y: 0, z: -0.9572}
+  - Position: {x: 451.23, y: 0.16, z: -84.24}
+    Forward: {x: 0.7663, y: 0, z: 0.6425}
+  - Position: {x: -447, y: 0.15, z: 112}
+    Forward: {x: 0.7315, y: 0, z: 0.6819}
+  - Position: {x: 399.2, y: 0.16, z: 230.68}
+    Forward: {x: 0.0042, y: 0, z: 1}
+  - Position: {x: -113, y: 0.15, z: 447.33}
+    Forward: {x: -0.9297, y: 0, z: 0.3684}
+  - Position: {x: 452.77, y: 0.16, z: -90.4}
+    Forward: {x: -0.2425, y: 0, z: 0.9701}
+  - Position: {x: 346.77, y: 0.16, z: 304.93}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 346.67, y: 0.16, z: -305.4}
+    Forward: {x: -0.2425, y: 0, z: 0.9701}
+  - Position: {x: 411.74, y: 0.16, z: 210.23}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: -18.58, y: 0.16, z: 461.97}
+    Forward: {x: 0.7855, y: 0, z: -0.6189}
+  - Position: {x: 455.38, y: 0.16, z: -80.76}
+    Forward: {x: -0.7663, y: 0, z: -0.6425}
+  - Position: {x: 438.28, y: 0.16, z: 149.41}
+    Forward: {x: -0.9999, y: 0, z: 0.0121}
+  - Position: {x: 399.23, y: 0.16, z: 237.89}
+    Forward: {x: -0.0042, y: 0, z: -1}
+  - Position: {x: 445.72, y: 0.16, z: -131.88}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 445.73, y: 0.16, z: 133.79}
+    Forward: {x: 0.8873, y: 0, z: 0.4612}
+  - Position: {x: 411.74, y: 0.16, z: 217.27}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: -58.22, y: 0.16, z: 463.58}
+    Forward: {x: 0.9992, y: 0, z: -0.0406}
+  - Position: {x: 411.64, y: 0.16, z: -221.83}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 336, y: 0.15, z: -325.63}
+    Forward: {x: 0.1759, y: 0, z: 0.9844}
+  - Position: {x: 445.69, y: 0.16, z: -146.23}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 445.73, y: 0.16, z: 148.81}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 411.64, y: 0.16, z: -228.87}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 452.77, y: 0.16, z: -131.82}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 431.24, y: 0.16, z: 191.6}
+    Forward: {x: 0.9999, y: 0, z: -0.0128}
+  - Position: {x: 61.67, y: 0.16, z: 468.89}
+    Forward: {x: -0.0969, y: 0, z: 0.9953}
+  - Position: {x: 453.04, y: 0.16, z: 137.59}
+    Forward: {x: -0.8873, y: 0, z: -0.4612}
+  - Position: {x: 445.7, y: 0.16, z: -163.61}
+    Forward: {x: 1, y: 0, z: 0.0053}
+  - Position: {x: 335.7, y: 0.15, z: 336}
+    Forward: {x: 0.9355, y: 0, z: -0.3532}
+  - Position: {x: 410.3, y: 0.16, z: 239.49}
+    Forward: {x: -0.9897, y: 0, z: -0.143}
+  - Position: {x: -336.5, y: 0.15, z: 336}
+    Forward: {x: 0.6916, y: 0, z: -0.7222}
+  - Position: {x: 452.77, y: 0.16, z: -146.17}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 476.11, y: 0.16, z: -6.83}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 476.11, y: 0.16, z: -13.87}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 452.77, y: 0.16, z: 148.87}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: -369.7, y: 0.16, z: 301.7}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 445.7, y: 0.16, z: -173.28}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 438.28, y: 0.16, z: 191.51}
+    Forward: {x: -0.9999, y: 0, z: 0.0128}
+  - Position: {x: 353.55, y: 0.16, z: 322.37}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: -303.4, y: 0.16, z: 370.48}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 233.7, y: 0.16, z: 419.11}
+    Forward: {x: 0.9995, y: 0, z: -0.0307}
+  - Position: {x: -429.06, y: 0.15, z: -216.5}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 353.55, y: 0.16, z: 329.26}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 367.92, y: 0.16, z: -313.42}
+    Forward: {x: -0.0071, y: 0, z: -1}
+  - Position: {x: 241.52, y: 0.16, z: 418.87}
+    Forward: {x: -0.9995, y: 0, z: 0.0307}
+  - Position: {x: 455.17, y: 0.16, z: -163.56}
+    Forward: {x: -1, y: 0, z: -0.0053}
+  - Position: {x: 452.77, y: 0.16, z: -173.22}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 472.34, y: 0.16, z: -112.75}
+    Forward: {x: 0.0086, y: 0, z: -1}
+  - Position: {x: 476.36, y: 0.16, z: -98.42}
+    Forward: {x: -0.0028, y: 0, z: -1}
+  - Position: {x: 476.38, y: 0.16, z: 98.34}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 451.23, y: 0.16, z: -182.33}
+    Forward: {x: 0.7029, y: 0, z: -0.7113}
+  - Position: {x: 445.67, y: 0.16, z: -196.08}
+    Forward: {x: 0.9999, y: 0, z: -0.0127}
+  - Position: {x: 472.4, y: 0.16, z: -119.72}
+    Forward: {x: -0.0086, y: 0, z: 1}
+  - Position: {x: 476.38, y: 0.16, z: 105.25}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 476.34, y: 0.16, z: -105.46}
+    Forward: {x: 0.0028, y: 0, z: 1}
+  - Position: {x: 367.87, y: 0.16, z: -320.46}
+    Forward: {x: 0.0071, y: 0, z: 1}
+  - Position: {x: -260.58, y: 0.16, z: 413.54}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 451.23, y: 0.16, z: -190.01}
+    Forward: {x: 0.7663, y: 0, z: 0.6425}
+  - Position: {x: 224, y: 0.15, z: -436}
+    Forward: {x: -0.888, y: 0, z: 0.4599}
+  - Position: {x: 476.34, y: 0.16, z: 118.65}
+    Forward: {x: 0.0028, y: 0, z: 1}
+  - Position: {x: -226, y: 6.74, z: -436}
+    Forward: {x: 0.6345, y: 0, z: 0.773}
+  - Position: {x: 380.69, y: 0.16, z: -310.72}
+    Forward: {x: 0.9579, y: 0, z: -0.2871}
+  - Position: {x: 371.52, y: 0.16, z: 322.37}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 455.38, y: 0.16, z: -186.53}
+    Forward: {x: -0.7663, y: 0, z: -0.6425}
+  - Position: {x: 442, y: 0.15, z: -216.5}
+    Forward: {x: 0.1769, y: 0, z: 0.9842}
+  - Position: {x: 476.36, y: 0.16, z: 125.68}
+    Forward: {x: -0.0028, y: 0, z: -1}
+  - Position: {x: -419.9, y: 0.16, z: 258.54}
+    Forward: {x: 0.1685, y: 0, z: 0.9857}
+  - Position: {x: 452.77, y: 0.16, z: -196.17}
+    Forward: {x: -0.2425, y: 0, z: 0.9701}
+  - Position: {x: -161.33, y: 0.16, z: 466.48}
+    Forward: {x: -0.2261, y: 0, z: 0.9741}
+  - Position: {x: 56.03, y: 0.16, z: -491.43}
+    Forward: {x: 0.3556, y: 0, z: -0.9346}
+  - Position: {x: 485.28, y: 0.16, z: -95.72}
+    Forward: {x: 0.9567, y: 0, z: -0.2912}
+  - Position: {x: 442, y: 0.15, z: 224}
+    Forward: {x: 0.9761, y: 0, z: -0.2172}
+  - Position: {x: -55.97, y: 0.16, z: -492.36}
+    Forward: {x: 0.8772, y: 0, z: -0.4802}
+  - Position: {x: 371.52, y: 0.16, z: 329.25}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 431.18, y: 0.16, z: -247.5}
+    Forward: {x: 0.9999, y: 0, z: -0.0129}
+  - Position: {x: 222.41, y: 0.15, z: 446.41}
+    Forward: {x: 0.3822, y: 0, z: -0.9241}
+  - Position: {x: 499, y: 0.16, z: -6.83}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 499, y: 0.16, z: -13.87}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: -447, y: 0.15, z: 224}
+    Forward: {x: 0.6173, y: 0, z: 0.7867}
+  - Position: {x: 389.7, y: 0.16, z: -313.42}
+    Forward: {x: -0.0298, y: 0, z: -0.9996}
+  - Position: {x: -226, y: 0.15, z: 447.33}
+    Forward: {x: 0.7162, y: 0, z: -0.6979}
+  - Position: {x: 485.28, y: 0.16, z: 128.38}
+    Forward: {x: 0.9567, y: 0, z: -0.2912}
+  - Position: {x: 385.8, y: 0.16, z: 322.25}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: -502.73, y: 13.24, z: 0}
+    Forward: {x: -1, y: 0, z: 0.001}
+  - Position: {x: 438.18, y: 0.16, z: -247.59}
+    Forward: {x: -0.9999, y: 0, z: 0.0129}
+  - Position: {x: 494.15, y: 0.16, z: -98.42}
+    Forward: {x: -0.0298, y: 0, z: -0.9996}
+  - Position: {x: 339.73, y: 0.16, z: 372.71}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 389.49, y: 0.16, z: -320.46}
+    Forward: {x: 0.0298, y: 0, z: 0.9996}
+  - Position: {x: 370.36, y: 0.16, z: 342.64}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 493.94, y: 0.16, z: -105.46}
+    Forward: {x: 0.0298, y: 0, z: 0.9996}
+  - Position: {x: 176.11, y: 0.16, z: 473.99}
+    Forward: {x: -0.4067, y: 0, z: 0.9136}
+  - Position: {x: 505.69, y: 0.16, z: 6.6}
+    Forward: {x: 0.007, y: 0, z: 1}
+  - Position: {x: 505.74, y: 0.16, z: 13.79}
+    Forward: {x: -0.007, y: 0, z: -1}
+  - Position: {x: 260.13, y: 0.16, z: 434.27}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: -56.04, y: 0, z: 504}
+    Forward: {x: -0.0539, y: 0, z: -0.9985}
+  - Position: {x: 385.8, y: 0.16, z: 329.25}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 58.25, y: 0, z: 504}
+    Forward: {x: 0.0969, y: 0, z: -0.9953}
+  - Position: {x: 493.94, y: 0.16, z: 118.65}
+    Forward: {x: 0.0299, y: 0, z: 0.9996}
+  - Position: {x: 495.56, y: 0.16, z: -112.76}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 346.77, y: 0.16, z: 372.77}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 370.36, y: 0.16, z: 349.69}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 495.56, y: 0.16, z: -119.84}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 494.15, y: 0.16, z: 125.68}
+    Forward: {x: -0.0299, y: 0, z: -0.9996}
+  - Position: {x: -412.52, y: 0.16, z: 301.7}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 260.13, y: 0.16, z: 441.23}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: -303.4, y: 0.16, z: 413.54}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 143.5, y: 0.16, z: -493.22}
+    Forward: {x: 1, y: 0, z: -0.0014}
+  - Position: {x: 445.73, y: 0.16, z: 257.41}
+    Forward: {x: 0.9999, y: 0, z: 0.017}
+  - Position: {x: 472.25, y: 0.16, z: 210.23}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 404.22, y: 0.16, z: 322.26}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 502.83, y: 0.16, z: -122.04}
+    Forward: {x: -0.9571, y: 0, z: 0.2896}
+  - Position: {x: 283.9, y: 0.16, z: 432.91}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 517.74, y: 0.16, z: -6.83}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 517.74, y: 0.16, z: -13.87}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 510.22, y: 0.16, z: 98.2}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 472.25, y: 0.16, z: 217.27}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 452.77, y: 0.16, z: 257.53}
+    Forward: {x: -0.9999, y: 0, z: -0.017}
+  - Position: {x: 510.22, y: 0.16, z: 105.24}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 404.22, y: 0.16, z: 329.26}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 510.22, y: 0.16, z: -112.75}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: -0, y: 0.15, z: -523}
+    Forward: {x: -0.8772, y: 0, z: 0.4802}
+  - Position: {x: 510.22, y: 0.16, z: -119.84}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 432.04, y: 0.16, z: -297.14}
+    Forward: {x: -0.1125, y: 0, z: -0.9937}
+  - Position: {x: 283.9, y: 0.16, z: 441.24}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 397.48, y: 0.16, z: 342.75}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 67.2, y: 0.75, z: -520.79}
+    Forward: {x: -0.3556, y: 0, z: 0.9346}
+  - Position: {x: 445.73, y: 0.16, z: 278.99}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 298.12, y: 0.16, z: 434.16}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 186.85, y: 0.16, z: -493.28}
+    Forward: {x: -1, y: 0, z: 0.0014}
+  - Position: {x: 431.14, y: 0.16, z: -305.09}
+    Forward: {x: 0.9999, y: 0, z: -0.0128}
+  - Position: {x: 339.73, y: 0.16, z: 405}
+    Forward: {x: 0.9999, y: 0, z: 0.0156}
+  - Position: {x: 397.48, y: 0.16, z: 349.69}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 162.75, y: 0, z: 504}
+    Forward: {x: 0.4067, y: 0, z: -0.9136}
+  - Position: {x: -503.03, y: 0.16, z: 167.94}
+    Forward: {x: -0.519, y: 0, z: -0.8547}
+  - Position: {x: 452.77, y: 0.16, z: 279.05}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: -170.04, y: 0, z: 504}
+    Forward: {x: 0.2261, y: 0, z: -0.9741}
+  - Position: {x: 298.12, y: 0.16, z: 441.23}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 346.77, y: 0.16, z: 405.11}
+    Forward: {x: -0.9999, y: 0, z: -0.0156}
+  - Position: {x: 438.18, y: 0.16, z: -305.18}
+    Forward: {x: -0.9999, y: 0, z: 0.0128}
+  - Position: {x: 110.5, y: 0.15, z: -523}
+    Forward: {x: -0.9987, y: 0, z: 0.051}
+  - Position: {x: 0, y: 0.15, z: 535}
+    Forward: {x: -0.875, y: 0, z: -0.4841}
+  - Position: {x: 445.73, y: 0.16, z: 295.94}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: -113, y: 0.15, z: -523}
+    Forward: {x: 0.8809, y: 0, z: 0.4733}
+  - Position: {x: 526, y: 0.15, z: -109}
+    Forward: {x: -0.9729, y: 0, z: -0.2312}
+  - Position: {x: 490.33, y: 0.16, z: -221.73}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 537.24, y: 0.16, z: -32.5}
+    Forward: {x: 0.9999, y: 0, z: -0.0126}
+  - Position: {x: 408.62, y: 0.16, z: 350.31}
+    Forward: {x: -0.9985, y: 0, z: -0.0556}
+  - Position: {x: 538.41, y: 0.16, z: 47.38}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 452.77, y: 0.16, z: 296}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 490.33, y: 0.16, z: -229.34}
+    Forward: {x: 0.9589, y: 0, z: -0.2837}
+  - Position: {x: 339.73, y: 0.16, z: 423.36}
+    Forward: {x: 1, y: 0, z: 0.0079}
+  - Position: {x: 538.41, y: 0.16, z: 72.25}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 440.41, y: 7.73, z: -319.54}
+    Forward: {x: -0.1535, y: 0, z: 0.9882}
+  - Position: {x: 538.14, y: 0.16, z: -82.13}
+    Forward: {x: -0.1123, y: 0, z: -0.9937}
+  - Position: {x: 537.24, y: 0.16, z: -90.09}
+    Forward: {x: 0.9999, y: 0, z: -0.0126}
+  - Position: {x: 544.37, y: 0.16, z: -32.59}
+    Forward: {x: -0.9999, y: 0, z: 0.0126}
+  - Position: {x: 505.74, y: 0.16, z: -204.28}
+    Forward: {x: -0.007, y: 0, z: -1}
+  - Position: {x: 544.33, y: 0.17, z: 47.38}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: -113, y: 0.15, z: 535}
+    Forward: {x: 0.8783, y: 0, z: -0.478}
+  - Position: {x: 290.75, y: 0.16, z: 463.21}
+    Forward: {x: -0.2977, y: 0, z: -0.9547}
+  - Position: {x: 347.3, y: 0.16, z: 423.42}
+    Forward: {x: -1, y: 0, z: -0.0079}
+  - Position: {x: 505.69, y: 0.16, z: -211.4}
+    Forward: {x: 0.007, y: 0, z: 1}
+  - Position: {x: -537, y: 14.12, z: -110.65}
+    Forward: {x: 1, y: 0, z: 0.0007}
+  - Position: {x: 497.09, y: 0.16, z: -231.34}
+    Forward: {x: -0.9589, y: 0, z: 0.2837}
+  - Position: {x: -537, y: 0.15, z: 112}
+    Forward: {x: 0.519, y: 0, z: 0.8547}
+  - Position: {x: 544.33, y: 0.17, z: 72.25}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 337.59, y: 0.15, z: -434.41}
+    Forward: {x: 0.6297, y: 0, z: -0.7768}
+  - Position: {x: 503.73, y: 0.16, z: -221.73}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: -336.5, y: 0.15, z: -435.53}
+    Forward: {x: 0.6944, y: 0, z: -0.7195}
+  - Position: {x: 544.36, y: 0.16, z: -90.18}
+    Forward: {x: -0.9999, y: 0, z: 0.0126}
+  - Position: {x: 336, y: 0.15, z: 438}
+    Forward: {x: 0.2469, y: 0, z: -0.969}
+  - Position: {x: 503.73, y: 0.16, z: -228.77}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 537.24, y: 0.16, z: 134.01}
+    Forward: {x: 0.9999, y: 0, z: -0.0127}
+  - Position: {x: 442, y: 0.15, z: 336}
+    Forward: {x: 0.95, y: 0, z: 0.3121}
+  - Position: {x: 535.78, y: 0.16, z: -145.82}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 505.69, y: 0.16, z: 230.58}
+    Forward: {x: 0.0068, y: 0, z: 1}
+  - Position: {x: -450.61, y: 0.15, z: -325.5}
+    Forward: {x: -1, y: 0, z: -0.0013}
+  - Position: {x: 538.14, y: 0.16, z: 141.97}
+    Forward: {x: -0.1123, y: 0, z: -0.9937}
+  - Position: {x: 517.74, y: 0.16, z: 210.23}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 505.74, y: 0.16, z: 237.89}
+    Forward: {x: -0.0068, y: 0, z: -1}
+  - Position: {x: -447, y: 0.15, z: 336}
+    Forward: {x: 0.709, y: 0, z: -0.7053}
+  - Position: {x: -336.5, y: 0.15, z: 447.33}
+    Forward: {x: 0.6998, y: 0, z: -0.7144}
+  - Position: {x: 548.82, y: 0.15, z: 112.15}
+    Forward: {x: -0.2016, y: 0, z: 0.9795}
+  - Position: {x: 544.34, y: 0.16, z: 133.92}
+    Forward: {x: -0.9999, y: 0, z: 0.0127}
+  - Position: {x: 517.74, y: 0.16, z: 217.27}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: -562, y: 0.15, z: 0.06}
+    Forward: {x: 1, y: 0, z: -0.001}
+  - Position: {x: 161, y: 0.16, z: 538.86}
+    Forward: {x: 0.0501, y: 0, z: -0.9987}
+  - Position: {x: 517.44, y: 0.16, z: -221.73}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 544.33, y: 0.17, z: -145.82}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 538.41, y: 0.16, z: -170.69}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 517.44, y: 0.16, z: -228.77}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 512.65, y: 0.16, z: 240.98}
+    Forward: {x: 0.4215, y: 0, z: -0.9068}
+  - Position: {x: 514.83, y: 0.16, z: 236.29}
+    Forward: {x: -0.4215, y: 0, z: 0.9068}
+  - Position: {x: -259.76, y: 0.16, z: 504.05}
+    Forward: {x: -1, y: 0, z: -0.0005}
+  - Position: {x: -282, y: 0.15, z: -492}
+    Forward: {x: -0.8692, y: 0, z: -0.4944}
+  - Position: {x: 366.25, y: 0.16, z: 434.13}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 224, y: 0.15, z: -523}
+    Forward: {x: -0.7809, y: 0, z: 0.6247}
+  - Position: {x: 569.07, y: 0.15, z: 0.63}
+    Forward: {x: -0.5967, y: 0, z: -0.8025}
+  - Position: {x: 449.12, y: 0.16, z: -350.06}
+    Forward: {x: 0.9495, y: 0, z: -0.3138}
+  - Position: {x: 460.62, y: 0.16, z: -335.31}
+    Forward: {x: -0.6149, y: 0, z: -0.7886}
+  - Position: {x: -226, y: 6.74, z: -523}
+    Forward: {x: -0.8749, y: 0, z: 0.4843}
+  - Position: {x: 430.85, y: 0.16, z: 373.4}
+    Forward: {x: 0.9989, y: 0, z: -0.0463}
+  - Position: {x: 537.24, y: 0.16, z: 191.6}
+    Forward: {x: 0.9999, y: 0, z: -0.0126}
+  - Position: {x: 544.32, y: 0.17, z: -170.69}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 110.5, y: 0, z: 560}
+    Forward: {x: 0.9224, y: 0, z: -0.3861}
+  - Position: {x: 527.5, y: 0.15, z: 224}
+    Forward: {x: -0.8233, y: 0, z: -0.5677}
+  - Position: {x: 366.25, y: 0.16, z: 441.17}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 476.38, y: 0.16, z: 322.37}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 462.15, y: 0.16, z: 342.62}
+    Forward: {x: 0.0028, y: 0, z: 1}
+  - Position: {x: -503.01, y: 0.16, z: 280.02}
+    Forward: {x: -0.519, y: 0, z: 0.8548}
+  - Position: {x: 544.37, y: 0.16, z: 191.51}
+    Forward: {x: -0.9999, y: 0, z: 0.0126}
+  - Position: {x: 476.38, y: 0.16, z: 329.25}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 462.17, y: 0.16, z: 349.7}
+    Forward: {x: -0.0028, y: 0, z: -1}
+  - Position: {x: 451.23, y: 0.16, z: 363.76}
+    Forward: {x: 0.7653, y: 0, z: 0.6436}
+  - Position: {x: -226, y: 0.15, z: 535}
+    Forward: {x: -0.7371, y: 0, z: -0.6758}
+  - Position: {x: 445.73, y: 0.16, z: 372.71}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: -537, y: 0.15, z: 224}
+    Forward: {x: 0.5187, y: 0, z: 0.8549}
+  - Position: {x: 451.23, y: 0.16, z: 367.68}
+    Forward: {x: 0.2896, y: 0, z: 0.9572}
+  - Position: {x: 449.74, y: 0.16, z: -373.75}
+    Forward: {x: -0.0262, y: 0, z: 0.9997}
+  - Position: {x: 455.38, y: 0.16, z: 367.25}
+    Forward: {x: -0.7653, y: 0, z: -0.6436}
+  - Position: {x: 465.73, y: 0.16, z: -355.55}
+    Forward: {x: -0.9495, y: 0, z: 0.3138}
+  - Position: {x: 452.77, y: 0.16, z: 372.77}
+    Forward: {x: -0.2896, y: 0, z: -0.9572}
+  - Position: {x: 476.34, y: 0.16, z: 342.63}
+    Forward: {x: 0.0028, y: 0, z: 1}
+  - Position: {x: 381.55, y: 0.16, z: -446.99}
+    Forward: {x: -0.7363, y: 0, z: -0.6766}
+  - Position: {x: -303.98, y: 0.16, z: 504.03}
+    Forward: {x: -0.2647, y: 0, z: 0.9643}
+  - Position: {x: 362.2, y: 0.16, z: -464.77}
+    Forward: {x: 0.7363, y: 0, z: 0.6766}
+  - Position: {x: 476.36, y: 0.16, z: 349.69}
+    Forward: {x: -0.0028, y: 0, z: -1}
+  - Position: {x: 495.54, y: 0.16, z: 322.3}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 537.05, y: 0.16, z: -247.4}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 551, y: 0.15, z: -216.5}
+    Forward: {x: -0.4115, y: 0, z: -0.9114}
+  - Position: {x: 495.54, y: 0.16, z: 329.23}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: -554.5, y: 0.15, z: -216.5}
+    Forward: {x: 0.1631, y: 0, z: 0.9866}
+  - Position: {x: 411.74, y: 0.16, z: 432.02}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 406.91, y: 0.16, z: -437.4}
+    Forward: {x: -0.9354, y: 0, z: -0.3537}
+  - Position: {x: 537.05, y: 0.16, z: -262.25}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 257, y: 8.12, z: 540.26}
+    Forward: {x: 0.4012, y: 0, z: -0.916}
+  - Position: {x: 431.24, y: 0.16, z: 415.5}
+    Forward: {x: 0.9293, y: 0, z: 0.3694}
+  - Position: {x: 485.28, y: 0.16, z: 351.17}
+    Forward: {x: 0.9867, y: 0, z: -0.1624}
+  - Position: {x: 493.94, y: 0.16, z: 342.65}
+    Forward: {x: 0.0297, y: 0, z: 0.9996}
+  - Position: {x: 573.84, y: 0.19, z: -180.87}
+    Forward: {x: -0.9454, y: 0, z: 0.326}
+  - Position: {x: 538.41, y: 0.16, z: 271.48}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 575.28, y: 0.16, z: -180.87}
+    Forward: {x: -0.95, y: 0, z: 0.3124}
+  - Position: {x: 411.74, y: 0.16, z: 441.17}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 510.22, y: 0.16, z: 322.3}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 537.05, y: 0.16, z: -277.31}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 494.15, y: 0.16, z: 349.71}
+    Forward: {x: -0.0297, y: 0, z: -0.9996}
+  - Position: {x: 510.22, y: 0.16, z: 329.27}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 544.31, y: 0.17, z: 271.48}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 445.97, y: 0.16, z: -419.07}
+    Forward: {x: -0.9053, y: 0, z: -0.4248}
+  - Position: {x: 445.68, y: 0.16, z: 421.24}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 538.41, y: 0.16, z: 296.35}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: -447, y: 0.15, z: 422.33}
+    Forward: {x: -0.8754, y: 0, z: -0.4834}
+  - Position: {x: 452.77, y: 0.16, z: 421.3}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: -312.48, y: 0.15, z: 535}
+    Forward: {x: 0.2647, y: 0, z: -0.9643}
+  - Position: {x: 544.33, y: 0.17, z: 296.35}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 336.01, y: 0.15, z: -523.02}
+    Forward: {x: 0.4101, y: 0, z: 0.9121}
+  - Position: {x: -336.5, y: 0.15, z: -523}
+    Forward: {x: 0.8692, y: 0, z: 0.4944}
+  - Position: {x: -447, y: 0.15, z: -436}
+    Forward: {x: 0.7057, y: 0, z: -0.7085}
+  - Position: {x: 518.99, y: 0.8, z: -351.2}
+    Forward: {x: 0.7813, y: 0, z: 0.6241}
+  - Position: {x: -391.13, y: 10.62, z: -492.09}
+    Forward: {x: -0.7176, y: 0, z: -0.6964}
+  - Position: {x: 442, y: 0.15, z: 448}
+    Forward: {x: 0.9265, y: 0, z: 0.3763}
+  - Position: {x: -537, y: 0.15, z: 336}
+    Forward: {x: 0.519, y: 0, z: -0.8548}
+  - Position: {x: 391.11, y: 0.16, z: 498.83}
+    Forward: {x: 0.4863, y: 0, z: 0.8738}
+  - Position: {x: -501.9, y: 0.16, z: 392.01}
+    Forward: {x: -0.7409, y: 0, z: 0.6716}
+  - Position: {x: 587.53, y: 0.16, z: -247.55}
+    Forward: {x: 0.0049, y: 0, z: -1}
+  - Position: {x: 551, y: 0.15, z: -325.63}
+    Forward: {x: -0.7813, y: 0, z: -0.6241}
+  - Position: {x: 472.19, y: 0.16, z: 434.13}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: -554.5, y: 0.15, z: -325.63}
+    Forward: {x: 0.1731, y: 0, z: -0.9849}
+  - Position: {x: 551, y: 0.15, z: 336}
+    Forward: {x: -0.1659, y: 0, z: -0.9861}
+  - Position: {x: 458.2, y: 0.16, z: 454.58}
+    Forward: {x: 0.0063, y: 0, z: 1}
+  - Position: {x: 472.19, y: 0.16, z: 441.17}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 482.35, y: 0.16, z: 434.13}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 458.25, y: 0.16, z: 462.57}
+    Forward: {x: 0.9783, y: 0, z: 0.2072}
+  - Position: {x: 482.35, y: 0.16, z: 441.17}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 472.55, y: 0.16, z: 454.58}
+    Forward: {x: 0.0049, y: 0, z: 1}
+  - Position: {x: 445.83, y: 0.16, z: 481.09}
+    Forward: {x: 1, y: 0, z: 0.0074}
+  - Position: {x: 465.57, y: 0.16, z: 464.12}
+    Forward: {x: 0.9951, y: 0, z: 0.0991}
+  - Position: {x: 587.76, y: 0.16, z: -294.53}
+    Forward: {x: -0.0049, y: 0, z: 1}
+  - Position: {x: 620.03, y: 0.15, z: 223.57}
+    Forward: {x: -0.9207, y: 0, z: -0.3902}
+  - Position: {x: 496.94, y: 0.16, z: 434.13}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 453.91, y: 0.16, z: 481.15}
+    Forward: {x: -1, y: 0, z: -0.0074}
+  - Position: {x: 472.6, y: 0.16, z: 464.82}
+    Forward: {x: -0.9951, y: 0, z: -0.0991}
+  - Position: {x: 654.19, y: 0.15, z: -108.47}
+    Forward: {x: -0.7368, y: 0, z: -0.6761}
+  - Position: {x: 496.94, y: 0.16, z: 441.17}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 484.73, y: 0.16, z: 454.58}
+    Forward: {x: 0.0069, y: 0, z: 1}
+  - Position: {x: 473.01, y: 0, z: -467.02}
+    Forward: {x: 0.9079, y: 0, z: -0.4193}
+  - Position: {x: 409.29, y: 0.16, z: -525.51}
+    Forward: {x: -0.9994, y: 0, z: 0.034}
+  - Position: {x: 484.78, y: 0.16, z: 461.79}
+    Forward: {x: -0.0069, y: 0, z: -1}
+  - Position: {x: 445.83, y: 0.16, z: 502.89}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: -422.98, y: 0.15, z: -523}
+    Forward: {x: 0.7176, y: 0, z: 0.6964}
+  - Position: {x: -424.81, y: 2.45, z: 521.8}
+    Forward: {x: -0.9989, y: 0, z: 0.0478}
+  - Position: {x: 517.74, y: 0.16, z: 434.13}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 452.87, y: 0.16, z: 502.95}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: -539.5, y: 0.15, z: -411}
+    Forward: {x: -0.1731, y: 0, z: 0.9849}
+  - Position: {x: 537.24, y: 0.16, z: 415.5}
+    Forward: {x: 0.9999, y: 0, z: -0.0126}
+  - Position: {x: 504.85, y: 0.16, z: 454.58}
+    Forward: {x: -0.0063, y: 0, z: 1}
+  - Position: {x: 517.74, y: 0.16, z: 441.17}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 647.4, y: 0.15, z: -216.85}
+    Forward: {x: -0.8898, y: 0, z: -0.4563}
+  - Position: {x: 415.5, y: 8.12, z: 542.65}
+    Forward: {x: 0.9093, y: 0, z: -0.4161}
+  - Position: {x: 504.81, y: 0.16, z: 460.94}
+    Forward: {x: 0.0063, y: 0, z: -1}
+  - Position: {x: -537, y: 0.15, z: 423.83}
+    Forward: {x: 0.7409, y: 0, z: -0.6716}
+  - Position: {x: 544.36, y: 0.16, z: 415.41}
+    Forward: {x: -0.9999, y: 0, z: 0.0126}
+  - Position: {x: 533.25, y: 0.18, z: -435.21}
+    Forward: {x: -0.6477, y: 0, z: -0.7619}
+  - Position: {x: 496.85, y: 0.29, z: -478.03}
+    Forward: {x: -0.9079, y: 0, z: 0.4193}
+  - Position: {x: 445.83, y: 0.16, z: 528.77}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 452.87, y: 0.16, z: 528.83}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: -463.66, y: 43.14, z: 523.66}
+    Forward: {x: 0.9989, y: 0, z: -0.0478}
+  - Position: {x: -359.51, y: 37.22, z: -600.78}
+    Forward: {x: 0.7492, y: 0, z: -0.6624}
+  - Position: {x: 644.33, y: 0.15, z: -301.51}
+    Forward: {x: -0.9925, y: 0, z: 0.1225}
+  - Position: {x: -314.53, y: 22.46, z: -640.55}
+    Forward: {x: -0.7492, y: 0, z: 0.6624}
+  - Position: {x: -314.53, y: 22.46, z: -640.55}
+    Forward: {x: -0.7492, y: 0, z: 0.6624}
+  - Position: {x: 459.65, y: 0.16, z: 546.34}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 459.65, y: 0.16, z: 553.25}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 477.62, y: 0.16, z: 546.34}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 572.36, y: 0.15, z: 448}
+    Forward: {x: -0.6517, y: 0, z: -0.7585}
+  - Position: {x: 638, y: 0.15, z: 348.97}
+    Forward: {x: -0.9891, y: 0, z: -0.1475}
+  - Position: {x: 477.62, y: 0.16, z: 553.25}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 491.9, y: 0.16, z: 546.2}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 491.9, y: 0.16, z: 553.24}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 510.32, y: 0.16, z: 546.2}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 510.32, y: 0.16, z: 553.24}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 534.59, y: 4.87, z: 659.66}
+    Forward: {x: 0.9812, y: 0, z: 0.193}
+  - Position: {x: 593.71, y: 4.03, z: 671.29}
+    Forward: {x: -0.9812, y: 0, z: -0.193}
+  - Position: {x: 906.63, y: 0.16, z: -289.1}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 924.29, y: 0.15, z: -240}
+    Forward: {x: 0.5839, y: 0, z: 0.8119}
+  - Position: {x: 906.63, y: 0.16, z: -304.12}
+    Forward: {x: 0.8873, y: 0, z: 0.4612}
+  - Position: {x: 913.67, y: 0.16, z: -289.04}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 933.15, y: 0.16, z: -220.64}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 933.15, y: 0.16, z: -227.68}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 913.94, y: 0.16, z: -300.32}
+    Forward: {x: -0.8873, y: 0, z: -0.4612}
+  - Position: {x: 924.38, y: 0.15, z: -328.59}
+    Forward: {x: 0.8097, y: 0, z: 0.5868}
+  - Position: {x: 937.26, y: 0.16, z: -312.23}
+    Forward: {x: -0.0028, y: 0, z: -1}
+  - Position: {x: 937.24, y: 0.16, z: -319.27}
+    Forward: {x: 0.0028, y: 0, z: 1}
+  - Position: {x: 946.18, y: 0.16, z: -309.53}
+    Forward: {x: 0.9567, y: 0, z: -0.2912}
+  - Position: {x: 978.64, y: 0.16, z: -220.64}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 978.64, y: 0.16, z: -227.68}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 955.05, y: 0.17, z: -312.23}
+    Forward: {x: -0.0298, y: 0, z: -0.9996}
+  - Position: {x: 954.84, y: 0.16, z: -319.27}
+    Forward: {x: 0.0298, y: 0, z: 0.9996}
+  - Position: {x: 998.14, y: 0.16, z: -246.31}
+    Forward: {x: 0.9999, y: 0, z: -0.0126}
+  - Position: {x: 1005.27, y: 0.16, z: -246.4}
+    Forward: {x: -0.9999, y: 0, z: 0.0126}
+  - Position: {x: 1011.29, y: 0.15, z: -240}
+    Forward: {x: -0.6852, y: 0, z: -0.7284}
+  - Position: {x: 999.04, y: 0.16, z: -295.95}
+    Forward: {x: -0.1125, y: 0, z: -0.9937}
+  - Position: {x: 998.14, y: 0.16, z: -303.9}
+    Forward: {x: 0.9999, y: 0, z: -0.0127}
+  - Position: {x: 1015.63, y: 0.16, z: -253.67}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 1005.24, y: 0.16, z: -303.99}
+    Forward: {x: -0.9999, y: 0, z: 0.0127}
+  - Position: {x: 1015.63, y: 0.16, z: -271.38}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 1022.67, y: 0.16, z: -253.61}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 1022.67, y: 0.16, z: -262.45}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1015.63, y: 0.16, z: -289.69}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 1022.67, y: 0.16, z: -271.32}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 1015.63, y: 0.16, z: -304.71}
+    Forward: {x: 0.9999, y: 0, z: -0.0128}
+  - Position: {x: 1021.13, y: 0.16, z: -294.72}
+    Forward: {x: 0.2896, y: 0, z: 0.9572}
+  - Position: {x: 1011.29, y: 0.15, z: -327}
+    Forward: {x: 0.1911, y: 0, z: 0.9816}
+  - Position: {x: 1022.67, y: 0.16, z: -289.63}
+    Forward: {x: -0.2896, y: 0, z: -0.9572}
+  - Position: {x: 1021.13, y: 0.16, z: -298.64}
+    Forward: {x: 0.7663, y: 0, z: 0.6425}
+  - Position: {x: 1042.15, y: 0.16, z: -221.23}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1042.15, y: 0.16, z: -228.27}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1025.28, y: 0.16, z: -295.16}
+    Forward: {x: -0.7663, y: 0, z: -0.6425}
+  - Position: {x: 1022.67, y: 0.16, z: -304.8}
+    Forward: {x: -0.2425, y: 0, z: 0.9701}
+  - Position: {x: 1046.26, y: 0.16, z: -312.82}
+    Forward: {x: -0.0028, y: 0, z: -1}
+  - Position: {x: 1046.24, y: 0.16, z: -319.86}
+    Forward: {x: 0.0028, y: 0, z: 1}
+  - Position: {x: 1018.11, y: 0.16, z: -401.69}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 1018.11, y: 0.16, z: -416.71}
+    Forward: {x: 0.9999, y: 0, z: -0.0127}
+  - Position: {x: 1048.51, y: 0.16, z: -333.23}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1025.17, y: 0.16, z: -401.63}
+    Forward: {x: -0.2896, y: 0, z: -0.9572}
+  - Position: {x: 1023.63, y: 0.16, z: -406.72}
+    Forward: {x: 0.2896, y: 0, z: 0.9572}
+  - Position: {x: 1048.51, y: 0.16, z: -340.27}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1011.29, y: 0.15, z: -439}
+    Forward: {x: 0.2926, y: 0, z: 0.9562}
+  - Position: {x: 1023.63, y: 0.16, z: -410.64}
+    Forward: {x: 0.7663, y: 0, z: 0.6425}
+  - Position: {x: 1027.78, y: 0.16, z: -407.16}
+    Forward: {x: -0.7663, y: 0, z: -0.6425}
+  - Position: {x: 1025.17, y: 0.16, z: -416.8}
+    Forward: {x: -0.2425, y: 0, z: 0.9701}
+  - Position: {x: 1087.64, y: 0.16, z: -221.23}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1087.64, y: 0.16, z: -228.27}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1071.41, y: 0.16, z: -333.23}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1071.41, y: 0.16, z: -340.27}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1084.53, y: 0.16, z: -312.09}
+    Forward: {x: -0.0039, y: 0, z: -1}
+  - Position: {x: 1084.5, y: 0.16, z: -319.86}
+    Forward: {x: 0.0039, y: 0, z: 1}
+  - Position: {x: 1048.76, y: 0.16, z: -424.82}
+    Forward: {x: -0.0028, y: 0, z: -1}
+  - Position: {x: 1048.74, y: 0.16, z: -431.86}
+    Forward: {x: 0.0028, y: 0, z: 1}
+  - Position: {x: 1107.14, y: 0.16, z: -246.9}
+    Forward: {x: 0.9999, y: 0, z: -0.0128}
+  - Position: {x: 1057.68, y: 0.16, z: -422.12}
+    Forward: {x: 0.9567, y: 0, z: -0.2912}
+  - Position: {x: 1090.14, y: 0.16, z: -333.23}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1114.18, y: 0.16, z: -246.99}
+    Forward: {x: -0.9999, y: 0, z: 0.0128}
+  - Position: {x: 1090.14, y: 0.16, z: -340.27}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1106.75, y: 0.16, z: -289}
+    Forward: {x: 0.9999, y: 0, z: -0.0121}
+  - Position: {x: 1066.55, y: 0.16, z: -424.82}
+    Forward: {x: -0.0298, y: 0, z: -0.9996}
+  - Position: {x: 1123.29, y: 0.15, z: -240}
+    Forward: {x: -0.7934, y: 0, z: -0.6087}
+  - Position: {x: 1066.34, y: 0.16, z: -431.86}
+    Forward: {x: 0.0298, y: 0, z: 0.9996}
+  - Position: {x: 1114.18, y: 0.16, z: -289.09}
+    Forward: {x: -0.9999, y: 0, z: 0.0121}
+  - Position: {x: 1130.53, y: 0.16, z: -254.96}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 1130.53, y: 0.16, z: -271.91}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 1137.57, y: 0.16, z: -254.9}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 1109.64, y: 0.16, z: -358.9}
+    Forward: {x: 0.9999, y: 0, z: -0.0126}
+  - Position: {x: 1130.53, y: 0.16, z: -293.71}
+    Forward: {x: 1, y: 0, z: 0.0074}
+  - Position: {x: 1137.57, y: 0.16, z: -271.85}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 1123.29, y: 0.15, z: -327}
+    Forward: {x: 0.9453, y: 0, z: 0.3263}
+  - Position: {x: 1116.77, y: 0.16, z: -358.99}
+    Forward: {x: -0.9999, y: 0, z: 0.0126}
+  - Position: {x: 1138.61, y: 0.16, z: -293.65}
+    Forward: {x: -1, y: 0, z: -0.0074}
+  - Position: {x: 1161.18, y: 0.16, z: -221.55}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1110.54, y: 0.16, z: -408.54}
+    Forward: {x: -0.1125, y: 0, z: -0.9937}
+  - Position: {x: 1161.18, y: 0.16, z: -228.46}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1088.01, y: 3.07, z: 466.42}
+    Forward: {x: -0.9676, y: 0, z: -0.2525}
+  - Position: {x: 1109.64, y: 0.16, z: -416.49}
+    Forward: {x: 0.9999, y: 0, z: -0.0126}
+  - Position: {x: 1142.95, y: 0.17, z: -313.89}
+    Forward: {x: -0.0079, y: 0, z: -1}
+  - Position: {x: 1142.9, y: 0.16, z: -320.23}
+    Forward: {x: 0.0079, y: 0, z: 1}
+  - Position: {x: 1116.77, y: 0.16, z: -416.58}
+    Forward: {x: -0.9999, y: 0, z: 0.0126}
+  - Position: {x: 1123.29, y: 0.15, z: -439}
+    Forward: {x: -0.2792, y: 0, z: 0.9602}
+  - Position: {x: 925.88, y: 0.15, z: -773.41}
+    Forward: {x: 0.5419, y: 0, z: -0.8404}
+  - Position: {x: 1011.29, y: 0.15, z: -663}
+    Forward: {x: 0.9825, y: 0, z: -0.1863}
+  - Position: {x: 1169.48, y: 0.17, z: -316.05}
+    Forward: {x: 1, y: 0, z: 0.0009}
+  - Position: {x: 1169.43, y: 0.16, z: -320.23}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 1195.02, y: 0.16, z: -221.56}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1195.02, y: 0.16, z: -228.6}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 925.24, y: 0.16, z: -812.64}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1190.54, y: 0.18, z: -316.03}
+    Forward: {x: -1, y: 0, z: -0.0009}
+  - Position: {x: 940.66, y: 0.16, z: -796.33}
+    Forward: {x: -0.687, y: 0, z: -0.7267}
+  - Position: {x: 1190.49, y: 0.16, z: -320.23}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 1211.29, y: 0.15, z: -240}
+    Forward: {x: -0.819, y: 0, z: 0.5738}
+  - Position: {x: 1016.2, y: 0.16, z: -703.16}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 1023.27, y: 0.16, z: -703.1}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 1046.88, y: 0.16, z: -669.75}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 925.24, y: 0.16, z: -829.82}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1016.23, y: 0.16, z: -720.11}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 1046.88, y: 0.16, z: -676.66}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1123.29, y: 0.15, z: -551}
+    Forward: {x: 0.9215, y: 0, z: -0.3883}
+  - Position: {x: 1023.27, y: 0.16, z: -720.05}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 1016.18, y: 0.16, z: -737.99}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 1023.27, y: 0.16, z: -737.93}
+    Forward: {x: -0.2896, y: 0, z: -0.9572}
+  - Position: {x: 940.66, y: 0.16, z: -840.89}
+    Forward: {x: -0.8123, y: 0, z: 0.5832}
+  - Position: {x: 1021.73, y: 0.16, z: -743.02}
+    Forward: {x: 0.2896, y: 0, z: 0.9572}
+  - Position: {x: 1016.21, y: 0.16, z: -753.01}
+    Forward: {x: 0.9999, y: 0, z: -0.0127}
+  - Position: {x: 1021.73, y: 0.16, z: -746.94}
+    Forward: {x: 0.7663, y: 0, z: 0.6425}
+  - Position: {x: 1025.88, y: 0.16, z: -743.46}
+    Forward: {x: -0.7663, y: 0, z: -0.6425}
+  - Position: {x: 1023.27, y: 0.16, z: -753.1}
+    Forward: {x: -0.2425, y: 0, z: 0.9701}
+  - Position: {x: 1080.72, y: 0.16, z: -669.76}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1011.29, y: 0.15, z: -775}
+    Forward: {x: 0.2183, y: 0, z: 0.9759}
+  - Position: {x: 1080.72, y: 0.16, z: -676.8}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1237.88, y: 0.15, z: -328.59}
+    Forward: {x: -0.9848, y: 0, z: 0.1737}
+  - Position: {x: 975.6, y: 0.16, z: -831.4}
+    Forward: {x: -0.965, y: 0, z: -0.2621}
+  - Position: {x: 1017.73, y: 0.16, z: -815.43}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 1123.29, y: 0.15, z: -663}
+    Forward: {x: -0.2082, y: 0, z: -0.9781}
+  - Position: {x: 1048.38, y: 0.16, z: -781.95}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1024.77, y: 0.16, z: -815.37}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 1234.7, y: 0.15, z: -440.59}
+    Forward: {x: 0.7626, y: 0, z: -0.6469}
+  - Position: {x: 1048.38, y: 0.16, z: -788.92}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1108.91, y: 0.16, z: -702.75}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 1017.73, y: 0.16, z: -832.38}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 1114.83, y: 0.17, z: -702.75}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 1076.24, y: 0.16, z: -761.21}
+    Forward: {x: -0.007, y: 0, z: -1}
+  - Position: {x: 1024.77, y: 0.16, z: -832.32}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 1076.19, y: 0.16, z: -768.4}
+    Forward: {x: 0.007, y: 0, z: 1}
+  - Position: {x: 1108.91, y: 0.16, z: -727.62}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 1017.73, y: 0.16, z: -854.18}
+    Forward: {x: 1, y: 0, z: 0.0074}
+  - Position: {x: 1114.83, y: 0.17, z: -727.62}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 1200.47, y: 0.16, z: -583.52}
+    Forward: {x: 0.7014, y: 0, z: -0.7128}
+  - Position: {x: 1025.81, y: 0.16, z: -854.12}
+    Forward: {x: -1, y: 0, z: -0.0074}
+  - Position: {x: 1082.22, y: 0.16, z: -781.97}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1082.22, y: 0.16, z: -789.03}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 980.29, y: 0.15, z: -919.5}
+    Forward: {x: 0.6902, y: 0, z: 0.7236}
+  - Position: {x: 1011.29, y: 0.15, z: -887}
+    Forward: {x: 0.9462, y: 0, z: 0.3235}
+  - Position: {x: 1207.18, y: 0.17, z: -595.15}
+    Forward: {x: -0.4997, y: 0, z: 0.8662}
+  - Position: {x: 1209.72, y: 0.17, z: -592.92}
+    Forward: {x: -0.7014, y: 0, z: 0.7128}
+  - Position: {x: 1030.15, y: 0.16, z: -872.7}
+    Forward: {x: -0.0064, y: 0, z: -1}
+  - Position: {x: 1236.29, y: 0.15, z: -551}
+    Forward: {x: 0.2963, y: 0, z: -0.9551}
+  - Position: {x: 1030.1, y: 0.16, z: -880.57}
+    Forward: {x: 0.0064, y: 0, z: 1}
+  - Position: {x: 1274.73, y: 0.16, z: -474.55}
+    Forward: {x: 0.0049, y: 0, z: -1}
+  - Position: {x: 1123.29, y: 0.15, z: -775}
+    Forward: {x: 0.2615, y: 0, z: -0.9652}
+  - Position: {x: 1179.55, y: 0.19, z: -697.1}
+    Forward: {x: -0.0037, y: 0, z: -1}
+  - Position: {x: 1056.68, y: 0.16, z: -873.48}
+    Forward: {x: -0.0071, y: 0, z: -1}
+  - Position: {x: 1244.32, y: 0.16, z: -576.88}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 1056.63, y: 0.16, z: -880.56}
+    Forward: {x: 0.0071, y: 0, z: 1}
+  - Position: {x: 1274.96, y: 0.16, z: -521.53}
+    Forward: {x: -0.1103, y: 0, z: -0.9939}
+  - Position: {x: 1244.29, y: 0.16, z: -591.23}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 1251.37, y: 0.16, z: -576.82}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 1129.83, y: 0.16, z: -799.14}
+    Forward: {x: 1, y: 0, z: 0.0079}
+  - Position: {x: 1251.37, y: 0.16, z: -591.17}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 1244.3, y: 0.16, z: -608.61}
+    Forward: {x: 1, y: 0, z: 0.0053}
+  - Position: {x: 1077.74, y: 0.16, z: -873.48}
+    Forward: {x: -0.007, y: 0, z: -1}
+  - Position: {x: 1270.94, y: 0.16, z: -557.75}
+    Forward: {x: 0.0086, y: 0, z: -1}
+  - Position: {x: 1244.3, y: 0.16, z: -618.28}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 1137.4, y: 0.16, z: -799.08}
+    Forward: {x: -1, y: 0, z: -0.0079}
+  - Position: {x: 1271, y: 0.16, z: -564.72}
+    Forward: {x: -0.0086, y: 0, z: 1}
+  - Position: {x: 1077.69, y: 0.16, z: -880.58}
+    Forward: {x: 0.007, y: 0, z: 1}
+  - Position: {x: 1253.77, y: 0.16, z: -608.56}
+    Forward: {x: -1, y: 0, z: -0.0053}
+  - Position: {x: 1179.38, y: 0.19, z: -743.22}
+    Forward: {x: 0.5077, y: 0, z: -0.8615}
+  - Position: {x: 1129.83, y: 0.16, z: -817.5}
+    Forward: {x: 0.9999, y: 0, z: 0.0156}
+  - Position: {x: 1156.35, y: 0.16, z: -781.33}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1251.37, y: 0.16, z: -618.22}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 1249.83, y: 0.16, z: -627.33}
+    Forward: {x: 0.7029, y: 0, z: -0.7113}
+  - Position: {x: 1156.35, y: 0.16, z: -788.37}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1244.27, y: 0.16, z: -641.08}
+    Forward: {x: 0.9999, y: 0, z: -0.0127}
+  - Position: {x: 1136.87, y: 0.16, z: -817.39}
+    Forward: {x: -0.9999, y: 0, z: -0.0156}
+  - Position: {x: 1249.83, y: 0.16, z: -635.01}
+    Forward: {x: 0.7663, y: 0, z: 0.6425}
+  - Position: {x: 1236.29, y: 0.15, z: -663}
+    Forward: {x: 0.3421, y: 0, z: 0.9397}
+  - Position: {x: 1253.98, y: 0.16, z: -631.53}
+    Forward: {x: -0.7663, y: 0, z: -0.6425}
+  - Position: {x: 1251.37, y: 0.16, z: -641.17}
+    Forward: {x: -0.2425, y: 0, z: 0.9701}
+  - Position: {x: 1294.16, y: 0.16, z: -557.76}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1294.16, y: 0.16, z: -564.84}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1129.83, y: 0.16, z: -849.79}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 1349.29, y: 0.15, z: -439}
+    Forward: {x: -0.9026, y: 0, z: -0.4304}
+  - Position: {x: 1136.87, y: 0.16, z: -849.73}
+    Forward: {x: -1, y: 0, z: -0.0085}
+  - Position: {x: 1301.43, y: 0.16, z: -567.04}
+    Forward: {x: -0.9571, y: 0, z: 0.2896}
+  - Position: {x: 1308.82, y: 0.16, z: -557.75}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1308.82, y: 0.16, z: -564.84}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1068.03, y: 0.16, z: -944.36}
+    Forward: {x: 0.1498, y: 0, z: 0.9887}
+  - Position: {x: 1123.29, y: 0.15, z: -887}
+    Forward: {x: 0.1731, y: 0, z: 0.9849}
+  - Position: {x: 1201.84, y: 0.16, z: -781.33}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1201.84, y: 0.16, z: -790.48}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1160.46, y: 0.16, z: -874.29}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 1258.86, y: 0.16, z: -730.13}
+    Forward: {x: 0.7088, y: 0, z: -0.7054}
+  - Position: {x: 1283.78, y: 0.16, z: -686.82}
+    Forward: {x: 0.559, y: 0, z: 0.8291}
+  - Position: {x: 1304.34, y: 0.16, z: -649.28}
+    Forward: {x: -0.007, y: 0, z: -1}
+  - Position: {x: 1349.29, y: 0.15, z: -551}
+    Forward: {x: 0.9808, y: 0, z: -0.1949}
+  - Position: {x: 1236.29, y: 0.15, z: -775}
+    Forward: {x: -0.9835, y: 0, z: -0.1807}
+  - Position: {x: 1334.38, y: 0.16, z: -590.82}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 1304.29, y: 0.16, z: -656.4}
+    Forward: {x: 0.007, y: 0, z: 1}
+  - Position: {x: 1221.34, y: 0.16, z: -807}
+    Forward: {x: -0.763, y: 0, z: 0.6464}
+  - Position: {x: 1342.92, y: 0.17, z: -590.82}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 1337.01, y: 0.16, z: -615.69}
+    Forward: {x: 1, y: 0, z: 0}
+  - Position: {x: 1187.58, y: 0.16, z: -874.29}
+    Forward: {x: 0.9827, y: 0, z: 0.1852}
+  - Position: {x: 1342.92, y: 0.17, z: -615.69}
+    Forward: {x: -1, y: 0, z: 0}
+  - Position: {x: 1198.72, y: 0.16, z: -872.19}
+    Forward: {x: -0.9827, y: 0, z: -0.1852}
+  - Position: {x: 1220.95, y: 0.16, z: -849.1}
+    Forward: {x: -0.6936, y: 0, z: -0.7204}
+  - Position: {x: 1282.27, y: 0.16, z: -753.43}
+    Forward: {x: -0.7088, y: 0, z: 0.7054}
+  - Position: {x: 1381.15, y: 0.16, z: -557.33}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1381.15, y: 0.16, z: -564.37}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1354.63, y: 0.16, z: -625.79}
+    Forward: {x: 1, y: 0, z: 0.0085}
+  - Position: {x: 1180.29, y: 0.15, z: -918}
+    Forward: {x: 0.1645, y: 0, z: 0.9864}
+  - Position: {x: 1324.65, y: 0.16, z: -699.49}
+    Forward: {x: -0.0712, y: 0, z: -0.9975}
+  - Position: {x: 1354.63, y: 0.16, z: -640.81}
+    Forward: {x: 0.9999, y: 0, z: -0.0128}
+  - Position: {x: 1361.67, y: 0.16, z: -625.73}
+    Forward: {x: -0.2896, y: 0, z: -0.9572}
+  - Position: {x: 1360.13, y: 0.16, z: -630.82}
+    Forward: {x: 0.2896, y: 0, z: 0.9572}
+  - Position: {x: 1360.13, y: 0.16, z: -634.74}
+    Forward: {x: 0.7663, y: 0, z: 0.6425}
+  - Position: {x: 1364.28, y: 0.16, z: -631.26}
+    Forward: {x: -0.7663, y: 0, z: -0.6425}
+  - Position: {x: 1349.29, y: 0.15, z: -663}
+    Forward: {x: 0.234, y: 0, z: 0.9722}
+  - Position: {x: 1361.67, y: 0.16, z: -640.9}
+    Forward: {x: -0.2425, y: 0, z: 0.9701}
+  - Position: {x: 1322.71, y: 0.16, z: -726.65}
+    Forward: {x: 0.9746, y: 0, z: -0.2238}
+  - Position: {x: 1329.94, y: 0.16, z: -728.31}
+    Forward: {x: -0.9746, y: 0, z: 0.2238}
+  - Position: {x: 1272.3, y: 0.16, z: -832.22}
+    Forward: {x: 1, y: 0, z: -0.0014}
+  - Position: {x: 1382.92, y: 0.16, z: -648.92}
+    Forward: {x: -0.0071, y: 0, z: -1}
+  - Position: {x: 1382.87, y: 0.16, z: -655.96}
+    Forward: {x: 0.0071, y: 0, z: 1}
+  - Position: {x: 1426.64, y: 0.16, z: -557.33}
+    Forward: {x: 0, y: 0, z: -1}
+  - Position: {x: 1426.64, y: 0.16, z: -564.37}
+    Forward: {x: 0, y: 0, z: 1}
+  - Position: {x: 1436.2, y: 0.15, z: -549.41}
+    Forward: {x: -0.7701, y: 0, z: -0.638}
+  - Position: {x: 1395.69, y: 0.16, z: -646.22}
+    Forward: {x: 0.8652, y: 0, z: -0.5015}
+  - Position: {x: 1404.92, y: 0, z: -651.57}
+    Forward: {x: -0.8652, y: 0, z: 0.5015}
+  - Position: {x: 1405.01, y: 0.07, z: -653.18}
+    Forward: {x: -0.8012, y: 0, z: 0.5983}
+  - Position: {x: 1347.7, y: 0.15, z: -773.41}
+    Forward: {x: -0.3664, y: 0, z: 0.9305}
+  - Position: {x: 1315.65, y: 0.16, z: -832.28}
+    Forward: {x: -1, y: 0, z: 0.0014}
+  - Position: {x: 1446.18, y: 0.16, z: -583}
+    Forward: {x: 0.9999, y: 0, z: -0.0129}
+  - Position: {x: 1453.18, y: 0.16, z: -583.09}
+    Forward: {x: -0.9999, y: 0, z: 0.0129}
+  - Position: {x: 1405.55, y: 0.16, z: -695.98}
+    Forward: {x: -0.0126, y: 0, z: 0.9999}
+  - Position: {x: 1447.04, y: 0.16, z: -632.64}
+    Forward: {x: -0.1125, y: 0, z: -0.9937}
+  - Position: {x: 1446.14, y: 0.16, z: -640.59}
+    Forward: {x: 0.9999, y: 0, z: -0.0128}
+  - Position: {x: 1436.29, y: 0.15, z: -663}
+    Forward: {x: 0.4024, y: 0, z: 0.9155}
+  - Position: {x: 1453.18, y: 0.16, z: -640.68}
+    Forward: {x: -0.9999, y: 0, z: 0.0128}
+  - Position: {x: 1405.51, y: 0.16, z: -743.3}
+    Forward: {x: 0.6593, y: 0, z: -0.7519}
+  - Position: {x: 1350.88, y: 0.15, z: -860.41}
+    Forward: {x: -0.7815, y: 0, z: 0.624}
+  - Position: {x: 1434.7, y: 0.15, z: -776.59}
+    Forward: {x: -0.6593, y: 0, z: 0.7519}
