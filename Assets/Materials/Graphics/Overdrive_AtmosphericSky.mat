@@ -26,20 +26,20 @@ Material:
     m_Ints: []
     m_Floats:
     - _CloudOpacity: 0.28
-    - _Exposure: 0.985833
+    - _Exposure: 1.1162118
     - _HorizonPower: 2.6
     - _MoonSize: 0.028
-    - _NightFactor: 0.0016300976
+    - _NightFactor: 0
     - _SunGlowIntensity: 1.35
     - _SunSize: 0.024
     m_Colors:
-    - _CloudColor: {r: 1, g: 0.725797, b: 0.5786955, a: 1}
-    - _GroundColor: {r: 0.13323228, g: 0.1303535, b: 0.14272723, a: 1}
-    - _HorizonColor: {r: 0.89097106, g: 0.5855877, b: 0.4755479, a: 1}
+    - _CloudColor: {r: 1, g: 0.98276865, b: 0.9655373, a: 1}
+    - _GroundColor: {r: 0.24276866, g: 0.26276866, b: 0.28553733, a: 1}
+    - _HorizonColor: {r: 0.7378507, g: 0.85169405, b: 0.97, a: 1}
     - _MoonColor: {r: 0.78, g: 0.86, b: 1, a: 1}
-    - _MoonDirection: {r: -0.85359883, g: -0.37232015, b: 0.36434418, a: 0}
-    - _SunColor: {r: 1, g: 0.6044443, b: 0.36242408, a: 1}
-    - _SunDirection: {r: 0.85359883, g: 0.37232015, b: -0.36434418, a: 0}
-    - _ZenithColor: {r: 0.15125497, g: 0.29749006, b: 0.6012152, a: 1}
+    - _MoonDirection: {r: -0.71628594, g: -0.569253, b: 0.4035908, a: 0}
+    - _SunColor: {r: 1, g: 0.94830596, b: 0.8276866, a: 1}
+    - _SunDirection: {r: 0.71628594, g: 0.569253, b: -0.4035908, a: 0}
+    - _ZenithColor: {r: 0.17785071, g: 0.45231336, b: 0.86892533, a: 1}
   m_BuildTextureStacks: []
   m_AllowLocking: 1

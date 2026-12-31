@@ -145,11 +145,19 @@ namespace Overdrive.Map
             _active = visible;
             if (_beaconRoot != null) _beaconRoot.SetActive(visible);
             if (hudBadgeRoot != null) hudBadgeRoot.gameObject.SetActive(visible);
+            if (!visible && hudDistanceText != null) hudDistanceText.text = string.Empty;
         }
+
+        public void ForceRefreshVisibility() => RefreshFromWaypoint();
 
         private void LateUpdate()
         {
-            if (!_active || waypointManager == null || !waypointManager.HasWaypoint) return;
+            if (!_active || waypointManager == null || !waypointManager.HasWaypoint)
+            {
+                if (_beaconRoot != null && _beaconRoot.activeSelf) _beaconRoot.SetActive(false);
+                if (hudBadgeRoot != null && hudBadgeRoot.gameObject.activeSelf) hudBadgeRoot.gameObject.SetActive(false);
+                return;
+            }
             if (mainCamera == null) mainCamera = Camera.main;
 
             float dist = waypointManager.RemainingDistanceMeters;

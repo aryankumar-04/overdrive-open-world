@@ -2,6 +2,7 @@ using System;
 using System.Collections;
 using System.Collections.Generic;
 using UnityEngine;
+using Overdrive.Audio;
 using Overdrive.CameraSystem;
 using Overdrive.Car;
 using Overdrive.Input;
@@ -40,6 +41,7 @@ namespace Overdrive.UI
         [SerializeField] private MainMenuUI mainMenu;
         [SerializeField] private LoadingScreenUI loadingScreen;
         [SerializeField] private GtaPauseMenuUI pauseMenu;
+        [SerializeField] private MenuMusicPlayer menuMusic;
         [SerializeField] private GameObject[] gameplayHudObjects = Array.Empty<GameObject>();
 
         [Header("Startup Settings")]
@@ -65,6 +67,7 @@ namespace Overdrive.UI
             if (mainMenu == null) mainMenu = FindAnyObjectByType<MainMenuUI>();
             if (loadingScreen == null) loadingScreen = FindAnyObjectByType<LoadingScreenUI>();
             if (pauseMenu == null) pauseMenu = FindAnyObjectByType<GtaPauseMenuUI>();
+            if (menuMusic == null) menuMusic = MenuMusicPlayer.Instance != null ? MenuMusicPlayer.Instance : FindAnyObjectByType<MenuMusicPlayer>();
 
             if (car != null)
             {
@@ -100,6 +103,8 @@ namespace Overdrive.UI
 
             if (saveFirst && saveManager != null)
                 saveManager.TrySaveGame("main_menu");
+            if (saveFirst)
+                PlayerProfileManager.Instance?.SaveXpForce();
 
             if (saveManager != null)
             {
@@ -116,6 +121,8 @@ namespace Overdrive.UI
             if (loadingScreen != null) loadingScreen.Hide();
             if (pauseMenu != null && pauseMenu.IsOpen) pauseMenu.CloseForFlowChange();
             if (mainMenu != null) mainMenu.Show(saveManager != null && saveManager.HasValidSave);
+            if (menuMusic == null) menuMusic = MenuMusicPlayer.Instance != null ? MenuMusicPlayer.Instance : FindAnyObjectByType<MenuMusicPlayer>();
+            if (menuMusic != null) menuMusic.FadeIn();
         }
 
         public void StartContinueGame()
@@ -138,7 +145,12 @@ namespace Overdrive.UI
         public void QuitGame()
         {
             if (saveManager != null && CurrentState == GameFlowState.Playing)
+            {
                 saveManager.TrySaveGame("quit");
+                saveManager.AutoSaveEnabled = false;
+            }
+            if (settings != null) settings.Save();
+            PlayerProfileManager.Instance?.SaveXpForce();
             Time.timeScale = 1f;
             AudioListener.pause = false;
 #if UNITY_EDITOR
@@ -165,6 +177,8 @@ namespace Overdrive.UI
             SetHudVisible(false);
             if (mainMenu != null) mainMenu.Hide();
             if (pauseMenu != null && pauseMenu.IsOpen) pauseMenu.CloseForFlowChange();
+            if (menuMusic == null) menuMusic = MenuMusicPlayer.Instance != null ? MenuMusicPlayer.Instance : FindAnyObjectByType<MenuMusicPlayer>();
+            if (menuMusic != null) menuMusic.FadeOut();
 
             if (loadingScreen != null)
                 loadingScreen.Show(isContinue ? "RESUMING DRIVE" : "STARTING NEW GAME", "Preparing open world...");
@@ -247,8 +261,13 @@ namespace Overdrive.UI
                 }
                 if (waypointManager != null)
                 {
-                    if (saveData.hasWaypoint)
-                        waypointManager.SetWaypoint(new Vector2(saveData.waypointX, saveData.waypointZ));
+                    var wp = new Vector2(saveData.waypointX, saveData.waypointZ);
+                    bool validWp = saveData.hasWaypoint
+                        && !float.IsNaN(wp.x) && !float.IsInfinity(wp.x)
+                        && !float.IsNaN(wp.y) && !float.IsInfinity(wp.y)
+                        && wp.sqrMagnitude > 0.01f;
+                    if (validWp)
+                        waypointManager.SetWaypoint(wp);
                     else
                         waypointManager.RemoveWaypoint();
                 }
@@ -306,6 +325,7 @@ namespace Overdrive.UI
             AudioListener.pause = true;
             if (inputReader != null) inputReader.SetGameplayBlocked(true);
             if (loadingScreen != null) loadingScreen.ShowError(errorMessage);
+            if (menuMusic != null) menuMusic.FadeIn();
             _loadRoutine = null;
         }
 
@@ -314,8 +334,15 @@ namespace Overdrive.UI
             if (gameplayHudObjects == null) return;
             for (int i = 0; i < gameplayHudObjects.Length; i++)
             {
-                if (gameplayHudObjects[i] != null)
-                    gameplayHudObjects[i].SetActive(visible);
+                var go = gameplayHudObjects[i];
+                if (go == null) continue;
+                // BeaconHudBadge visibility is owned exclusively by WaypointBeacon3D (never force it on without a waypoint!)
+                if (visible && go.name == "BeaconHudBadge" && (waypointManager == null || !waypointManager.HasWaypoint))
+                {
+                    go.SetActive(false);
+                    continue;
+                }
+                go.SetActive(visible);
             }
         }
 

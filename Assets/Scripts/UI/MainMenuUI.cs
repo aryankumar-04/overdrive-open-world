@@ -1,300 +1,339 @@
 using UnityEngine;
+using UnityEngine.EventSystems;
 using UnityEngine.InputSystem;
 using UnityEngine.UI;
-using TMPro;
 using Overdrive.Audio;
+using Overdrive.Settings;
 
 namespace Overdrive.UI
 {
     /// <summary>
-    /// GTA V-inspired opaque dark-grey startup menu matching GtaPauseMenuUI's exact theme.
-    /// Options: Continue, New Game, Settings (reuses pause menu), Controls (reuses pause menu), Quit.
-    /// Supports both keyboard (Up/Down/W/S, Enter, Backspace/Esc) and mouse.
+    /// Redesigned OVERDRIVE Main Menu matching DESIGN.md & menu.png:
+    /// - Full-screen garage background (background.png, scaled without stretching)
+    /// - Display-only 3D red Audi RS6 Avant rotating 360 deg horizontally on drag
+    /// - Top bar: Profile panel, Currency panel, OVERDRIVE wordmark, Gear button (opens Settings)
+    /// - Bottom center: CONTROLS (cyan), NEW GAME (pink), CONTINUE (yellow, default focus)
+    /// - Settings window (match settings.png), Controls window, Rename popup, Confirm popup
     /// </summary>
     public class MainMenuUI : MonoBehaviour
     {
-        [Header("References")]
+        [Header("Core References")]
         [SerializeField] private GameFlowManager gameFlow;
-        [SerializeField] private GtaPauseMenuUI pauseMenu;
+        [SerializeField] private SettingsManager settings;
         [SerializeField] private UISoundPlayer uiSound;
+        [SerializeField] private GarageCarDisplay garageCar;
 
-        [Header("Root & Transitions")]
+        [Header("Root & Backdrop")]
         [SerializeField] private GameObject rootPanel;
         [SerializeField] private CanvasGroup rootCanvasGroup;
+        [SerializeField] private BackdropBlurOverlay backdropBlur;
         [SerializeField] private float fadeSpeed = 10f;
 
-        [Header("Menu Rows (0=Continue, 1=NewGame, 2=Settings, 3=Controls, 4=Quit)")]
-        [SerializeField] private Button[] optionButtons = new Button[5];
-        [SerializeField] private Image[] optionBgs = new Image[5];
-        [SerializeField] private Image[] optionAccents = new Image[5];
-        [SerializeField] private TMP_Text[] optionLabels = new TMP_Text[5];
+        [Header("Top Bar")]
+        [SerializeField] private TopBarController topBar;
+        [SerializeField] private Button gearButton;
 
-        [Header("Right Info Panel")]
-        [SerializeField] private TMP_Text infoTitleText;
-        [SerializeField] private TMP_Text infoBodyText;
+        [Header("Bottom Menu Buttons")]
+        [SerializeField] private GameObject bottomButtonsGroup;
+        [SerializeField] private Button controlsButton;
+        [SerializeField] private Button newGameButton;
+        [SerializeField] private Button continueButton;
 
-        [Header("Replace Save Confirmation")]
-        [SerializeField] private GameObject confirmPanel;
-        [SerializeField] private TMP_Text confirmPromptText;
-        [SerializeField] private Button confirmYesButton;
-        [SerializeField] private Button confirmCancelButton;
-        [SerializeField] private Image confirmYesBg;
-        [SerializeField] private Image confirmCancelBg;
+        [Header("Settings Window")]
+        [SerializeField] private GameObject settingsWindow;
+        [SerializeField] private Button settingsCloseButton;
+        [SerializeField] private SettingsCardsController settingsCards;
+        [SerializeField] private Button settingsResetButton;
+        [SerializeField] private Button settingsQuitButton;
 
-        [Header("Bottom Key Hints")]
-        [SerializeField] private TMP_Text keyHintsText;
-
-        [Header("Colors")]
-        [SerializeField] private Color rowIdleBg = new Color(0.118f, 0.128f, 0.153f, 1f);
-        [SerializeField] private Color rowSelectedBg = new Color(0.22f, 0.25f, 0.31f, 1f);
-        [SerializeField] private Color accentColor = new Color(0.90f, 0.23f, 0.21f, 1f);
-        [SerializeField] private Color textBright = new Color(0.96f, 0.97f, 0.99f, 1f);
-        [SerializeField] private Color textMuted = new Color(0.64f, 0.68f, 0.75f, 1f);
-        [SerializeField] private Color textDisabled = new Color(0.36f, 0.39f, 0.44f, 1f);
+        [Header("Sub-Windows & Popups")]
+        [SerializeField] private ControlsWindowUI controlsWindow;
+        [SerializeField] private UIConfirmPopup confirmPopup;
+        [SerializeField] private ProfileRenamePopup renamePopup;
 
         private bool _hasSave;
-        private int _selectedIndex;
-        private bool _inConfirm;
-        private int _confirmChoice = 1; // default Cancel
-        private bool _showingSubmenu;
         private bool _visible;
+        private bool _settingsOpen;
+        private int _settingsOpenedFrame = -1;
 
         private void Awake()
         {
             if (gameFlow == null) gameFlow = FindAnyObjectByType<GameFlowManager>();
-            if (pauseMenu == null) pauseMenu = FindAnyObjectByType<GtaPauseMenuUI>();
+            if (settings == null) settings = FindAnyObjectByType<SettingsManager>();
             if (uiSound == null) uiSound = FindAnyObjectByType<UISoundPlayer>();
 
-            for (int i = 0; i < optionButtons.Length; i++)
-            {
-                if (optionButtons[i] == null) continue;
-                int idx = i;
-                optionButtons[i].onClick.AddListener(() =>
-                {
-                    if (idx == 0 && !_hasSave) return;
-                    _selectedIndex = idx;
-                    ActivateSelected();
-                });
-            }
+            if (controlsButton != null) controlsButton.onClick.AddListener(OpenControls);
+            if (newGameButton != null) newGameButton.onClick.AddListener(HandleNewGameClicked);
+            if (continueButton != null) continueButton.onClick.AddListener(HandleContinueClicked);
+            if (gearButton != null) gearButton.onClick.AddListener(OpenSettings);
 
-            if (confirmYesButton != null)
-                confirmYesButton.onClick.AddListener(ConfirmNewGame);
-            if (confirmCancelButton != null)
-                confirmCancelButton.onClick.AddListener(CancelConfirm);
+            if (settingsCloseButton != null) settingsCloseButton.onClick.AddListener(CloseSettings);
+            if (settingsResetButton != null) settingsResetButton.onClick.AddListener(HandleResetSettingsClicked);
+            if (settingsQuitButton != null) settingsQuitButton.onClick.AddListener(HandleQuitClicked);
 
-            if (confirmPanel != null) confirmPanel.SetActive(false);
+            if (settingsWindow != null) settingsWindow.SetActive(false);
+            if (backdropBlur != null) backdropBlur.Hide();
         }
 
         public void Show(bool hasValidSave)
         {
             _hasSave = hasValidSave;
-            _inConfirm = false;
-            _showingSubmenu = false;
-            _selectedIndex = hasValidSave ? 0 : 1;
             _visible = true;
+            _settingsOpen = false;
 
             if (rootPanel != null) rootPanel.SetActive(true);
             if (rootCanvasGroup != null) rootCanvasGroup.alpha = 0f;
-            if (confirmPanel != null) confirmPanel.SetActive(false);
+            if (settingsWindow != null) settingsWindow.SetActive(false);
+            if (controlsWindow != null && controlsWindow.IsOpen) controlsWindow.Close();
+            if (confirmPopup != null && confirmPopup.IsOpen) confirmPopup.Close();
+            if (renamePopup != null && renamePopup.IsOpen) renamePopup.Close();
+            if (backdropBlur != null) backdropBlur.Hide();
 
-            if (optionButtons.Length > 0 && optionButtons[0] != null)
-                optionButtons[0].interactable = _hasSave;
+            if (bottomButtonsGroup != null) bottomButtonsGroup.SetActive(true);
+            if (continueButton != null) continueButton.interactable = _hasSave;
+            if (controlsButton != null) controlsButton.interactable = true;
+            if (newGameButton != null) newGameButton.interactable = true;
 
-            RefreshVisuals();
+            if (topBar != null)
+            {
+                topBar.SetGearVisible(true);
+                topBar.SetInteractive(true, true);
+                topBar.RefreshWithXpAnimation();
+            }
+
+            if (garageCar != null)
+                garageCar.SetActive(true, dragAllowed: true);
+
+            FocusDefaultButton();
         }
 
         public void Hide()
         {
             _visible = false;
-            _showingSubmenu = false;
-            _inConfirm = false;
+            _settingsOpen = false;
+            if (settingsWindow != null) settingsWindow.SetActive(false);
+            if (controlsWindow != null && controlsWindow.IsOpen) controlsWindow.Close();
+            if (confirmPopup != null && confirmPopup.IsOpen) confirmPopup.Close();
+            if (renamePopup != null && renamePopup.IsOpen) renamePopup.Close();
+            if (backdropBlur != null) backdropBlur.Hide();
+            if (garageCar != null) garageCar.SetActive(false, dragAllowed: false);
             if (rootPanel != null) rootPanel.SetActive(false);
         }
 
-        public void OnSubmenuClosed()
+        private void FocusDefaultButton()
         {
-            _showingSubmenu = false;
-            if (_visible && rootPanel != null) rootPanel.SetActive(true);
-            RefreshVisuals();
+            if (EventSystem.current == null) return;
+            GameObject target = (_hasSave && continueButton != null)
+                ? continueButton.gameObject
+                : (newGameButton != null ? newGameButton.gameObject : null);
+            if (target != null)
+                EventSystem.current.SetSelectedGameObject(target);
         }
 
         private void Update()
         {
-            if (!_visible || _showingSubmenu) return;
+            if (!_visible) return;
 
             if (rootCanvasGroup != null && rootCanvasGroup.alpha < 1f)
                 rootCanvasGroup.alpha = Mathf.MoveTowards(rootCanvasGroup.alpha, 1f, fadeSpeed * Time.unscaledDeltaTime);
 
+            // Sync garage drag blocking whenever any modal window/popup is open
+            bool modalOpen = _settingsOpen
+                || (controlsWindow != null && controlsWindow.IsOpen)
+                || (confirmPopup != null && confirmPopup.IsOpen)
+                || (renamePopup != null && renamePopup.IsOpen);
+
+            if (garageCar != null)
+                garageCar.SetDragAllowed(!modalOpen);
+
+            if (bottomButtonsGroup != null)
+            {
+                bool showBottom = !modalOpen;
+                if (bottomButtonsGroup.activeSelf != showBottom)
+                    bottomButtonsGroup.SetActive(showBottom);
+            }
+
+            if (backdropBlur != null && !modalOpen && backdropBlur.gameObject.activeSelf)
+                backdropBlur.Hide();
+
+            if (!_settingsOpen) return;
+            if (Time.frameCount == _settingsOpenedFrame) return;
+
+            // Popups handle their own Esc first
+            if ((confirmPopup != null && confirmPopup.IsOpen) ||
+                (renamePopup != null && renamePopup.IsOpen) ||
+                (controlsWindow != null && controlsWindow.IsOpen))
+                return;
+
             var kb = Keyboard.current;
-            if (kb == null) return;
+            if (kb != null && (kb.escapeKey.wasPressedThisFrame || kb.backspaceKey.wasPressedThisFrame))
+                CloseSettings();
+        }
 
-            bool up = kb.upArrowKey.wasPressedThisFrame || kb.wKey.wasPressedThisFrame;
-            bool down = kb.downArrowKey.wasPressedThisFrame || kb.sKey.wasPressedThisFrame;
-            bool left = kb.leftArrowKey.wasPressedThisFrame || kb.aKey.wasPressedThisFrame;
-            bool right = kb.rightArrowKey.wasPressedThisFrame || kb.dKey.wasPressedThisFrame;
-            bool enter = kb.enterKey.wasPressedThisFrame || kb.numpadEnterKey.wasPressedThisFrame;
-            bool back = kb.backspaceKey.wasPressedThisFrame || kb.escapeKey.wasPressedThisFrame;
+        private void HandleContinueClicked()
+        {
+            if (!_hasSave || gameFlow == null) return;
+            gameFlow.StartContinueGame();
+        }
 
-            if (_inConfirm)
+        private void HandleNewGameClicked()
+        {
+            if (_hasSave && confirmPopup != null)
             {
-                if (left || right || up || down)
+                ShowBackdrop();
+                confirmPopup.Open(
+                    "NEW GAME",
+                    "START A NEW GAME?\nYOUR SAVED POSITION AND WAYPOINT WILL BE REPLACED.\nSETTINGS AND PROFILE WILL BE KEPT.",
+                    "NEW GAME",
+                    "CANCEL",
+                    onConfirm: () => { if (gameFlow != null) gameFlow.StartNewGame(); },
+                    onCancel: () => { HideBackdropIfNoModal(); FocusDefaultButton(); });
+            }
+            else if (gameFlow != null)
+            {
+                gameFlow.StartNewGame();
+            }
+        }
+
+        public void OpenSettings()
+        {
+            if (_settingsOpen) return;
+            _settingsOpen = true;
+            _settingsOpenedFrame = Time.frameCount;
+
+            ShowBackdrop();
+            if (bottomButtonsGroup != null) bottomButtonsGroup.SetActive(false);
+            if (garageCar != null) garageCar.SetDragAllowed(false);
+
+            if (settingsWindow != null)
+            {
+                settingsWindow.SetActive(true);
+                settingsWindow.transform.SetAsLastSibling();
+            }
+            if (settingsCards != null) settingsCards.SyncFromSettings();
+
+            if (EventSystem.current != null && settingsCloseButton != null)
+                EventSystem.current.SetSelectedGameObject(settingsCloseButton.gameObject);
+        }
+
+        public void CloseSettings()
+        {
+            if (!_settingsOpen) return;
+            _settingsOpen = false;
+            if (settingsWindow != null) settingsWindow.SetActive(false);
+            HideBackdropIfNoModal();
+            if (bottomButtonsGroup != null) bottomButtonsGroup.SetActive(true);
+            if (garageCar != null) garageCar.SetDragAllowed(true);
+            FocusDefaultButton();
+        }
+
+        public void OpenControls()
+        {
+            if (controlsWindow == null) return;
+            ShowBackdrop();
+            if (bottomButtonsGroup != null) bottomButtonsGroup.SetActive(false);
+            if (garageCar != null) garageCar.SetDragAllowed(false);
+
+            controlsWindow.Open(() =>
+            {
+                HideBackdropIfNoModal();
+                if (!_settingsOpen)
                 {
-                    _confirmChoice = 1 - _confirmChoice;
-                    PlayClick();
-                    RefreshVisuals();
+                    if (bottomButtonsGroup != null) bottomButtonsGroup.SetActive(true);
+                    if (garageCar != null) garageCar.SetDragAllowed(true);
+                    FocusDefaultButton();
                 }
-                else if (enter)
-                {
-                    if (_confirmChoice == 0) ConfirmNewGame();
-                    else CancelConfirm();
-                }
-                else if (back)
-                {
-                    CancelConfirm();
-                }
+            });
+        }
+
+        private void HandleResetSettingsClicked()
+        {
+            if (confirmPopup == null)
+            {
+                settings?.ResetSettingsToDefault();
+                settingsCards?.SyncFromSettings();
                 return;
             }
 
-            if (up) MoveSelection(-1);
-            else if (down) MoveSelection(+1);
-            else if (enter) ActivateSelected();
+            confirmPopup.Open(
+                "RESET SETTINGS",
+                "RESET GRAPHICS, AUDIO, AND TIME OF DAY TO DEFAULTS?\nYOUR NAME, ID, XP, AND CAR SAVE WILL BE KEPT.",
+                "RESET",
+                "CANCEL",
+                onConfirm: () =>
+                {
+                    settings?.ResetSettingsToDefault();
+                    settingsCards?.SyncFromSettings();
+                });
         }
 
-        private void MoveSelection(int dir)
+        private void HandleQuitClicked()
         {
-            int next = _selectedIndex;
-            for (int tries = 0; tries < 5; tries++)
+            if (confirmPopup == null)
             {
-                next = (next + dir + 5) % 5;
-                if (next == 0 && !_hasSave) continue;
-                break;
-            }
-            if (next != _selectedIndex)
-            {
-                _selectedIndex = next;
-                PlayClick();
-                RefreshVisuals();
-            }
-        }
-
-        private void ActivateSelected()
-        {
-            PlayClick();
-            switch (_selectedIndex)
-            {
-                case 0: // Continue
-                    if (_hasSave && gameFlow != null) gameFlow.StartContinueGame();
-                    break;
-                case 1: // New Game
-                    if (_hasSave)
-                    {
-                        _inConfirm = true;
-                        _confirmChoice = 1;
-                        RefreshVisuals();
-                    }
-                    else if (gameFlow != null)
-                    {
-                        gameFlow.StartNewGame();
-                    }
-                    break;
-                case 2: // Settings (reuse pause menu)
-                    if (pauseMenu != null)
-                    {
-                        _showingSubmenu = true;
-                        if (rootPanel != null) rootPanel.SetActive(false);
-                        pauseMenu.OpenFromMainMenu(PauseTab.Settings, OnSubmenuClosed);
-                    }
-                    break;
-                case 3: // Controls (reuse pause menu)
-                    if (pauseMenu != null)
-                    {
-                        _showingSubmenu = true;
-                        if (rootPanel != null) rootPanel.SetActive(false);
-                        pauseMenu.OpenFromMainMenu(PauseTab.Controls, OnSubmenuClosed);
-                    }
-                    break;
-                case 4: // Quit
-                    if (gameFlow != null) gameFlow.QuitGame();
-                    break;
-            }
-        }
-
-        private void ConfirmNewGame()
-        {
-            PlayClick();
-            _inConfirm = false;
-            if (gameFlow != null) gameFlow.StartNewGame();
-        }
-
-        private void CancelConfirm()
-        {
-            PlayClick();
-            _inConfirm = false;
-            RefreshVisuals();
-        }
-
-        private void RefreshVisuals()
-        {
-            for (int i = 0; i < optionButtons.Length; i++)
-            {
-                bool disabled = (i == 0 && !_hasSave);
-                bool selected = !_inConfirm && i == _selectedIndex && !disabled;
-
-                if (optionBgs.Length > i && optionBgs[i] != null)
-                    optionBgs[i].color = selected ? rowSelectedBg : rowIdleBg;
-                if (optionAccents.Length > i && optionAccents[i] != null)
-                    optionAccents[i].color = selected ? accentColor : new Color(1f, 1f, 1f, 0f);
-                if (optionLabels.Length > i && optionLabels[i] != null)
-                    optionLabels[i].color = disabled ? textDisabled : (selected ? textBright : textMuted);
-            }
-
-            if (confirmPanel != null) confirmPanel.SetActive(_inConfirm);
-            if (_inConfirm)
-            {
-                if (infoTitleText != null) infoTitleText.text = "NEW GAME";
-                if (infoBodyText != null) infoBodyText.text = string.Empty;
-                if (confirmPromptText != null)
-                    confirmPromptText.text = "Are you sure?\n\nStarting a new game will replace your saved position, time of day, and waypoint.\nYour graphics and audio settings will be kept.";
-                if (confirmYesBg != null) confirmYesBg.color = _confirmChoice == 0 ? accentColor : rowIdleBg;
-                if (confirmCancelBg != null) confirmCancelBg.color = _confirmChoice == 1 ? rowSelectedBg : rowIdleBg;
-                if (keyHintsText != null) keyHintsText.text = "← / →: Choose    •    Enter: Confirm    •    Backspace / Esc: Cancel";
+                settings?.Save();
+                gameFlow?.QuitGame();
                 return;
             }
 
-            if (keyHintsText != null)
-                keyHintsText.text = "↑ / ↓: Select    •    Enter: Confirm    •    Mouse: Click";
+            confirmPopup.OpenQuitConfirm(
+                "ARE YOU SURE YOU WANT TO QUIT OVERDRIVE?",
+                saveAndQuit: () => gameFlow?.QuitGame());
+        }
 
-            switch (_selectedIndex)
+        private void ShowBackdrop()
+        {
+            if (backdropBlur != null)
             {
-                case 0:
-                    SetInfo("CONTINUE", _hasSave
-                        ? "Resume driving from your last saved position, direction, time of day, and waypoint."
-                        : "No save found yet. Start a New Game to begin.");
-                    break;
-                case 1:
-                    SetInfo("NEW GAME", "Start at the city center at 07:00 in Auto Cycle with no active waypoint. Your settings are kept.");
-                    break;
-                case 2:
-                    SetInfo("SETTINGS", "Configure Graphics presets, Audio volume levels, Time of Day, and Road Surface.");
-                    break;
-                case 3:
-                    SetInfo("CONTROLS", "View all Driving, Camera, Car, and Menu keyboard bindings.");
-                    break;
-                case 4:
-                    SetInfo("QUIT", "Exit Overdrive.");
-                    break;
+                backdropBlur.transform.SetSiblingIndex(Mathf.Max(0, GetModalBaseSiblingIndex()));
+                backdropBlur.Show(captureBlur: true);
             }
         }
 
-        private void SetInfo(string title, string body)
+        private void HideBackdropIfNoModal()
         {
-            if (infoTitleText != null) infoTitleText.text = title;
-            if (infoBodyText != null) infoBodyText.text = body;
+            bool any = _settingsOpen
+                || (controlsWindow != null && controlsWindow.IsOpen)
+                || (confirmPopup != null && confirmPopup.IsOpen)
+                || (renamePopup != null && renamePopup.IsOpen);
+            if (!any && backdropBlur != null) backdropBlur.Hide();
         }
 
-        private void PlayClick()
+        private int GetModalBaseSiblingIndex()
         {
-            if (uiSound != null) uiSound.PlayClick();
+            if (bottomButtonsGroup != null) return bottomButtonsGroup.transform.GetSiblingIndex() + 1;
+            return 2;
+        }
+
+        public void Bind(
+            GameFlowManager flow, SettingsManager sm, UISoundPlayer snd, GarageCarDisplay carDisp,
+            GameObject root, CanvasGroup cg, BackdropBlurOverlay blur,
+            TopBarController bar, Button gear,
+            GameObject bottomGrp, Button ctrlBtn, Button newBtn, Button contBtn,
+            GameObject setWin, Button setClose, SettingsCardsController setCards, Button setReset, Button setQuit,
+            ControlsWindowUI ctrlWin, UIConfirmPopup confirm, ProfileRenamePopup rename)
+        {
+            gameFlow = flow;
+            settings = sm;
+            uiSound = snd;
+            garageCar = carDisp;
+            rootPanel = root;
+            rootCanvasGroup = cg;
+            backdropBlur = blur;
+            topBar = bar;
+            gearButton = gear;
+            bottomButtonsGroup = bottomGrp;
+            controlsButton = ctrlBtn;
+            newGameButton = newBtn;
+            continueButton = contBtn;
+            settingsWindow = setWin;
+            settingsCloseButton = setClose;
+            settingsCards = setCards;
+            settingsResetButton = setReset;
+            settingsQuitButton = setQuit;
+            controlsWindow = ctrlWin;
+            confirmPopup = confirm;
+            renamePopup = rename;
         }
     }
 }
