@@ -21,3 +21,23 @@ All assets used in Overdrive are tracked here with their title, author, source l
 - **Source:** https://sketchfab.com/3d-models/drive-for-speed-map-69235d34307f4df894492f13d8dded93
 - **Licence:** **CC-BY-NC-ND-4.0** (`http://creativecommons.org/licenses/by-nc-nd/4.0/`) — NonCommercial, **NoDerivatives**.
 - **Status:** **NOT integrated yet (pending licence decision before Phase 4).** Do not publicly distribute modified/split versions under ND.
+
+---
+
+## Fonts
+
+### UI Display Font — `Assets/UI/Fonts/TitanOne/TitanOne-Regular.ttf`
+- **Title:** Titan One
+- **Author:** Rodrigo Fuenzalida (`https://github.com/google/fonts/tree/main/ofl/titanone`)
+- **Source:** https://fonts.google.com/specimen/Titan+One
+- **Licence:** SIL Open Font License 1.1 (`Assets/UI/Fonts/TitanOne/OFL.txt`) — free to use, modify, and bundle in commercial and non-commercial games with licence notice included.
+
+---
+
+## Audio
+
+### Menu & Pause Music — `Assets/Audio/music.wav`
+- **Title:** Menu Music (`music.wav`)
+- **Author / Source:** source: to be filled
+- **Licence:** to be verified before public release
+

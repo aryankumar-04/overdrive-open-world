@@ -122,6 +122,10 @@ namespace Overdrive.Settings
                 if (File.Exists(path)) File.Delete(path);
                 File.Move(tmp, path);
 
+                // Never treat a default (0, 0) coordinate as a valid saved waypoint
+                if (data.hasWaypoint && new Vector2(data.waypointX, data.waypointZ).sqrMagnitude <= 0.01f)
+                    data.hasWaypoint = false;
+
                 CachedSave = data;
                 HasValidSave = true;
                 _autoSaveTimer = 0f;
@@ -153,6 +157,10 @@ namespace Overdrive.Settings
                     Debug.LogWarning("[Overdrive] Existing save file was damaged or invalid; Continue disabled safely.");
                     return false;
                 }
+
+                // Never treat a default (0, 0) coordinate as a valid saved waypoint
+                if (data.hasWaypoint && new Vector2(data.waypointX, data.waypointZ).sqrMagnitude <= 0.01f)
+                    data.hasWaypoint = false;
 
                 CachedSave = data;
                 HasValidSave = true;

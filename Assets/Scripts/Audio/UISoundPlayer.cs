@@ -27,6 +27,8 @@ namespace Overdrive.Audio
 
             foreach (var btn in FindObjectsByType<Button>(FindObjectsInactive.Include))
             {
+                // OverdriveUIButton invokes PlayClick() itself; skip to prevent double clicks.
+                if (btn.GetComponent<Overdrive.UI.OverdriveUIButton>() != null) continue;
                 btn.onClick.AddListener(PlayClick);
             }
         }

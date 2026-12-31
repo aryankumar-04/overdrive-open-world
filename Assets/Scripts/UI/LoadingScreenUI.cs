@@ -35,7 +35,7 @@ namespace Overdrive.UI
             "TIP: Hold F to flash your high beams, or press L to toggle headlights.",
             "TIP: Hold Space for the handbrake when entering tight city corners.",
             "TIP: Press R anytime to reset your car cleanly back onto the nearest road.",
-            "TIP: Press Esc to open the pause menu and switch between Day, Night, Dry, or Wet roads.",
+            "TIP: Press Esc to open the pause menu and switch between Auto Cycle, Day, or Night.",
             "TIP: Your progress saves automatically every 30 seconds while safely on the road.",
             "TIP: Press F3 to toggle the live FPS and frame-time counter during gameplay."
         };

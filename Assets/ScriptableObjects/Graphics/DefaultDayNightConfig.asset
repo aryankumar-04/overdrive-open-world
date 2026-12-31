@@ -22,18 +22,18 @@ MonoBehaviour:
     serializedVersion: 2
     key0: {r: 0.32, g: 0.46, b: 0.82, a: 1}
     key1: {r: 0.34, g: 0.48, b: 0.8, a: 1}
-    key2: {r: 1, g: 0.54, b: 0.3, a: 0}
-    key3: {r: 1, g: 0.9, b: 0.76, a: 0}
-    key4: {r: 1, g: 0.96, b: 0.9, a: 0}
-    key5: {r: 1, g: 0.78, b: 0.52, a: 0}
-    key6: {r: 1, g: 0.46, b: 0.22, a: 0}
+    key2: {r: 1, g: 0.72, b: 0.52, a: 0}
+    key3: {r: 1, g: 0.94, b: 0.84, a: 0}
+    key4: {r: 1, g: 0.98, b: 0.94, a: 0}
+    key5: {r: 1, g: 0.92, b: 0.78, a: 0}
+    key6: {r: 1, g: 0.48, b: 0.24, a: 0}
     key7: {r: 0.32, g: 0.46, b: 0.82, a: 0}
     ctime0: 0
-    ctime1: 14418
-    ctime2: 17039
-    ctime3: 22282
+    ctime1: 13762
+    ctime2: 16384
+    ctime3: 19005
     ctime4: 32768
-    ctime5: 45219
+    ctime5: 42598
     ctime6: 49151
     ctime7: 55049
     atime0: 0
@@ -61,28 +61,28 @@ MonoBehaviour:
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.21
+      time: 0.2
       value: 0.14
-      inSlope: 3.8749993
-      outSlope: 3.8749993
+      inSlope: 7.100001
+      outSlope: 7.100001
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 0.25
-      value: 0.45
-      inSlope: 12.874997
-      outSlope: 12.874997
+      value: 0.85
+      inSlope: 15.225002
+      outSlope: 15.225002
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.3
-      value: 1.35
-      inSlope: 10.249998
-      outSlope: 10.249998
+      time: 0.29
+      value: 1.5
+      inSlope: 8.958334
+      outSlope: 8.958334
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
@@ -90,35 +90,35 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0.5
       value: 1.85
-      inSlope: 0.5921054
-      outSlope: 0.5921054
+      inSlope: 0.33333337
+      outSlope: 0.33333337
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
-      time: 0.69
-      value: 1.6
-      inSlope: -7.1578937
-      outSlope: -7.1578937
+      time: 0.65
+      value: 1.7
+      inSlope: -4.11111
+      outSlope: -4.11111
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 0.74
-      value: 0.95
-      inSlope: -13.799997
-      outSlope: -13.799997
+      value: 1.05
+      inSlope: -11.611108
+      outSlope: -11.611108
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 0.79
-      value: 0.22
-      inSlope: -8.099999
-      outSlope: -8.099999
+      value: 0.25
+      inSlope: -9.099998
+      outSlope: -9.099998
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
@@ -126,8 +126,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0.84
       value: 0.14
-      inSlope: -0.8000007
-      outSlope: -0.8000007
+      inSlope: -1.1000011
+      outSlope: -1.1000011
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
@@ -148,20 +148,20 @@ MonoBehaviour:
     serializedVersion: 2
     key0: {r: 0.015, g: 0.028, b: 0.075, a: 1}
     key1: {r: 0.035, g: 0.06, b: 0.145, a: 1}
-    key2: {r: 0.16, g: 0.28, b: 0.54, a: 0}
-    key3: {r: 0.12, g: 0.36, b: 0.82, a: 0}
-    key4: {r: 0.16, g: 0.34, b: 0.68, a: 0}
-    key5: {r: 0.19, g: 0.22, b: 0.48, a: 0}
-    key6: {r: 0.045, g: 0.055, b: 0.14, a: 0}
+    key2: {r: 0.18, g: 0.36, b: 0.68, a: 0}
+    key3: {r: 0.2, g: 0.48, b: 0.88, a: 0}
+    key4: {r: 0.12, g: 0.38, b: 0.84, a: 0}
+    key5: {r: 0.15, g: 0.4, b: 0.8, a: 0}
+    key6: {r: 0.22, g: 0.24, b: 0.5, a: 0}
     key7: {r: 0.015, g: 0.028, b: 0.075, a: 0}
     ctime0: 0
-    ctime1: 14418
-    ctime2: 17694
-    ctime3: 29491
-    ctime4: 43908
-    ctime5: 48496
-    ctime6: 52428
-    ctime7: 57671
+    ctime1: 13762
+    ctime2: 16384
+    ctime3: 19005
+    ctime4: 32768
+    ctime5: 42598
+    ctime6: 49151
+    ctime7: 55049
     atime0: 0
     atime1: 65535
     atime2: 0
@@ -178,20 +178,20 @@ MonoBehaviour:
     serializedVersion: 2
     key0: {r: 0.035, g: 0.055, b: 0.115, a: 1}
     key1: {r: 0.065, g: 0.09, b: 0.175, a: 1}
-    key2: {r: 0.95, g: 0.52, b: 0.34, a: 0}
-    key3: {r: 0.68, g: 0.82, b: 0.96, a: 0}
-    key4: {r: 0.92, g: 0.7, b: 0.48, a: 0}
-    key5: {r: 0.98, g: 0.44, b: 0.26, a: 0}
-    key6: {r: 0.26, g: 0.2, b: 0.36, a: 0}
+    key2: {r: 0.95, g: 0.72, b: 0.56, a: 0}
+    key3: {r: 0.76, g: 0.86, b: 0.97, a: 0}
+    key4: {r: 0.68, g: 0.83, b: 0.97, a: 0}
+    key5: {r: 0.76, g: 0.84, b: 0.94, a: 0}
+    key6: {r: 0.96, g: 0.46, b: 0.26, a: 0}
     key7: {r: 0.035, g: 0.055, b: 0.115, a: 0}
     ctime0: 0
-    ctime1: 14418
-    ctime2: 17694
-    ctime3: 29491
-    ctime4: 44564
-    ctime5: 48496
-    ctime6: 51773
-    ctime7: 56360
+    ctime1: 13762
+    ctime2: 16384
+    ctime3: 19005
+    ctime4: 32768
+    ctime5: 42598
+    ctime6: 49807
+    ctime7: 55049
     atime0: 0
     atime1: 65535
     atime2: 0
@@ -207,20 +207,20 @@ MonoBehaviour:
   SkyGroundColor:
     serializedVersion: 2
     key0: {r: 0.015, g: 0.018, b: 0.03, a: 1}
-    key1: {r: 0.1, g: 0.09, b: 0.1, a: 1}
+    key1: {r: 0.14, g: 0.14, b: 0.16, a: 1}
     key2: {r: 0.24, g: 0.26, b: 0.28, a: 0}
-    key3: {r: 0.24, g: 0.2, b: 0.18, a: 0}
-    key4: {r: 0.05, g: 0.05, b: 0.08, a: 0}
-    key5: {r: 0.015, g: 0.018, b: 0.03, a: 0}
-    key6: {r: 0, g: 0, b: 0, a: 0}
+    key3: {r: 0.25, g: 0.27, b: 0.3, a: 0}
+    key4: {r: 0.22, g: 0.18, b: 0.16, a: 0}
+    key5: {r: 0.05, g: 0.05, b: 0.08, a: 0}
+    key6: {r: 0.015, g: 0.018, b: 0.03, a: 0}
     key7: {r: 0, g: 0, b: 0, a: 0}
     ctime0: 0
     ctime1: 16384
-    ctime2: 32768
-    ctime3: 45875
-    ctime4: 52428
-    ctime5: 65535
-    ctime6: 0
+    ctime2: 19005
+    ctime3: 32768
+    ctime4: 48496
+    ctime5: 53083
+    ctime6: 65535
     ctime7: 0
     atime0: 0
     atime1: 65535
@@ -232,26 +232,26 @@ MonoBehaviour:
     atime7: 0
     m_Mode: 0
     m_ColorSpace: -1
-    m_NumColorKeys: 6
+    m_NumColorKeys: 7
     m_NumAlphaKeys: 2
   SkySunGlowColor:
     serializedVersion: 2
     key0: {r: 0.35, g: 0.48, b: 0.75, a: 1}
-    key1: {r: 1, g: 0.5, b: 0.22, a: 1}
-    key2: {r: 1, g: 0.94, b: 0.82, a: 0}
-    key3: {r: 1, g: 0.68, b: 0.34, a: 0}
-    key4: {r: 1, g: 0.42, b: 0.16, a: 0}
-    key5: {r: 0.35, g: 0.42, b: 0.7, a: 0}
-    key6: {r: 0.35, g: 0.48, b: 0.75, a: 0}
-    key7: {r: 0, g: 0, b: 0, a: 0}
+    key1: {r: 1, g: 0.68, b: 0.42, a: 1}
+    key2: {r: 1, g: 0.94, b: 0.8, a: 0}
+    key3: {r: 1, g: 0.97, b: 0.9, a: 0}
+    key4: {r: 1, g: 0.72, b: 0.38, a: 0}
+    key5: {r: 1, g: 0.42, b: 0.18, a: 0}
+    key6: {r: 0.35, g: 0.42, b: 0.7, a: 0}
+    key7: {r: 0.35, g: 0.48, b: 0.75, a: 0}
     ctime0: 0
     ctime1: 16384
-    ctime2: 32768
-    ctime3: 45875
-    ctime4: 49151
-    ctime5: 53739
-    ctime6: 65535
-    ctime7: 0
+    ctime2: 19005
+    ctime3: 32768
+    ctime4: 47185
+    ctime5: 51117
+    ctime6: 55049
+    ctime7: 65535
     atime0: 0
     atime1: 65535
     atime2: 0
@@ -262,26 +262,26 @@ MonoBehaviour:
     atime7: 0
     m_Mode: 0
     m_ColorSpace: -1
-    m_NumColorKeys: 7
+    m_NumColorKeys: 8
     m_NumAlphaKeys: 2
   CloudColor:
     serializedVersion: 2
     key0: {r: 0.08, g: 0.11, b: 0.19, a: 1}
-    key1: {r: 1, g: 0.66, b: 0.48, a: 1}
+    key1: {r: 1, g: 0.82, b: 0.68, a: 1}
     key2: {r: 1, g: 0.98, b: 0.96, a: 0}
-    key3: {r: 1, g: 0.82, b: 0.62, a: 0}
-    key4: {r: 0.95, g: 0.48, b: 0.38, a: 0}
-    key5: {r: 0.08, g: 0.11, b: 0.19, a: 0}
+    key3: {r: 1, g: 0.99, b: 0.98, a: 0}
+    key4: {r: 1, g: 0.84, b: 0.64, a: 0}
+    key5: {r: 0.95, g: 0.48, b: 0.38, a: 0}
     key6: {r: 0.08, g: 0.11, b: 0.19, a: 0}
-    key7: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0.08, g: 0.11, b: 0.19, a: 0}
     ctime0: 0
-    ctime1: 17039
-    ctime2: 32768
-    ctime3: 45875
-    ctime4: 49807
-    ctime5: 55049
-    ctime6: 65535
-    ctime7: 0
+    ctime1: 16384
+    ctime2: 19005
+    ctime3: 32768
+    ctime4: 47185
+    ctime5: 51117
+    ctime6: 55049
+    ctime7: 65535
     atime0: 0
     atime1: 65535
     atime2: 0
@@ -292,7 +292,7 @@ MonoBehaviour:
     atime7: 0
     m_Mode: 0
     m_ColorSpace: -1
-    m_NumColorKeys: 7
+    m_NumColorKeys: 8
     m_NumAlphaKeys: 2
   SkyExposure:
     serializedVersion: 2
@@ -300,44 +300,53 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0
       value: 0.85
-      inSlope: 0.41666654
-      outSlope: 0.41666654
+      inSlope: 0.5416667
+      outSlope: 0.5416667
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 0.24
-      value: 0.95
-      inSlope: 0.45833337
-      outSlope: 0.45833337
+      value: 0.98
+      inSlope: 1.2708337
+      outSlope: 1.2708337
+      tangentMode: 0
+      weightedMode: 0
+      inWeight: 0.33333334
+      outWeight: 0.33333334
+    - serializedVersion: 3
+      time: 0.29
+      value: 1.08
+      inSlope: 1.0476193
+      outSlope: 1.0476193
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 0.5
-      value: 1.08
-      inSlope: 0.30000007
-      outSlope: 0.30000007
+      value: 1.1
+      inSlope: -0.05238121
+      outSlope: -0.05238121
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 0.7
-      value: 1.1
-      inSlope: -0.88750046
-      outSlope: -0.88750046
+      value: 1.06
+      inSlope: -0.85
+      outSlope: -0.85
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
       outWeight: 0.33333334
     - serializedVersion: 3
       time: 0.78
-      value: 0.95
-      inSlope: -1.5624999
-      outSlope: -1.5624999
+      value: 0.94
+      inSlope: -1.3124993
+      outSlope: -1.3124993
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
@@ -345,8 +354,8 @@ MonoBehaviour:
     - serializedVersion: 3
       time: 0.86
       value: 0.85
-      inSlope: -0.62499946
-      outSlope: -0.62499946
+      inSlope: -0.5624995
+      outSlope: -0.5624995
       tangentMode: 0
       weightedMode: 0
       inWeight: 0.33333334
@@ -374,70 +383,70 @@ MonoBehaviour:
       tangentMode: 0
       weightedMode: 0
       inWeight: 0
-      outWeight: 0.33333334
+      outWeight: 0
     - serializedVersion: 3
       time: 0.21
       value: 1
-      inSlope: -7.5000005
-      outSlope: -7.5000005
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
+      inWeight: 0
+      outWeight: 0
     - serializedVersion: 3
-      time: 0.26
+      time: 0.25
       value: 0.25
-      inSlope: -10
-      outSlope: -10
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
+      inWeight: 0
+      outWeight: 0
     - serializedVersion: 3
-      time: 0.31
+      time: 0.285
       value: 0
-      inSlope: -2.4999995
-      outSlope: -2.4999995
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
+      inWeight: 0
+      outWeight: 0
     - serializedVersion: 3
-      time: 0.7
+      time: 0.715
       value: 0
-      inSlope: 1.7999996
-      outSlope: 1.7999996
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
+      inWeight: 0
+      outWeight: 0
     - serializedVersion: 3
-      time: 0.75
-      value: 0.18
-      inSlope: 8.499998
-      outSlope: 8.499998
+      time: 0.76
+      value: 0.22
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
+      inWeight: 0
+      outWeight: 0
     - serializedVersion: 3
-      time: 0.8
+      time: 0.81
       value: 0.85
-      inSlope: 8.199998
-      outSlope: 8.199998
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
+      inWeight: 0
+      outWeight: 0
     - serializedVersion: 3
       time: 0.85
       value: 1
-      inSlope: 1.4999994
-      outSlope: 1.4999994
+      inSlope: 0
+      outSlope: 0
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
-      outWeight: 0.33333334
+      inWeight: 0
+      outWeight: 0
     - serializedVersion: 3
       time: 1
       value: 1
@@ -445,7 +454,7 @@ MonoBehaviour:
       outSlope: 0
       tangentMode: 0
       weightedMode: 0
-      inWeight: 0.33333334
+      inWeight: 0
       outWeight: 0
     m_PreInfinity: 2
     m_PostInfinity: 2
@@ -453,21 +462,21 @@ MonoBehaviour:
   AmbientSkyColor:
     serializedVersion: 2
     key0: {r: 0.06, g: 0.09, b: 0.18, a: 1}
-    key1: {r: 0.32, g: 0.32, b: 0.48, a: 1}
-    key2: {r: 0.56, g: 0.7, b: 0.88, a: 0}
-    key3: {r: 0.48, g: 0.56, b: 0.76, a: 0}
-    key4: {r: 0.34, g: 0.28, b: 0.44, a: 0}
-    key5: {r: 0.06, g: 0.09, b: 0.18, a: 0}
+    key1: {r: 0.42, g: 0.48, b: 0.66, a: 1}
+    key2: {r: 0.56, g: 0.72, b: 0.92, a: 0}
+    key3: {r: 0.58, g: 0.72, b: 0.9, a: 0}
+    key4: {r: 0.5, g: 0.58, b: 0.78, a: 0}
+    key5: {r: 0.34, g: 0.28, b: 0.44, a: 0}
     key6: {r: 0.06, g: 0.09, b: 0.18, a: 0}
-    key7: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0.06, g: 0.09, b: 0.18, a: 0}
     ctime0: 0
     ctime1: 16384
-    ctime2: 32768
-    ctime3: 45875
-    ctime4: 49807
-    ctime5: 55049
-    ctime6: 65535
-    ctime7: 0
+    ctime2: 19005
+    ctime3: 32768
+    ctime4: 45875
+    ctime5: 50462
+    ctime6: 55049
+    ctime7: 65535
     atime0: 0
     atime1: 65535
     atime2: 0
@@ -478,26 +487,26 @@ MonoBehaviour:
     atime7: 0
     m_Mode: 0
     m_ColorSpace: -1
-    m_NumColorKeys: 7
+    m_NumColorKeys: 8
     m_NumAlphaKeys: 2
   AmbientEquatorColor:
     serializedVersion: 2
     key0: {r: 0.035, g: 0.045, b: 0.085, a: 1}
-    key1: {r: 0.55, g: 0.38, b: 0.32, a: 1}
-    key2: {r: 0.46, g: 0.5, b: 0.55, a: 0}
-    key3: {r: 0.56, g: 0.44, b: 0.36, a: 0}
-    key4: {r: 0.34, g: 0.22, b: 0.28, a: 0}
-    key5: {r: 0.035, g: 0.045, b: 0.085, a: 0}
+    key1: {r: 0.58, g: 0.52, b: 0.48, a: 1}
+    key2: {r: 0.5, g: 0.56, b: 0.64, a: 0}
+    key3: {r: 0.48, g: 0.52, b: 0.58, a: 0}
+    key4: {r: 0.56, g: 0.44, b: 0.36, a: 0}
+    key5: {r: 0.34, g: 0.22, b: 0.28, a: 0}
     key6: {r: 0.035, g: 0.045, b: 0.085, a: 0}
-    key7: {r: 0, g: 0, b: 0, a: 0}
+    key7: {r: 0.035, g: 0.045, b: 0.085, a: 0}
     ctime0: 0
-    ctime1: 17039
-    ctime2: 32768
-    ctime3: 45875
-    ctime4: 49807
-    ctime5: 55049
-    ctime6: 65535
-    ctime7: 0
+    ctime1: 16384
+    ctime2: 19005
+    ctime3: 32768
+    ctime4: 47185
+    ctime5: 51117
+    ctime6: 55049
+    ctime7: 65535
     atime0: 0
     atime1: 65535
     atime2: 0
@@ -508,14 +517,14 @@ MonoBehaviour:
     atime7: 0
     m_Mode: 0
     m_ColorSpace: -1
-    m_NumColorKeys: 7
+    m_NumColorKeys: 8
     m_NumAlphaKeys: 2
   AmbientGroundColor:
     serializedVersion: 2
     key0: {r: 0.02, g: 0.024, b: 0.04, a: 1}
-    key1: {r: 0.18, g: 0.16, b: 0.14, a: 1}
-    key2: {r: 0.24, g: 0.24, b: 0.22, a: 0}
-    key3: {r: 0.24, g: 0.2, b: 0.16, a: 0}
+    key1: {r: 0.22, g: 0.22, b: 0.22, a: 1}
+    key2: {r: 0.25, g: 0.25, b: 0.24, a: 0}
+    key3: {r: 0.22, g: 0.18, b: 0.15, a: 0}
     key4: {r: 0.02, g: 0.024, b: 0.04, a: 0}
     key5: {r: 0.02, g: 0.024, b: 0.04, a: 0}
     key6: {r: 0, g: 0, b: 0, a: 0}
@@ -523,7 +532,7 @@ MonoBehaviour:
     ctime0: 0
     ctime1: 18350
     ctime2: 32768
-    ctime3: 45875
+    ctime3: 47185
     ctime4: 55049
     ctime5: 65535
     ctime6: 0
@@ -543,21 +552,21 @@ MonoBehaviour:
   FogColor:
     serializedVersion: 2
     key0: {r: 0.032, g: 0.048, b: 0.095, a: 1}
-    key1: {r: 0.52, g: 0.4, b: 0.42, a: 1}
-    key2: {r: 0.68, g: 0.78, b: 0.9, a: 0}
+    key1: {r: 0.72, g: 0.68, b: 0.72, a: 1}
+    key2: {r: 0.7, g: 0.8, b: 0.92, a: 0}
     key3: {r: 0.66, g: 0.78, b: 0.92, a: 0}
-    key4: {r: 0.84, g: 0.7, b: 0.56, a: 0}
-    key5: {r: 0.76, g: 0.44, b: 0.34, a: 0}
-    key6: {r: 0.16, g: 0.15, b: 0.26, a: 0}
+    key4: {r: 0.74, g: 0.78, b: 0.82, a: 0}
+    key5: {r: 0.84, g: 0.64, b: 0.48, a: 0}
+    key6: {r: 0.24, g: 0.2, b: 0.34, a: 0}
     key7: {r: 0.032, g: 0.048, b: 0.095, a: 0}
     ctime0: 0
     ctime1: 16384
-    ctime2: 23593
-    ctime3: 34078
-    ctime4: 45219
-    ctime5: 49151
-    ctime6: 52428
-    ctime7: 57015
+    ctime2: 19005
+    ctime3: 32768
+    ctime4: 43253
+    ctime5: 48496
+    ctime6: 51773
+    ctime7: 56360
     atime0: 0
     atime1: 65535
     atime2: 0

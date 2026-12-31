@@ -13,6 +13,8 @@ namespace Overdrive.Input
         [Header("Input Actions Asset (optional — falls back to default bindings if unset)")]
         [SerializeField] private InputActionAsset inputActionsAsset;
 
+        public InputActionAsset InputActionsAsset => inputActionsAsset;
+
         [Header("Keyboard Smoothing")]
         [SerializeField] private float throttleRiseSpeed = 12f;
         [SerializeField] private float throttleFallSpeed = 15f;

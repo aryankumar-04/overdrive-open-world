@@ -86,125 +86,131 @@ namespace Overdrive.Lights
 
         public void PopulateDefaultCurves()
         {
-            // Normalized time helper: hour / 24f
-            // 0.00 = 00:00 Midnight | 0.25 = 06:00 Dawn | 0.50 = 12:00 Midday
-            // 0.70 = 16:48 Golden Hour | 0.75 = 18:00 Sunset | 0.80 = 19:12 Dusk | 1.00 = 24:00
+            // Unity Gradient supports MAX 8 color keys! Every gradient below uses <= 8 keys.
+            // 0.00 = 00:00 Midnight | 0.25 = 06:00 Sunrise | 0.292 = 07:00 Bright Crisp Morning
+            // 0.50 = 12:00 Noon | 0.65 = 15:35 Afternoon | 0.75 = 18:00 Evening/Sunset | 0.84 = 20:10 Night
             SunColor = MakeGrad(
                 (0.00f, new Color(0.32f, 0.46f, 0.82f)),
-                (0.22f, new Color(0.34f, 0.48f, 0.80f)),
-                (0.26f, new Color(1.00f, 0.54f, 0.30f)),
-                (0.34f, new Color(1.00f, 0.90f, 0.76f)),
-                (0.50f, new Color(1.00f, 0.96f, 0.90f)),
-                (0.69f, new Color(1.00f, 0.78f, 0.52f)), // 16:35 warm Golden Hour
-                (0.75f, new Color(1.00f, 0.46f, 0.22f)), // 18:00 deep Sunset
+                (0.21f, new Color(0.34f, 0.48f, 0.80f)),
+                (0.25f, new Color(1.00f, 0.72f, 0.52f)), // 06:00 soft sunrise
+                (0.29f, new Color(1.00f, 0.94f, 0.84f)), // 07:00 bright crisp morning
+                (0.50f, new Color(1.00f, 0.98f, 0.94f)), // 12:00 clean noon
+                (0.65f, new Color(1.00f, 0.92f, 0.78f)), // 15:35 warm afternoon
+                (0.75f, new Color(1.00f, 0.48f, 0.24f)), // 18:00 deep sunset
                 (0.84f, new Color(0.32f, 0.46f, 0.82f))
             );
 
             SunIntensity = MakeCurve(
-                (0.00f, 0.14f), (0.21f, 0.14f), (0.25f, 0.45f), (0.30f, 1.35f),
-                (0.50f, 1.85f), (0.69f, 1.60f), (0.74f, 0.95f), (0.79f, 0.22f),
+                (0.00f, 0.14f), (0.20f, 0.14f), (0.25f, 0.85f), (0.29f, 1.50f),
+                (0.50f, 1.85f), (0.65f, 1.70f), (0.74f, 1.05f), (0.79f, 0.25f),
                 (0.84f, 0.14f), (1.00f, 0.14f)
             );
 
             SkyZenithColor = MakeGrad(
                 (0.00f, new Color(0.015f, 0.028f, 0.075f)),
-                (0.22f, new Color(0.035f, 0.060f, 0.145f)),
-                (0.27f, new Color(0.16f, 0.28f, 0.54f)),
-                (0.45f, new Color(0.12f, 0.36f, 0.82f)),
-                (0.67f, new Color(0.16f, 0.34f, 0.68f)),
-                (0.74f, new Color(0.19f, 0.22f, 0.48f)),
-                (0.80f, new Color(0.045f, 0.055f, 0.14f)),
-                (0.88f, new Color(0.015f, 0.028f, 0.075f))
+                (0.21f, new Color(0.035f, 0.060f, 0.145f)),
+                (0.25f, new Color(0.18f, 0.36f, 0.68f)),
+                (0.29f, new Color(0.20f, 0.48f, 0.88f)), // 07:00 clear morning blue
+                (0.50f, new Color(0.12f, 0.38f, 0.84f)), // 12:00 vivid midday blue
+                (0.65f, new Color(0.15f, 0.40f, 0.80f)), // 15:35 afternoon blue
+                (0.75f, new Color(0.22f, 0.24f, 0.50f)), // 18:00 evening
+                (0.84f, new Color(0.015f, 0.028f, 0.075f))
             );
 
             SkyHorizonColor = MakeGrad(
                 (0.00f, new Color(0.035f, 0.055f, 0.115f)),
-                (0.22f, new Color(0.065f, 0.090f, 0.175f)),
-                (0.27f, new Color(0.95f, 0.52f, 0.34f)),
-                (0.45f, new Color(0.68f, 0.82f, 0.96f)),
-                (0.68f, new Color(0.92f, 0.70f, 0.48f)),
-                (0.74f, new Color(0.98f, 0.44f, 0.26f)),
-                (0.79f, new Color(0.26f, 0.20f, 0.36f)),
-                (0.86f, new Color(0.035f, 0.055f, 0.115f))
+                (0.21f, new Color(0.065f, 0.090f, 0.175f)),
+                (0.25f, new Color(0.95f, 0.72f, 0.56f)), // 06:00 gentle dawn glow
+                (0.29f, new Color(0.76f, 0.86f, 0.97f)), // 07:00 airy crisp morning
+                (0.50f, new Color(0.68f, 0.83f, 0.97f)), // 12:00 clear sky
+                (0.65f, new Color(0.76f, 0.84f, 0.94f)), // 15:35 bright afternoon
+                (0.76f, new Color(0.96f, 0.46f, 0.26f)), // 18:15 golden-orange sunset
+                (0.84f, new Color(0.035f, 0.055f, 0.115f))
             );
 
             SkyGroundColor = MakeGrad(
                 (0.00f, new Color(0.015f, 0.018f, 0.030f)),
-                (0.25f, new Color(0.10f, 0.09f, 0.10f)),
-                (0.50f, new Color(0.24f, 0.26f, 0.28f)),
-                (0.70f, new Color(0.24f, 0.20f, 0.18f)),
-                (0.80f, new Color(0.05f, 0.05f, 0.08f)),
+                (0.25f, new Color(0.14f, 0.14f, 0.16f)),
+                (0.29f, new Color(0.24f, 0.26f, 0.28f)),
+                (0.50f, new Color(0.25f, 0.27f, 0.30f)),
+                (0.74f, new Color(0.22f, 0.18f, 0.16f)),
+                (0.81f, new Color(0.05f, 0.05f, 0.08f)),
                 (1.00f, new Color(0.015f, 0.018f, 0.030f))
             );
 
             SkySunGlowColor = MakeGrad(
                 (0.00f, new Color(0.35f, 0.48f, 0.75f)),
-                (0.25f, new Color(1.00f, 0.50f, 0.22f)),
-                (0.50f, new Color(1.00f, 0.94f, 0.82f)),
-                (0.70f, new Color(1.00f, 0.68f, 0.34f)),
-                (0.75f, new Color(1.00f, 0.42f, 0.16f)),
-                (0.82f, new Color(0.35f, 0.42f, 0.70f)),
+                (0.25f, new Color(1.00f, 0.68f, 0.42f)),
+                (0.29f, new Color(1.00f, 0.94f, 0.80f)), // 07:00 bright morning sun
+                (0.50f, new Color(1.00f, 0.97f, 0.90f)),
+                (0.72f, new Color(1.00f, 0.72f, 0.38f)),
+                (0.78f, new Color(1.00f, 0.42f, 0.18f)),
+                (0.84f, new Color(0.35f, 0.42f, 0.70f)),
                 (1.00f, new Color(0.35f, 0.48f, 0.75f))
             );
 
             CloudColor = MakeGrad(
                 (0.00f, new Color(0.08f, 0.11f, 0.19f)),
-                (0.26f, new Color(1.00f, 0.66f, 0.48f)),
-                (0.50f, new Color(1.00f, 0.98f, 0.96f)),
-                (0.70f, new Color(1.00f, 0.82f, 0.62f)),
-                (0.76f, new Color(0.95f, 0.48f, 0.38f)),
+                (0.25f, new Color(1.00f, 0.82f, 0.68f)),
+                (0.29f, new Color(1.00f, 0.98f, 0.96f)), // 07:00 clean morning clouds
+                (0.50f, new Color(1.00f, 0.99f, 0.98f)),
+                (0.72f, new Color(1.00f, 0.84f, 0.64f)),
+                (0.78f, new Color(0.95f, 0.48f, 0.38f)),
                 (0.84f, new Color(0.08f, 0.11f, 0.19f)),
                 (1.00f, new Color(0.08f, 0.11f, 0.19f))
             );
 
             SkyExposure = MakeCurve(
-                (0.00f, 0.85f), (0.24f, 0.95f), (0.50f, 1.08f),
-                (0.70f, 1.10f), (0.78f, 0.95f), (0.86f, 0.85f), (1.00f, 0.85f)
+                (0.00f, 0.85f), (0.24f, 0.98f), (0.29f, 1.08f), (0.50f, 1.10f),
+                (0.70f, 1.06f), (0.78f, 0.94f), (0.86f, 0.85f), (1.00f, 0.85f)
             );
 
-            NightFactor = MakeCurve(
-                (0.00f, 1.0f), (0.21f, 1.0f), (0.26f, 0.25f), (0.31f, 0.0f),
-                (0.70f, 0.0f), (0.75f, 0.18f), (0.80f, 0.85f), (0.85f, 1.0f), (1.00f, 1.0f)
+            // Clamped linear curve so NightFactor never overshoots below 0 or above 1
+            NightFactor = MakeLinearCurve(
+                (0.00f, 1.0f), (0.21f, 1.0f), (0.25f, 0.25f), (0.285f, 0.0f),
+                (0.715f, 0.0f), (0.76f, 0.22f), (0.81f, 0.85f), (0.85f, 1.0f), (1.00f, 1.0f)
             );
 
             AmbientSkyColor = MakeGrad(
                 (0.00f, new Color(0.06f, 0.09f, 0.18f)),
-                (0.25f, new Color(0.32f, 0.32f, 0.48f)),
-                (0.50f, new Color(0.56f, 0.70f, 0.88f)),
-                (0.70f, new Color(0.48f, 0.56f, 0.76f)),
-                (0.76f, new Color(0.34f, 0.28f, 0.44f)),
+                (0.25f, new Color(0.42f, 0.48f, 0.66f)),
+                (0.29f, new Color(0.56f, 0.72f, 0.92f)), // 07:00 crisp cool sky ambient
+                (0.50f, new Color(0.58f, 0.72f, 0.90f)),
+                (0.70f, new Color(0.50f, 0.58f, 0.78f)),
+                (0.77f, new Color(0.34f, 0.28f, 0.44f)),
                 (0.84f, new Color(0.06f, 0.09f, 0.18f)),
                 (1.00f, new Color(0.06f, 0.09f, 0.18f))
             );
 
             AmbientEquatorColor = MakeGrad(
                 (0.00f, new Color(0.035f, 0.045f, 0.085f)),
-                (0.26f, new Color(0.55f, 0.38f, 0.32f)),
-                (0.50f, new Color(0.46f, 0.50f, 0.55f)),
-                (0.70f, new Color(0.56f, 0.44f, 0.36f)),
-                (0.76f, new Color(0.34f, 0.22f, 0.28f)),
+                (0.25f, new Color(0.58f, 0.52f, 0.48f)),
+                (0.29f, new Color(0.50f, 0.56f, 0.64f)),
+                (0.50f, new Color(0.48f, 0.52f, 0.58f)),
+                (0.72f, new Color(0.56f, 0.44f, 0.36f)),
+                (0.78f, new Color(0.34f, 0.22f, 0.28f)),
                 (0.84f, new Color(0.035f, 0.045f, 0.085f)),
                 (1.00f, new Color(0.035f, 0.045f, 0.085f))
             );
 
             AmbientGroundColor = MakeGrad(
                 (0.00f, new Color(0.02f, 0.024f, 0.04f)),
-                (0.28f, new Color(0.18f, 0.16f, 0.14f)),
-                (0.50f, new Color(0.24f, 0.24f, 0.22f)),
-                (0.70f, new Color(0.24f, 0.20f, 0.16f)),
+                (0.28f, new Color(0.22f, 0.22f, 0.22f)),
+                (0.50f, new Color(0.25f, 0.25f, 0.24f)),
+                (0.72f, new Color(0.22f, 0.18f, 0.15f)),
                 (0.84f, new Color(0.02f, 0.024f, 0.04f)),
                 (1.00f, new Color(0.02f, 0.024f, 0.04f))
             );
 
             FogColor = MakeGrad(
                 (0.00f, new Color(0.032f, 0.048f, 0.095f)),
-                (0.25f, new Color(0.52f, 0.40f, 0.42f)),
-                (0.36f, new Color(0.68f, 0.78f, 0.90f)),
-                (0.52f, new Color(0.66f, 0.78f, 0.92f)),
-                (0.69f, new Color(0.84f, 0.70f, 0.56f)),
-                (0.75f, new Color(0.76f, 0.44f, 0.34f)),
-                (0.80f, new Color(0.16f, 0.15f, 0.26f)),
-                (0.87f, new Color(0.032f, 0.048f, 0.095f))
+                (0.25f, new Color(0.72f, 0.68f, 0.72f)),
+                (0.29f, new Color(0.70f, 0.80f, 0.92f)), // 07:00 crisp airy morning haze
+                (0.50f, new Color(0.66f, 0.78f, 0.92f)),
+                (0.66f, new Color(0.74f, 0.78f, 0.82f)),
+                (0.74f, new Color(0.84f, 0.64f, 0.48f)), // 17:45 warm evening haze
+                (0.79f, new Color(0.24f, 0.20f, 0.34f)),
+                (0.86f, new Color(0.032f, 0.048f, 0.095f))
             );
 
             FogStartDistance = MakeCurve(
@@ -269,6 +275,14 @@ namespace Overdrive.Lights
                 ac.AddKey(new Keyframe(keys[i].t, keys[i].v));
             for (int i = 0; i < keys.Length; i++)
                 ac.SmoothTangents(i, 0f);
+            return ac;
+        }
+
+        private static AnimationCurve MakeLinearCurve(params (float t, float v)[] keys)
+        {
+            var ac = new AnimationCurve();
+            for (int i = 0; i < keys.Length; i++)
+                ac.AddKey(new Keyframe(keys[i].t, keys[i].v, 0f, 0f));
             return ac;
         }
     }
