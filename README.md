@@ -239,7 +239,6 @@ Overdrive/
 ├── .gitattributes              # Git LFS tracking rules
 ├── .gitignore                  # Excludes Unity cache, builds, and ND-licensed map assets
 ├── CREDITS.md                  # Third-party asset credits and licences
-├── PROGRESS.md                 # Development progress log
 └── README.md                   # This file
 ```
 

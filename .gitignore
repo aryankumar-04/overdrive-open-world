@@ -80,3 +80,4 @@ ignore.conf
 Thumbs.db
 Desktop.ini
 .DS_Store
+/PROGRESS.md
